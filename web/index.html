@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ed">
+    <meta name="description" content="Deteksi bus, mobil, dan motor dari satu foto. Model berjalan langsung di browser.">
+    <link rel="icon" type="image/png" href="/media/lajur.png">
+    <title>Lajur | Deteksi dan klasifikasi kendaraan</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#analisis">Lewati ke analisis foto</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="brand" href="./" aria-label="Lajur, beranda">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Lajur</span>
+        </a>
+        <a class="project-link" href="https://github.com/Tuagus23/projek-kecerdasan-buatan-lanjut-" target="_blank" rel="noopener noreferrer">
+          GitHub <span class="arrow-out" aria-hidden="true"></span>
+        </a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Kenali kendaraan<br class="intro-break"> di dalam foto<span class="endmark">.</span></h1>
+        <p>Temukan bus, mobil, dan motor dalam satu foto. Foto diproses langsung di browser kamu.</p>
+      </section>
+
+      <section class="workbench" id="analisis" aria-label="Analisis foto kendaraan">
+        <div class="controls">
+          <h2>Analisis foto</h2>
+          <fieldset class="mode-control">
+            <legend>Mode analisis</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="mode" value="detection" checked><span>Deteksi</span></label>
+              <label><input type="radio" name="mode" value="classification"><span>Klasifikasi</span></label>
+            </div>
+          </fieldset>
+          <p class="mode-hint" id="mode-hint">Tandai setiap bus, mobil, dan motor di dalam foto.</p>
+
+          <div class="drop-zone" id="drop-zone">
+            <input id="photo-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+            <button class="action" id="choose-photo" type="button"><span class="upload-icon" aria-hidden="true"></span>Pilih foto</button>
+            <p>Atau seret foto ke sini</p>
+            <small>JPG, PNG, atau WebP · Maks. 10 MB</small>
+          </div>
+          <button class="example-button" id="run-example" type="button">Analisis foto contoh <span class="arrow-right" aria-hidden="true"></span></button>
+        </div>
+
+        <figure class="viewer" aria-labelledby="photo-title">
+          <div class="viewer-bar">
+            <span id="photo-title">Foto contoh</span>
+            <span id="photo-size" class="photo-size">1200 × 900</span>
+          </div>
+          <div class="stage">
+            <div class="photo-frame" id="photo-frame" style="--max-photo-width: 680px">
+              <img id="photo-preview" src="/media/jalan-jakarta.webp" alt="Lalu lintas di Jalan Casablanca, Jakarta">
+              <div class="overlays" id="overlays" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption id="photo-credit">
+            <a href="https://commons.wikimedia.org/wiki/File:Traffic_in_the_street_of_Casablanca,_Jakarta;_November_2011.jpg" target="_blank" rel="noopener noreferrer">Foto Nugroho Adie</a>
+            <span>·</span>
+            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+          </figcaption>
+        </figure>
+
+        <div class="results">
+          <div class="result-head">
+            <h2>Hasil</h2>
+            <span class="result-model" id="result-model">SSDLite · COCO</span>
+          </div>
+          <div id="analysis-status" class="status" role="status" aria-live="polite">Hasil muncul setelah foto dianalisis.</div>
+          <div class="progress" id="analysis-progress" hidden aria-hidden="true"></div>
+          <button class="example-button" id="retry-analysis" type="button" hidden>Coba lagi <span class="arrow-right" aria-hidden="true"></span></button>
+          <ol id="result-list" class="result-list" aria-label="Hasil analisis per kendaraan" hidden></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <span>Lajur</span>
+      <a href="https://github.com/Tuagus23/projek-kecerdasan-buatan-lanjut-#hasil-pada-arsip-drive" target="_blank" rel="noopener noreferrer">Hasil eksperimen <span class="arrow-out" aria-hidden="true"></span></a>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

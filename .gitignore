@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+/data/
+/artifacts/
+/web/dist/
+/web/node_modules/
+.vercel/
+.impeccable/mocks/

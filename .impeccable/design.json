@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T14:08:32Z",
+  "title": "Design System: Lajur",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas krem",
+        "canonical": "oklch(96.7% 0.0095 93.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0095 93.6)",
+          "oklch(27% 0.0095 93.6)",
+          "oklch(38% 0.0095 93.6)",
+          "oklch(49% 0.0095 93.6)",
+          "oklch(61% 0.0095 93.6)",
+          "oklch(72% 0.0095 93.6)",
+          "oklch(84% 0.0095 93.6)",
+          "oklch(95% 0.0095 93.6)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Kertas panel",
+        "canonical": "oklch(99.7% 0.0054 95.1)",
+        "tonalRamp": [
+          "oklch(15% 0.0054 95.1)",
+          "oklch(27% 0.0054 95.1)",
+          "oklch(38% 0.0054 95.1)",
+          "oklch(49% 0.0054 95.1)",
+          "oklch(61% 0.0054 95.1)",
+          "oklch(72% 0.0054 95.1)",
+          "oklch(84% 0.0054 95.1)",
+          "oklch(95% 0.0054 95.1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta arang",
+        "canonical": "oklch(25.4% 0.0057 121.9)",
+        "tonalRamp": [
+          "oklch(15% 0.0057 121.9)",
+          "oklch(27% 0.0057 121.9)",
+          "oklch(38% 0.0057 121.9)",
+          "oklch(49% 0.0057 121.9)",
+          "oklch(61% 0.0057 121.9)",
+          "oklch(72% 0.0057 121.9)",
+          "oklch(84% 0.0057 121.9)",
+          "oklch(95% 0.0057 121.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Tinta abu zaitun",
+        "canonical": "oklch(46.3% 0.0160 116.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0160 116.2)",
+          "oklch(27% 0.0160 116.2)",
+          "oklch(38% 0.0160 116.2)",
+          "oklch(49% 0.0160 116.2)",
+          "oklch(61% 0.0160 116.2)",
+          "oklch(72% 0.0160 116.2)",
+          "oklch(84% 0.0160 116.2)",
+          "oklch(95% 0.0160 116.2)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Garis kertas",
+        "canonical": "oklch(87.5% 0.0152 94.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0152 94.2)",
+          "oklch(27% 0.0152 94.2)",
+          "oklch(38% 0.0152 94.2)",
+          "oklch(49% 0.0152 94.2)",
+          "oklch(61% 0.0152 94.2)",
+          "oklch(72% 0.0152 94.2)",
+          "oklch(84% 0.0152 94.2)",
+          "oklch(95% 0.0152 94.2)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Kuning rambu",
+        "canonical": "oklch(86.0% 0.1566 90.6)",
+        "tonalRamp": [
+          "oklch(15% 0.1566 90.6)",
+          "oklch(27% 0.1566 90.6)",
+          "oklch(38% 0.1566 90.6)",
+          "oklch(49% 0.1566 90.6)",
+          "oklch(61% 0.1566 90.6)",
+          "oklch(72% 0.1566 90.6)",
+          "oklch(84% 0.1566 90.6)",
+          "oklch(95% 0.1566 90.6)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Kuning rambu aktif",
+        "canonical": "oklch(82.0% 0.1591 87.1)",
+        "tonalRamp": [
+          "oklch(15% 0.1591 87.1)",
+          "oklch(27% 0.1591 87.1)",
+          "oklch(38% 0.1591 87.1)",
+          "oklch(49% 0.1591 87.1)",
+          "oklch(61% 0.1591 87.1)",
+          "oklch(72% 0.1591 87.1)",
+          "oklch(84% 0.1591 87.1)",
+          "oklch(95% 0.1591 87.1)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Arang foto",
+        "canonical": "oklch(28.5% 0.0094 124.8)",
+        "tonalRamp": [
+          "oklch(15% 0.0094 124.8)",
+          "oklch(27% 0.0094 124.8)",
+          "oklch(38% 0.0094 124.8)",
+          "oklch(49% 0.0094 124.8)",
+          "oklch(61% 0.0094 124.8)",
+          "oklch(72% 0.0094 124.8)",
+          "oklch(84% 0.0094 124.8)",
+          "oklch(95% 0.0094 124.8)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Cokelat rambu",
+        "canonical": "oklch(49.9% 0.1019 81.6)",
+        "tonalRamp": [
+          "oklch(15% 0.1019 81.6)",
+          "oklch(27% 0.1019 81.6)",
+          "oklch(38% 0.1019 81.6)",
+          "oklch(49% 0.1019 81.6)",
+          "oklch(61% 0.1019 81.6)",
+          "oklch(72% 0.1019 81.6)",
+          "oklch(84% 0.1019 81.6)",
+          "oklch(95% 0.1019 81.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Judul halaman",
+        "purpose": "Memberi judul pada area kerja."
+      },
+      "title": {
+        "displayName": "Judul panel",
+        "purpose": "Membedakan analisis dan hasil pada satu layar."
+      },
+      "body": {
+        "displayName": "Teks penjelas",
+        "purpose": "Menjelaskan jenis foto dan pemrosesan di browser."
+      },
+      "label": {
+        "displayName": "Label kontrol",
+        "purpose": "Menamai pilihan mode analisis."
+      }
+    },
+    "shadows": [
+      {
+        "name": "garis-kotak",
+        "value": "inset 0 0 0 1px #211b13, 0 0 0 1px #211b13",
+        "purpose": "Menjaga tepi kotak tetap terlihat di atas foto."
+      }
+    ],
+    "motion": [
+      {
+        "name": "perubahan-keadaan",
+        "value": "150ms",
+        "purpose": "Melembutkan perubahan latar kontrol dan redupnya kotak."
+      },
+      {
+        "name": "indikator-proses",
+        "value": "1.1s ease-in-out infinite alternate",
+        "purpose": "Menandai saat model dimuat atau foto dianalisis."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "susun-vertikal",
+        "value": "800px"
+      },
+      {
+        "name": "ponsel-sempit",
+        "value": "412px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tombol unggah",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Membuka pemilih foto.",
+      "html": "<button class=\"ds-upload\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 12.5h12M7 10V2m-3 3 3-3 3 3\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Pilih foto</button>",
+      "css": ".ds-upload { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 7px; background: var(--accent, #f8cc40); color: var(--ink, #222320); font: inherit; font-weight: 740; cursor: pointer; transition: background 150ms; } .ds-upload:hover { background: var(--accent-hover, #f0bc27); } .ds-upload:active { background: #eeb119; } .ds-upload:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+    },
+    {
+      "name": "Aksi foto contoh",
+      "kind": "button",
+      "description": "Menjalankan analisis pada foto yang sudah tersedia.",
+      "html": "<button class=\"ds-example\" type=\"button\">Analisis foto contoh <svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 6h9m-4-4 4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button>",
+      "css": ".ds-example { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 4px 2px; color: var(--ink, #222320); background: transparent; border: 0; font-size: 0.87rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; } .ds-example:hover { color: var(--focus, #805c03); } .ds-example:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+    },
+    {
+      "name": "Pilihan mode",
+      "kind": "input",
+      "refersTo": "mode-selected",
+      "description": "Memilih deteksi banyak kendaraan atau klasifikasi satu kendaraan.",
+      "html": "<fieldset class=\"ds-mode\"><legend>Mode analisis</legend><div class=\"ds-segments\"><label class=\"ds-mode-label\"><input type=\"radio\" name=\"ds-analysis\" checked><span>Deteksi</span></label><label class=\"ds-mode-label\"><input type=\"radio\" name=\"ds-analysis\"><span>Klasifikasi</span></label></div></fieldset>",
+      "css": ".ds-mode { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; min-width: 0; margin: 0; padding: 0; border: 0; } .ds-mode legend { margin-bottom: 8px; font-size: 0.84rem; font-weight: 650; } .ds-segments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; padding: 3px; border: 1px solid var(--rule, #d9d6cb); border-radius: 8px; background: var(--paper, #f6f4ed); } .ds-mode-label { position: relative; text-align: center; } .ds-mode-label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-mode-label span { display: block; padding: 9px 6px; border-radius: 5px; color: var(--muted, #585a50); font-size: 0.9rem; font-weight: 650; } .ds-mode-label input:hover + span { background: #eae6da; } .ds-mode-label input:checked + span { background: var(--ink, #222320); color: var(--sheet, #fffefa); } .ds-mode-label input:focus-visible + span { outline: 2px solid var(--focus, #805c03); outline-offset: 2px; }"
+    },
+    {
+      "name": "Area unggah",
+      "kind": "card",
+      "description": "Menampung aksi pilih berkas dan keterangan format.",
+      "html": "<div class=\"ds-drop\"><button class=\"ds-upload\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 12.5h12M7 10V2m-3 3 3-3 3 3\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Pilih foto</button><p class=\"ds-drop-hint\">Atau seret foto ke sini</p><small>JPG, PNG, atau WebP · Maks. 10 MB</small></div>",
+      "css": ".ds-upload { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 7px; background: var(--accent, #f8cc40); color: var(--ink, #222320); font: inherit; font-weight: 740; cursor: pointer; transition: background 150ms; } .ds-upload:hover { background: var(--accent-hover, #f0bc27); } .ds-upload:active { background: #eeb119; } .ds-upload:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; } .ds-drop { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; padding: 16px 8px; border: 1px dashed #a8a293; border-radius: 8px; background: #faf8f1; color: var(--muted, #585a50); text-align: center; transition: border-color 150ms, background 150ms; } .ds-drop:focus-within { border-color: var(--focus, #805c03); } .ds-drop-hint { margin: 9px 0 2px; font-size: 0.84rem; } .ds-drop small { font-size: 0.75rem; }"
+    },
+    {
+      "name": "Tautan repositori",
+      "kind": "nav",
+      "description": "Membuka kode dan hasil eksperimen proyek.",
+      "html": "<a class=\"ds-project-link\" href=\"https://github.com/Tuagus23/projek-kecerdasan-buatan-lanjut-\">GitHub <svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 10 10 2m-6 0h6v6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-project-link { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: inline-flex; align-items: center; gap: 10px; color: var(--ink, #222320); font-size: 0.88rem; font-weight: 650; text-underline-offset: 0.23em; } .ds-project-link:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+    },
+    {
+      "name": "Baris hasil deteksi",
+      "kind": "custom",
+      "description": "Menyandingkan ID kotak, label kendaraan, dan skor deteksi.",
+      "html": "<button class=\"ds-result\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-result-id\">1</span><span>Motor</span><span class=\"ds-result-score\">79,7%</span></button>",
+      "css": ".ds-result { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 42px; width: 100%; padding: 6px 4px; border: 0; border-block: 1px solid var(--rule, #d9d6cb); background: transparent; color: var(--ink, #222320); text-align: left; font-size: 0.9rem; cursor: pointer; } .ds-result:hover { background: #f4f1e7; } .ds-result[aria-pressed=\"true\"] { background: #fbefbf; } .ds-result:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; } .ds-result-id { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #f0eddf; font-size: 0.74rem; font-weight: 750; } .ds-result-score { color: var(--muted, #585a50); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Kotak kendaraan",
+      "kind": "custom",
+      "refersTo": "object-label",
+      "description": "Menandai batas kendaraan dengan nomor yang sama seperti baris hasil.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-box\"><span class=\"ds-box-label\">1 Motor</span></div></div>",
+      "css": ".ds-stage { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; position: relative; min-height: 105px; background: var(--stage, #292b26); } .ds-box { position: absolute; inset: 14px 22%; border: 2px solid var(--accent, #f8cc40); box-shadow: inset 0 0 0 1px #211b13, 0 0 0 1px #211b13; } .ds-box-label { position: absolute; left: -1px; top: 0; padding: 2px 5px; color: var(--ink, #222320); background: var(--accent, #f8cc40); font-size: 0.75rem; font-weight: 750; line-height: 1.15; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lembar survei jalan",
+    "overview": "Permukaan krem, garis tipis, dan angka kecil mengambil bahasa visual dari lembar survei jalan. Foto menjadi tempat mencatat temuan. Panel analisis menata tindakan dan hasil di dekat foto.\n\nKuning rambu menghubungkan tombol unggah dengan kotak kendaraan. Setiap kotak memakai nomor yang sama dengan baris hasil sehingga foto dan daftar bisa dibaca bersamaan.",
+    "keyCharacteristics": [
+      "Foto dengan anotasi bernomor.",
+      "Panel terang dengan garis pemisah tipis.",
+      "Kuning rambu untuk tindakan utama dan temuan."
+    ],
+    "rules": [],
+    "dos": [],
+    "donts": []
+  }
+}
