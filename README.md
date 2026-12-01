@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Gunakan Node.js 22.12 atau lebih baru. `npm run typecheck` memeriksa seluruh TypeScript. Untuk build produksi lokal, jalankan `npm run build` lalu `npm start`; bila backend lokal diperlukan pada mode produksi, atur `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js.
+Gunakan Node.js 24.x, sama dengan runtime Vercel yang dipatok di `package.json`. `npm run typecheck` memeriksa seluruh TypeScript. Untuk build produksi lokal, jalankan `npm run build` lalu `npm start`; bila backend lokal diperlukan pada mode produksi, atur `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js.
 
 Untuk Vercel, gunakan root `web`, preset **Next.js**, perintah `npm run build`, dan output directory bawaan (kosongkan override `dist`). Atur `RESEARCH_API_URL` ke alamat backend riset bila sudah dihosting. Jangan arahkan deployment publik ke localhost. Model ONNX tetap menjadi aset publik; worker dan berkas WASM disiapkan otomatis oleh skrip `prebuild`.
 

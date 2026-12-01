@@ -6,7 +6,7 @@ Baseline dapat langsung dipakai. Model khusus TNKB Bali dan atribut belum dilati
 
 ## Menjalankan aplikasi lokal
 
-Gunakan Python 3.11 atau lebih baru dan Node.js 22.12 atau lebih baru.
+Gunakan Python 3.11 atau lebih baru dan Node.js 24.x.
 
 ```powershell
 python -m pip install -r requirements-research.txt

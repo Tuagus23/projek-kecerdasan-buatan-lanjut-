@@ -26,6 +26,8 @@ Perbaikan: canonical per rute, metadata berbahasa Indonesia, JSON-LD `WebSite` d
 
 Tidak dibuat Organization, identitas bisnis, MCP server, atau hasil akurasi baru yang tidak ada. Skor audit adalah pemeriksaan teknis deterministik; bukan jaminan peringkat pencarian atau penyebutan oleh AI.
 
+Audit ulang halaman produksi setelah migrasi: SEO **20/20**, AXO **2/2**, dan satu temuan medium berupa Organization schema yang tidak diisi karena proyek memakai author individu. Canonical, schema, label kontrol, dan form deklaratif sudah lolos. Pemeriksaan robots dari plugin menyimpan hasil selama satu jam; hasil lama 404 tidak dipakai untuk menyimpulkan ketersediaan berkas pada versi baru.
+
 ## Verifikasi
 
 Build produksi dan pemeriksaan TypeScript dilakukan, disertai uji browser untuk deteksi ONNX, klasifikasi, OCR melalui proxy, unggah foto/video, sorotan baris/box, konfirmasi pencocokan sintetis, navigasi keyboard tab, dan salin perintah eksperimen. Foto contoh menghasilkan dua deteksi motor dan tidak menghasilkan kandidat NRKB pada baseline OCR; UI menyampaikan hasil tersebut tanpa mengganti dengan data buatan. Fixture WebM VP8 selama tiga detik menghasilkan satu track dengan tiga frame sampel, pratinjau 640×480, dan kotak pada waktu sampel. Pembatalan video dan pesan codec yang tidak didukung juga diperiksa. Semua 13 tes pada `tests/test_research.py` lolos.
