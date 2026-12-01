@@ -1,20 +1,33 @@
 {
-  "name": "lajur-vehicle-demo",
+  "name": "lajur-research-workspace",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "predev": "node scripts/prepare-runtime.mjs",
+    "dev": "next dev --hostname 127.0.0.1 --port 5173",
+    "prebuild": "node scripts/prepare-runtime.mjs",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 5173",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "onnxruntime-web": "1.31.1"
+    "lucide-react": "^1.85.0",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "onnxruntime-web": "1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "vite": "8.4.0"
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22.12"

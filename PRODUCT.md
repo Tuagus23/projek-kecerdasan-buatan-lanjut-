@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-Vite dan ONNX Runtime Web untuk menjalankan model di browser. Web dipublikasikan dari repositori proyek ke Vercel.
+Next.js App Router, React, TypeScript ketat, Animate UI, Motion, dan ONNX Runtime Web. Frontend dipublikasikan dari repositori proyek ke Vercel; backend FastAPI melayani OCR, video, dan pencocokan sintetis secara terpisah.
 
 ## Pengguna dan tujuan
 
-Pengunjung demo bisa langsung mengunggah foto dan melihat kendaraan yang dikenali. Demo unggah merupakan prioritas yang dipilih pengguna. Hasil eksperimen bisa dibaca di repositori.
+Pengguna melakukan riset rutin: analisis foto/video, pemeriksaan bacaan pelat, dan penyiapan eksperimen. Unggah, metode, analisis, bukti citra, dan hasil harus mudah ditelusuri. Animasi ringan, cepat, dan halus merupakan preferensi pengguna.
 
 ## Kemampuan dan batasan
 
@@ -26,6 +26,8 @@ Pengunjung demo bisa langsung mengunggah foto dan melihat kendaraan yang dikenal
 - Letakkan unggah foto dan hasil analisis pada layar utama.
 - Terangkan kapan pengguna perlu memilih deteksi atau klasifikasi.
 - Kaitkan setiap kotak deteksi pada foto dengan satu baris hasil yang terbaca.
+- Gunakan rute terpisah untuk foto, video, eksperimen, dan panduan, dengan navigasi keyboard serta keadaan proses yang jelas.
+- Jalankan analisis setelah tindakan eksplisit; tunjukkan kapan berkas akan dikirim ke server.
 
 ## Perluasan riset yang disetujui
 

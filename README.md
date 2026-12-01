@@ -4,9 +4,9 @@
 
 Lajur kini memiliki alur foto dengan OCR NRKB, video dengan ID track dan konsensus bacaan, pencocokan administrasi sintetis, serta perangkat pelatihan/evaluasi detektor pelat dan CNN atribut single/multi-task. Deteksi kendaraan mendukung bus, mobil, motor, dan truk; pengklasifikasi arsip tetap tiga kelas.
 
-Jalankan `python -m pip install -r requirements-research.txt`, build `web` dengan `npm ci` dan `npm run build`, kemudian jalankan `python -m uvicorn api:app --host 127.0.0.1 --port 8000` dari root proyek. Buka [aplikasi lokal](http://127.0.0.1:8000). Lihat [panduan riset](RESEARCH.md) untuk anotasi, pelatihan, evaluasi, sumber baseline, serta batas implementasi.
+Frontend menggunakan Next.js App Router dan TypeScript, dengan komponen Animate UI serta ONNX Runtime Web. Jalankan `python -m pip install -r requirements-research.txt` dan `python -m uvicorn api:app --host 127.0.0.1 --port 8000` dari root proyek. Di terminal kedua, masuk ke `web`, jalankan `npm ci` lalu `npm run dev`. Buka [aplikasi lokal](http://127.0.0.1:5173). Lihat [panduan riset](RESEARCH.md) untuk anotasi, pelatihan, evaluasi, sumber baseline, serta batas implementasi.
 
-Model khusus Bali, merek/model/warna, dan integrasi pemerintah belum tersedia. UI menampilkan ketersediaan checkpoint dan memberi label eksplisit untuk data sintetis. OCR/video memerlukan server Python; deployment Vite statis hanya menjalankan model browser.
+Model khusus Bali, merek/model/warna, dan integrasi pemerintah belum tersedia. UI menampilkan ketersediaan checkpoint dan memberi label eksplisit untuk data sintetis. OCR/video memerlukan server Python terpisah; deployment Next.js tetap menjalankan deteksi dan klasifikasi di browser bila backend belum terhubung.
 
 Demo mendeteksi bus, mobil, motor, dan truk dalam foto. Eksperimennya membandingkan CNN dari notebook lama dengan MobileNetV3 Small berbobot awal ImageNet untuk klasifikasi satu kendaraan dalam tiga kelas arsip.
 
@@ -22,7 +22,11 @@ npm ci
 npm run dev
 ```
 
-Untuk Vercel, gunakan root `web`, preset Vite, `npm run build`, dan output `dist`.
+Gunakan Node.js 22.12 atau lebih baru. `npm run typecheck` memeriksa seluruh TypeScript. Untuk build produksi lokal, jalankan `npm run build` lalu `npm start`; bila backend lokal diperlukan pada mode produksi, atur `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js.
+
+Untuk Vercel, gunakan root `web`, preset **Next.js**, perintah `npm run build`, dan output directory bawaan (kosongkan override `dist`). Atur `RESEARCH_API_URL` ke alamat backend riset bila sudah dihosting. Jangan arahkan deployment publik ke localhost. Model ONNX tetap menjadi aset publik; worker dan berkas WASM disiapkan otomatis oleh skrip `prebuild`.
+
+Halaman publik menyediakan canonical, metadata, JSON-LD `WebSite`/`SoftwareApplication`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, dan versi Markdown `/index.md`. Ringkasan migrasi, motion, dan verifikasi ada di [catatan rework](docs/UI_REWORK.md).
 
 - Detektor adalah ekspor SSDLite320 MobileNetV3 Large dengan bobot COCO V1 TorchVision. [Model TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) Â· [Ketentuan COCO](https://cocodataset.org/dataset/termsofuse.htm)
 - Pengklasifikasi adalah MobileNetV3 Small dari eksperimen arsip proyek ini dengan bobot awal ImageNet. Keduanya dapat diekspor ulang dengan `python -m pip install onnx` lalu `python export_models.py` dari root proyek. Ekspor klasifikasi memerlukan checkpoint eksperimen di `artifacts/balanced_archive/`. [Ketentuan bobot TorchVision](https://github.com/pytorch/vision#pre-trained-model-license)

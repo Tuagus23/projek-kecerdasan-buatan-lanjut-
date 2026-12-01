@@ -12,14 +12,18 @@ Gunakan Python 3.11 atau lebih baru dan Node.js 22.12 atau lebih baru.
 python -m pip install -r requirements-research.txt
 Set-Location web
 npm ci
-npm run build
-Set-Location ..
+npm run dev
+```
+
+Di terminal kedua, dari direktori proyek:
+
+```powershell
 python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
 
-Buka [Lajur lokal](http://127.0.0.1:8000). Dokumentasi REST tersedia di [OpenAPI](http://127.0.0.1:8000/docs). Untuk mengembangkan frontend, jalankan `npm run dev` dari `web` di terminal kedua. Vite meneruskan `/api` ke server lokal port 8000.
+Buka [Lajur lokal](http://127.0.0.1:5173). Dokumentasi REST tersedia di [OpenAPI](http://127.0.0.1:8000/docs). Antarmuka Next.js menggunakan TypeScript dan route handler `/api/*` untuk meneruskan permintaan ke FastAPI lokal port 8000 pada mode pengembangan. FastAPI tidak lagi melayani hasil build frontend.
 
-Backend Python dibutuhkan untuk OCR dan video. Deployment Vite statis tetap mendukung deteksi dan klasifikasi di browser; server Python harus dihosting terpisah jika alur riset akan dipublikasikan. Versi ini ditujukan untuk localhost dan belum menyediakan autentikasi multi-pengguna.
+Backend Python dibutuhkan untuk OCR, video, dan pencocokan sintetis. Untuk produksi lokal, gunakan `npm run build` lalu `npm start` di `web`, dengan `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js. Pada Vercel, gunakan preset Next.js, root `web`, tanpa override output `dist`. Server Python harus dihosting terpisah dan dihubungkan melalui `RESEARCH_API_URL` jika alur riset akan dipublikasikan. Tanpa variabel itu, API memberi pesan 503 yang jelas dan deteksi/klasifikasi browser tetap tersedia. Batas unggah 100 MB berlaku untuk lingkungan lokal; hosting publik harus mendukung ukuran request tersebut atau memakai jalur upload khusus. Versi backend ini ditujukan untuk localhost dan belum menyediakan autentikasi multi-pengguna.
 
 ## Alur dan sumber model
 

@@ -126,6 +126,7 @@ def test_metrics_do_not_reward_duplicate_detections_and_include_unknown():
 def test_api_contract_validation_and_explicit_confirmation():
     import api
     with TestClient(api.app) as client:
+        assert client.get("/").json()["service"] == "Lajur research API"
         assert client.get("/api/health").json()["official_connected"] is False
         assert client.post("/api/verify", json={"nrkb": "DK1234ABC"}).json()["decision"] == "REVIEW"
         assert client.post("/api/verify", json={"nrkb": "DK1234ABC", "confirmed": True}).json()["decision"] == "MATCH"

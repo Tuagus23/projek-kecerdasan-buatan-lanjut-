@@ -1,0 +1,14 @@
+# Lajur
+
+> Aplikasi riset kendaraan dan TNKB Bali. Deteksi gambar berjalan di browser; analisis OCR dan video memerlukan server Python terpisah.
+
+## Halaman
+- [Analisis foto](https://projek-kecerdasan-buatan-lanjut.vercel.app/): deteksi bus, mobil, motor dan truk; klasifikasi bus, mobil dan motor.
+- [Video](https://projek-kecerdasan-buatan-lanjut.vercel.app/video): pelacakan frame sampel dan konsensus kandidat bacaan pelat.
+- [Eksperimen](https://projek-kecerdasan-buatan-lanjut.vercel.app/eksperimen): status model dan persiapan pelatihan.
+- [Panduan](https://projek-kecerdasan-buatan-lanjut.vercel.app/panduan): alur dan batas implementasi.
+- [Versi Markdown](https://projek-kecerdasan-buatan-lanjut.vercel.app/index.md): fungsi dan batas aplikasi.
+- [Protokol riset](https://projek-kecerdasan-buatan-lanjut.vercel.app/RESEARCH.md): anotasi, pelatihan dan evaluasi.
+
+## Batas
+Pencocokan administrasi memakai data sintetis, bukan data pemerintah. OCR adalah kandidat bacaan yang harus diperiksa manusia. Model khusus Bali dan atribut merek/model/warna memerlukan checkpoint terlatih. Tidak ada akses Samsat atau identitas pemilik. Hasil klasifikasi arsip bukan akurasi OCR atau video lapangan.

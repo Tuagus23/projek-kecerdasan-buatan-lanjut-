@@ -8,3 +8,8 @@ __pycache__/
 /web/node_modules/
 .vercel/
 .impeccable/mocks/
+
+/web/.next/
+/web/public/runtime/
+/web/public/RESEARCH.md
+/web/tsconfig.tsbuildinfo

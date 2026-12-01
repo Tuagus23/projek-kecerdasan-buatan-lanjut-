@@ -12,7 +12,6 @@ from pathlib import Path
 
 import torch
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
@@ -191,5 +190,6 @@ def training_guide():
     return PlainTextResponse((ROOT / "RESEARCH.md").read_text(encoding="utf-8"))
 
 
-if (ROOT / "web" / "dist").is_dir():
-    app.mount("/", StaticFiles(directory=ROOT / "web" / "dist", html=True), name="web")
+@app.get("/", include_in_schema=False)
+def api_root():
+    return {"service": "Lajur research API", "docs": "/docs", "health": "/api/health"}
