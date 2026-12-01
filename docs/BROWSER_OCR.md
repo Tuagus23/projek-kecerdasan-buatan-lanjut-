@@ -14,7 +14,7 @@ Pemilihan area mendukung pointer maupun empat batas numerik untuk keyboard. Crop
 
 Parser menggabungkan kata berdasarkan kedekatan posisi, mendukung baris seri huruf di bawah kode wilayah/angka, dan menolak bacaan yang belum memenuhi format lengkap. Tidak ada penggantian otomatis O/0, I/1, atau B/8. Konfirmasi manusia tetap diperlukan. Format yang cocok tidak membuktikan keaslian atau status kendaraan.
 
-Pindah sumber, area, atau metode menghapus hasil lama; pembatalan menghentikan pekerjaan OCR yang sudah aktif. Mode server EasyOCR tetap tersedia jika backend terhubung. Video dan pencocokan sintetis tetap memakai backend riset.
+Pindah sumber, area, atau metode menghapus hasil lama; pembatalan menghentikan pekerjaan OCR yang sudah aktif. Mode server EasyOCR tetap tersedia jika backend terhubung. Video tetap memakai backend riset. Pencocokan sintetis pada web kini memakai Neon melalui API Next.js; lihat NEON_DATABASE.md.
 
 ## Verifikasi dan batas
 

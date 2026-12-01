@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js App Router, React, TypeScript ketat, Animate UI, Motion, dan ONNX Runtime Web. Frontend dipublikasikan dari repositori proyek ke Vercel; backend FastAPI melayani OCR, video, dan pencocokan sintetis secara terpisah.
+Next.js App Router, React, TypeScript ketat, Animate UI, Motion, ONNX Runtime Web, dan Neon Postgres. Next.js di Vercel melayani pencocokan sintetis melalui koneksi database di server; backend FastAPI tetap melayani EasyOCR dan video secara terpisah.
 
 ## Pengguna dan tujuan
 

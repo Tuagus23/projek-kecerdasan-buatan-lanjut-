@@ -34,7 +34,8 @@ const protocol = [
   ],
 ];
 export function ResearchWorkspace() {
-  const { state, models, refresh } = useResearch();
+  const { state, models, databaseState, databaseHealth, refresh } =
+    useResearch();
   const [target, setTarget] = useState("attributes"),
     [epochs, setEpochs] = useState("10"),
     [runName, setRunName] = useState("run-01"),
@@ -103,9 +104,13 @@ export function ResearchWorkspace() {
     ],
     [
       "Administrasi sintetis",
-      "VerificationService",
-      online ? "Siap di server · 3 rekaman buatan" : "Memerlukan server riset",
-      online,
+      "Neon Postgres · Next.js API",
+      databaseState === "online"
+        ? `Terhubung · ${databaseHealth?.records ?? 0} rekaman sintetis`
+        : databaseState === "checking"
+          ? "Memeriksa database…"
+          : "Database belum terhubung",
+      databaseState === "online",
     ],
   ] as const;
   const epochCount = Math.max(1, Math.min(1000, Number(epochs) || 10));

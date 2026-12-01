@@ -19,3 +19,6 @@ Periksa atau koreksi NRKB lengkap, centang konfirmasi, lalu cocokkan. Rekaman ad
 - [Eksperimen](/eksperimen)
 - [Panduan](/panduan)
 - [Protokol lengkap](/RESEARCH.md)
+
+## Database Neon
+Pencocokan membaca rekaman penelitian sintetis dari Neon melalui API Next.js. Server Python tidak diperlukan untuk pencocokan ini. Status koneksi database tampil terpisah dari server OCR/video. Foto dan riwayat pencarian tidak disimpan otomatis. Tidak ada akses data pemerintah atau identitas pemilik.

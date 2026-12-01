@@ -11,6 +11,7 @@ import { Button } from "@animate-ui/react/primitives/buttons/button";
 import { AnimatePresence, motion } from "motion/react";
 import { useMotionTokens } from "@animate-ui/react/utils/motion";
 import { api } from "@/lib/api";
+import { useResearch } from "./providers";
 import {
   COLOR_LABELS,
   VEHICLE_LABELS,
@@ -38,6 +39,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
     [busy, setBusy] = useState(false);
   const request = useRef<AbortController | null>(null);
   const { transition } = useMotionTokens();
+  const { databaseState, refresh } = useResearch();
   const ocrEnabled = kind === "video" || engine === "research";
   useEffect(() => {
     request.current?.abort();
@@ -218,6 +220,21 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
             Uji pencocokan menggunakan rekaman buatan. Bukan verifikasi
             pemerintah.
           </p>
+          <div className="database-connection" role="status">
+            <span className="status-dot" data-state={databaseState} />
+            <span>
+              {databaseState === "online"
+                ? "Neon terhubung · data sintetis"
+                : databaseState === "checking"
+                  ? "Memeriksa database Neon…"
+                  : "Database Neon belum terhubung"}
+            </span>
+            {databaseState === "offline" && (
+              <Button className="text-button" onClick={() => void refresh()}>
+                Periksa ulang
+              </Button>
+            )}
+          </div>
           <form
             id="verification-form"
             toolname="match_synthetic_vehicle_plate"
@@ -346,7 +363,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   )}
                   <div>
                     <dt>Sumber</dt>
-                    <dd>Database penelitian sintetis.</dd>
+                    <dd>Neon · database penelitian sintetis.</dd>
                   </div>
                 </dl>
               </motion.div>

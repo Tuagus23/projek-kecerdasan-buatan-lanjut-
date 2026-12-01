@@ -2466,3 +2466,67 @@ pre {
     padding-inline: 6px;
   }
 }
+.database-connection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 12px 0 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--canvas);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+.database-connection .text-button {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  min-height: 28px;
+}
+.mobile-server-label {
+  display: none;
+}
+.database-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+.database-mini > svg {
+  width: 14px;
+  height: 14px;
+}
+.database-mini > .status-dot {
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .sidebar-bottom {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+  }
+  .database-mini {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.625rem;
+    gap: 6px;
+  }
+  .database-mini > svg {
+    display: none;
+  }
+  .mobile-server-label {
+    display: inline;
+  }
+  .connection-card p {
+    max-width: 145px;
+  }
+}

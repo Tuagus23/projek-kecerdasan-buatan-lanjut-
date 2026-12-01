@@ -119,9 +119,10 @@ export default function GuidePage() {
           </h2>
           <p>
             Deteksi, klasifikasi, dan OCR foto browser dapat dipakai tanpa
-            server Python. EasyOCR server, video, dan pencocokan sintetis
-            memerlukan backend riset. Untuk menjalankan secara lokal, instal
-            dependensi lalu buka dua terminal:
+            server Python. Pencocokan sintetis memakai database Neon melalui API
+            Next.js, dengan koneksi yang diatur pada environment server. EasyOCR
+            server dan video memerlukan backend riset. Untuk menjalankan secara
+            lokal, instal dependensi lalu buka dua terminal:
           </p>
           <h3>Server riset · direktori proyek</h3>
           <pre>

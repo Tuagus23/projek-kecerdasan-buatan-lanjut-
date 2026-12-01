@@ -13,3 +13,5 @@ __pycache__/
 /web/public/runtime/
 /web/public/RESEARCH.md
 /web/tsconfig.tsbuildinfo
+/web/.env*
+!/web/.env.example

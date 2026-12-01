@@ -10,6 +10,7 @@ import {
   GitBranch,
   RefreshCw,
   Cable,
+  Database,
   ChevronRight,
 } from "lucide-react";
 import {
@@ -37,7 +38,7 @@ const links = [
 ];
 export function AppSidebar() {
   const pathname = usePathname();
-  const { state, health, refresh } = useResearch();
+  const { state, health, databaseState, refresh } = useResearch();
   return (
     <aside className="app-sidebar" aria-label="Navigasi utama">
       <Link className="brand" href="/" aria-label="Lajur, beranda">
@@ -84,6 +85,7 @@ export function AppSidebar() {
             <span className="status-dot" data-state={state} />
           </div>
           <p>
+            <span className="mobile-server-label">Riset · </span>
             {state === "online"
               ? `Terhubung · ${health?.device.toUpperCase()}`
               : state === "checking"
@@ -102,6 +104,18 @@ export function AppSidebar() {
             <RefreshCw aria-hidden="true" />
             Periksa koneksi
           </Button>
+        </div>
+        <div className="database-mini">
+          <Database aria-hidden="true" />
+          <span>
+            Neon ·{" "}
+            {databaseState === "online"
+              ? "Terhubung"
+              : databaseState === "checking"
+                ? "Memeriksa…"
+                : "Belum terhubung"}
+          </span>
+          <span className="status-dot" data-state={databaseState} />
         </div>
         <a
           href={REPOSITORY_URL}

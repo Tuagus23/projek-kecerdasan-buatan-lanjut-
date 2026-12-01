@@ -101,6 +101,15 @@ export type Verification = {
   reason: string;
   record?: AdminRecord | null;
   mismatches: string[];
+  source?: "NEON_SYNTHETIC_DATABASE";
+  official?: false;
+};
+export type DatabaseHealth = {
+  status: "connected";
+  provider: "neon";
+  data_source: "synthetic";
+  records: number;
+  official_connected: false;
 };
 export type JobProgress = {
   timestamp: number;
