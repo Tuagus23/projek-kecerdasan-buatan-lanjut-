@@ -12,7 +12,7 @@ DETECTION_WEIGHTS = SSDLite320_MobileNet_V3_Large_Weights.COCO_V1
 MIN_DETECTION_SCORE = 0.50
 VEHICLE_LABELS = {
     DETECTION_WEIGHTS.meta["categories"].index(category): label
-    for category, label in (("bus", "bus"), ("car", "car"), ("motorcycle", "motorbike"))
+    for category, label in (("bus", "bus"), ("car", "car"), ("motorcycle", "motorbike"), ("truck", "truck"))
 }
 
 

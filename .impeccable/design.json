@@ -1,257 +1,440 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T14:08:32Z",
+  "generatedAt": "2026-12-01T11:19:36Z",
   "title": "Design System: Lajur",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Kertas krem",
-        "canonical": "oklch(96.7% 0.0095 93.6)",
+        "displayName": "Kertas dingin",
+        "canonical": "#f3f6fa",
         "tonalRamp": [
-          "oklch(15% 0.0095 93.6)",
-          "oklch(27% 0.0095 93.6)",
-          "oklch(38% 0.0095 93.6)",
-          "oklch(49% 0.0095 93.6)",
-          "oklch(61% 0.0095 93.6)",
-          "oklch(72% 0.0095 93.6)",
-          "oklch(84% 0.0095 93.6)",
-          "oklch(95% 0.0095 93.6)"
+          "oklch(15% 0.0062 255.5)",
+          "oklch(27% 0.0062 255.5)",
+          "oklch(38% 0.0062 255.5)",
+          "oklch(49% 0.0062 255.5)",
+          "oklch(61% 0.0062 255.5)",
+          "oklch(72% 0.0062 255.5)",
+          "oklch(84% 0.0062 255.5)",
+          "oklch(95% 0.0062 255.5)"
         ]
       },
       "sheet": {
         "role": "neutral",
-        "displayName": "Kertas panel",
-        "canonical": "oklch(99.7% 0.0054 95.1)",
+        "displayName": "Putih panel",
+        "canonical": "#fff",
         "tonalRamp": [
-          "oklch(15% 0.0054 95.1)",
-          "oklch(27% 0.0054 95.1)",
-          "oklch(38% 0.0054 95.1)",
-          "oklch(49% 0.0054 95.1)",
-          "oklch(61% 0.0054 95.1)",
-          "oklch(72% 0.0054 95.1)",
-          "oklch(84% 0.0054 95.1)",
-          "oklch(95% 0.0054 95.1)"
+          "oklch(15% 0.0000 0.0)",
+          "oklch(27% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Tinta arang",
-        "canonical": "oklch(25.4% 0.0057 121.9)",
+        "displayName": "Tinta blueprint",
+        "canonical": "#192d45",
         "tonalRamp": [
-          "oklch(15% 0.0057 121.9)",
-          "oklch(27% 0.0057 121.9)",
-          "oklch(38% 0.0057 121.9)",
-          "oklch(49% 0.0057 121.9)",
-          "oklch(61% 0.0057 121.9)",
-          "oklch(72% 0.0057 121.9)",
-          "oklch(84% 0.0057 121.9)",
-          "oklch(95% 0.0057 121.9)"
+          "oklch(15% 0.0512 253.8)",
+          "oklch(27% 0.0512 253.8)",
+          "oklch(38% 0.0512 253.8)",
+          "oklch(49% 0.0512 253.8)",
+          "oklch(61% 0.0512 253.8)",
+          "oklch(72% 0.0512 253.8)",
+          "oklch(84% 0.0512 253.8)",
+          "oklch(95% 0.0512 253.8)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Tinta abu zaitun",
-        "canonical": "oklch(46.3% 0.0160 116.2)",
+        "displayName": "Tinta sekunder",
+        "canonical": "#5a6a7d",
         "tonalRamp": [
-          "oklch(15% 0.0160 116.2)",
-          "oklch(27% 0.0160 116.2)",
-          "oklch(38% 0.0160 116.2)",
-          "oklch(49% 0.0160 116.2)",
-          "oklch(61% 0.0160 116.2)",
-          "oklch(72% 0.0160 116.2)",
-          "oklch(84% 0.0160 116.2)",
-          "oklch(95% 0.0160 116.2)"
+          "oklch(15% 0.0359 252.9)",
+          "oklch(27% 0.0359 252.9)",
+          "oklch(38% 0.0359 252.9)",
+          "oklch(49% 0.0359 252.9)",
+          "oklch(61% 0.0359 252.9)",
+          "oklch(72% 0.0359 252.9)",
+          "oklch(84% 0.0359 252.9)",
+          "oklch(95% 0.0359 252.9)"
         ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Garis kertas",
-        "canonical": "oklch(87.5% 0.0152 94.2)",
+        "displayName": "Garis dingin",
+        "canonical": "#dce3ec",
         "tonalRamp": [
-          "oklch(15% 0.0152 94.2)",
-          "oklch(27% 0.0152 94.2)",
-          "oklch(38% 0.0152 94.2)",
-          "oklch(49% 0.0152 94.2)",
-          "oklch(61% 0.0152 94.2)",
-          "oklch(72% 0.0152 94.2)",
-          "oklch(84% 0.0152 94.2)",
-          "oklch(95% 0.0152 94.2)"
+          "oklch(15% 0.0144 254.6)",
+          "oklch(27% 0.0144 254.6)",
+          "oklch(38% 0.0144 254.6)",
+          "oklch(49% 0.0144 254.6)",
+          "oklch(61% 0.0144 254.6)",
+          "oklch(72% 0.0144 254.6)",
+          "oklch(84% 0.0144 254.6)",
+          "oklch(95% 0.0144 254.6)"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Kuning rambu",
-        "canonical": "oklch(86.0% 0.1566 90.6)",
+        "displayName": "Kobalt tindakan",
+        "canonical": "#245ee9",
         "tonalRamp": [
-          "oklch(15% 0.1566 90.6)",
-          "oklch(27% 0.1566 90.6)",
-          "oklch(38% 0.1566 90.6)",
-          "oklch(49% 0.1566 90.6)",
-          "oklch(61% 0.1566 90.6)",
-          "oklch(72% 0.1566 90.6)",
-          "oklch(84% 0.1566 90.6)",
-          "oklch(95% 0.1566 90.6)"
+          "oklch(15% 0.2187 263.5)",
+          "oklch(27% 0.2187 263.5)",
+          "oklch(38% 0.2187 263.5)",
+          "oklch(49% 0.2187 263.5)",
+          "oklch(61% 0.2187 263.5)",
+          "oklch(72% 0.2187 263.5)",
+          "oklch(84% 0.2187 263.5)",
+          "oklch(95% 0.2187 263.5)"
         ]
       },
       "accent-hover": {
         "role": "primary",
-        "displayName": "Kuning rambu aktif",
-        "canonical": "oklch(82.0% 0.1591 87.1)",
+        "displayName": "Kobalt hover",
+        "canonical": "#1b4cc5",
         "tonalRamp": [
-          "oklch(15% 0.1591 87.1)",
-          "oklch(27% 0.1591 87.1)",
-          "oklch(38% 0.1591 87.1)",
-          "oklch(49% 0.1591 87.1)",
-          "oklch(61% 0.1591 87.1)",
-          "oklch(72% 0.1591 87.1)",
-          "oklch(84% 0.1591 87.1)",
-          "oklch(95% 0.1591 87.1)"
+          "oklch(15% 0.1958 263.7)",
+          "oklch(27% 0.1958 263.7)",
+          "oklch(38% 0.1958 263.7)",
+          "oklch(49% 0.1958 263.7)",
+          "oklch(61% 0.1958 263.7)",
+          "oklch(72% 0.1958 263.7)",
+          "oklch(84% 0.1958 263.7)",
+          "oklch(95% 0.1958 263.7)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Kobalt lembut",
+        "canonical": "#edf3ff",
+        "tonalRamp": [
+          "oklch(15% 0.0173 264.5)",
+          "oklch(27% 0.0173 264.5)",
+          "oklch(38% 0.0173 264.5)",
+          "oklch(49% 0.0173 264.5)",
+          "oklch(61% 0.0173 264.5)",
+          "oklch(72% 0.0173 264.5)",
+          "oklch(84% 0.0173 264.5)",
+          "oklch(95% 0.0173 264.5)"
         ]
       },
       "stage": {
         "role": "neutral",
-        "displayName": "Arang foto",
-        "canonical": "oklch(28.5% 0.0094 124.8)",
+        "displayName": "Biru panggung",
+        "canonical": "#142437",
         "tonalRamp": [
-          "oklch(15% 0.0094 124.8)",
-          "oklch(27% 0.0094 124.8)",
-          "oklch(38% 0.0094 124.8)",
-          "oklch(49% 0.0094 124.8)",
-          "oklch(61% 0.0094 124.8)",
-          "oklch(72% 0.0094 124.8)",
-          "oklch(84% 0.0094 124.8)",
-          "oklch(95% 0.0094 124.8)"
+          "oklch(15% 0.0422 253.5)",
+          "oklch(27% 0.0422 253.5)",
+          "oklch(38% 0.0422 253.5)",
+          "oklch(49% 0.0422 253.5)",
+          "oklch(61% 0.0422 253.5)",
+          "oklch(72% 0.0422 253.5)",
+          "oklch(84% 0.0422 253.5)",
+          "oklch(95% 0.0422 253.5)"
+        ]
+      },
+      "annotation": {
+        "role": "secondary",
+        "displayName": "Amber anotasi",
+        "canonical": "#ffdc73",
+        "tonalRamp": [
+          "oklch(15% 0.1301 91.2)",
+          "oklch(27% 0.1301 91.2)",
+          "oklch(38% 0.1301 91.2)",
+          "oklch(49% 0.1301 91.2)",
+          "oklch(61% 0.1301 91.2)",
+          "oklch(72% 0.1301 91.2)",
+          "oklch(84% 0.1301 91.2)",
+          "oklch(95% 0.1301 91.2)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Biru tinta navigasi",
+        "canonical": "#152c48",
+        "tonalRamp": [
+          "oklch(15% 0.0592 254.4)",
+          "oklch(27% 0.0592 254.4)",
+          "oklch(38% 0.0592 254.4)",
+          "oklch(49% 0.0592 254.4)",
+          "oklch(61% 0.0592 254.4)",
+          "oklch(72% 0.0592 254.4)",
+          "oklch(84% 0.0592 254.4)",
+          "oklch(95% 0.0592 254.4)"
         ]
       },
       "focus": {
         "role": "primary",
-        "displayName": "Cokelat rambu",
-        "canonical": "oklch(49.9% 0.1019 81.6)",
+        "displayName": "Kobalt fokus",
+        "canonical": "#245ee9",
         "tonalRamp": [
-          "oklch(15% 0.1019 81.6)",
-          "oklch(27% 0.1019 81.6)",
-          "oklch(38% 0.1019 81.6)",
-          "oklch(49% 0.1019 81.6)",
-          "oklch(61% 0.1019 81.6)",
-          "oklch(72% 0.1019 81.6)",
-          "oklch(84% 0.1019 81.6)",
-          "oklch(95% 0.1019 81.6)"
+          "oklch(15% 0.2187 263.5)",
+          "oklch(27% 0.2187 263.5)",
+          "oklch(38% 0.2187 263.5)",
+          "oklch(49% 0.2187 263.5)",
+          "oklch(61% 0.2187 263.5)",
+          "oklch(72% 0.2187 263.5)",
+          "oklch(84% 0.2187 263.5)",
+          "oklch(95% 0.2187 263.5)"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Hijau status",
+        "canonical": "#236848",
+        "tonalRamp": [
+          "oklch(15% 0.0870 159.8)",
+          "oklch(27% 0.0870 159.8)",
+          "oklch(38% 0.0870 159.8)",
+          "oklch(49% 0.0870 159.8)",
+          "oklch(61% 0.0870 159.8)",
+          "oklch(72% 0.0870 159.8)",
+          "oklch(84% 0.0870 159.8)",
+          "oklch(95% 0.0870 159.8)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Merah tinjauan",
+        "canonical": "#a33235",
+        "tonalRamp": [
+          "oklch(15% 0.1486 23.1)",
+          "oklch(27% 0.1486 23.1)",
+          "oklch(38% 0.1486 23.1)",
+          "oklch(49% 0.1486 23.1)",
+          "oklch(61% 0.1486 23.1)",
+          "oklch(72% 0.1486 23.1)",
+          "oklch(84% 0.1486 23.1)",
+          "oklch(95% 0.1486 23.1)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Judul halaman",
-        "purpose": "Memberi judul pada area kerja."
+        "purpose": "Menamai ruang foto, video, atau eksperimen."
+      },
+      "headline": {
+        "displayName": "Judul kelompok bukti",
+        "purpose": "Memisahkan identifikasi dan kelompok riset."
       },
       "title": {
         "displayName": "Judul panel",
-        "purpose": "Membedakan analisis dan hasil pada satu layar."
+        "purpose": "Menamai kontrol dan hasil analisis."
       },
       "body": {
-        "displayName": "Teks penjelas",
-        "purpose": "Menjelaskan jenis foto dan pemrosesan di browser."
+        "displayName": "Teks antarmuka",
+        "purpose": "Membawa penjelasan dalam ruang kerja."
       },
       "label": {
         "displayName": "Label kontrol",
-        "purpose": "Menamai pilihan mode analisis."
+        "purpose": "Menamai metode, sumber, dan input."
+      },
+      "numeric": {
+        "displayName": "Skor dan numerik",
+        "purpose": "Menyandingkan nilai aktual dengan angka monospace."
+      },
+      "plate-reading": {
+        "displayName": "Bacaan pelat",
+        "purpose": "Menampilkan kandidat NRKB yang diperiksa."
+      },
+      "command": {
+        "displayName": "Perintah pelatihan",
+        "purpose": "Menampilkan perintah aktual yang dapat disalin."
       }
     },
-    "shadows": [
-      {
-        "name": "garis-kotak",
-        "value": "inset 0 0 0 1px #211b13, 0 0 0 1px #211b13",
-        "purpose": "Menjaga tepi kotak tetap terlihat di atas foto."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "perubahan-keadaan",
-        "value": "150ms",
-        "purpose": "Melembutkan perubahan latar kontrol dan redupnya kotak."
+        "name": "ease-press-and-state",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Easing gerak tekan tombol dan perubahan tampilan/bukti."
       },
       {
-        "name": "indikator-proses",
-        "value": "1.1s ease-in-out infinite alternate",
-        "purpose": "Menandai saat model dimuat atau foto dianalisis."
+        "name": "form-and-chips",
+        "value": "150ms",
+        "purpose": "Perubahan garis dan latar input, select, dan contoh NRKB."
+      },
+      {
+        "name": "action-and-navigation",
+        "value": "160ms",
+        "purpose": "Perubahan warna navigasi, tombol utama, dan contoh foto; gerak tekan 1px."
+      },
+      {
+        "name": "finding-hover",
+        "value": "170ms",
+        "purpose": "Perubahan latar baris temuan."
+      },
+      {
+        "name": "evidence-and-view",
+        "value": "180ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Opasitas visible-to-visible 0.65 ke 1 pada pergantian tampilan dan bukti foto; dilewati untuk reduced motion."
+      },
+      {
+        "name": "annotation-and-drop",
+        "value": "180ms",
+        "purpose": "Opasitas/garis kotak dan latar/garis area unggah; kotak tidak terpilih beropasitas 0.42."
+      },
+      {
+        "name": "processing-scan",
+        "value": "2.2s linear infinite",
+        "purpose": "Garis scan di atas media aktual selama proses."
+      },
+      {
+        "name": "result-skeleton",
+        "value": "1.5s ease-in-out infinite alternate",
+        "purpose": "Perubahan warna tiga baris skeleton selama proses."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Transisi CSS dipersingkat; animasi tampilan/bukti dilewati, scan/skeleton statis, pergeseran tekan dihilangkan, dan scroll-behavior auto."
       }
     ],
     "breakpoints": [
       {
-        "name": "susun-vertikal",
-        "value": "800px"
+        "name": "wide-inspector",
+        "value": "1600px"
       },
       {
-        "name": "ponsel-sempit",
-        "value": "412px"
+        "name": "compact-desktop",
+        "value": "1220px"
+      },
+      {
+        "name": "horizontal-navigation",
+        "value": "1000px"
+      },
+      {
+        "name": "stacked-workbench",
+        "value": "740px"
+      },
+      {
+        "name": "stacked-model-rows",
+        "value": "600px"
+      },
+      {
+        "name": "short-navigation-labels",
+        "value": "460px"
       }
     ]
   },
   "components": [
     {
-      "name": "Tombol unggah",
+      "name": "Tombol utama",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Membuka pemilih foto.",
-      "html": "<button class=\"ds-upload\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 12.5h12M7 10V2m-3 3 3-3 3 3\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Pilih foto</button>",
-      "css": ".ds-upload { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 7px; background: var(--accent, #f8cc40); color: var(--ink, #222320); font: inherit; font-weight: 740; cursor: pointer; transition: background 150ms; } .ds-upload:hover { background: var(--accent-hover, #f0bc27); } .ds-upload:active { background: #eeb119; } .ds-upload:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+      "description": "Pilih foto/video atau jalankan pencocokan.",
+      "html": "<button class=\"ds-button\" type=\"button\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Pilih foto</button>",
+      "css": ".ds-button{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 17px;border:0;border-radius:8px;background:var(--accent,#245ee9);color:#fff;font-size:.875rem;font-weight:700;cursor:pointer;transition:background 160ms,color 160ms,transform 160ms var(--ease,cubic-bezier(.16,1,.3,1));}.ds-button:hover{background:var(--accent-hover,#1b4cc5);}.ds-button:active{transform:translateY(1px);}.ds-button:focus-visible{outline:3px solid var(--focus,#245ee9);outline-offset:4px;}.ds-button:disabled{opacity:.55;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
     },
     {
-      "name": "Aksi foto contoh",
+      "name": "Aksi teks",
       "kind": "button",
-      "description": "Menjalankan analisis pada foto yang sudah tersedia.",
-      "html": "<button class=\"ds-example\" type=\"button\">Analisis foto contoh <svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 6h9m-4-4 4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button>",
-      "css": ".ds-example { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 4px 2px; color: var(--ink, #222320); background: transparent; border: 0; font-size: 0.87rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; } .ds-example:hover { color: var(--focus, #805c03); } .ds-example:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+      "refersTo": "button-text",
+      "description": "Aksi sekunder: coba lagi, ekspor, atau periksa server.",
+      "html": "<button class=\"ds-text\" type=\"button\">Periksa koneksi</button>",
+      "css": ".ds-text{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 0;border:0;background:transparent;color:#2453a2;font-size:.8125rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;}.ds-text:hover{color:#133e80;}.ds-text:focus-visible{outline:3px solid var(--focus,#245ee9);outline-offset:4px;}"
     },
     {
-      "name": "Pilihan mode",
+      "name": "NRKB lengkap",
       "kind": "input",
-      "refersTo": "mode-selected",
-      "description": "Memilih deteksi banyak kendaraan atau klasifikasi satu kendaraan.",
-      "html": "<fieldset class=\"ds-mode\"><legend>Mode analisis</legend><div class=\"ds-segments\"><label class=\"ds-mode-label\"><input type=\"radio\" name=\"ds-analysis\" checked><span>Deteksi</span></label><label class=\"ds-mode-label\"><input type=\"radio\" name=\"ds-analysis\"><span>Klasifikasi</span></label></div></fieldset>",
-      "css": ".ds-mode { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; min-width: 0; margin: 0; padding: 0; border: 0; } .ds-mode legend { margin-bottom: 8px; font-size: 0.84rem; font-weight: 650; } .ds-segments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; padding: 3px; border: 1px solid var(--rule, #d9d6cb); border-radius: 8px; background: var(--paper, #f6f4ed); } .ds-mode-label { position: relative; text-align: center; } .ds-mode-label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-mode-label span { display: block; padding: 9px 6px; border-radius: 5px; color: var(--muted, #585a50); font-size: 0.9rem; font-weight: 650; } .ds-mode-label input:hover + span { background: #eae6da; } .ds-mode-label input:checked + span { background: var(--ink, #222320); color: var(--sheet, #fffefa); } .ds-mode-label input:focus-visible + span { outline: 2px solid var(--focus, #805c03); outline-offset: 2px; }"
+      "refersTo": "field",
+      "description": "Input bacaan pelat yang diperiksa sebelum pencocokan.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-nrkb\">NRKB lengkap</label><input class=\"ds-input\" id=\"ds-nrkb\" type=\"text\" placeholder=\"DK 1234 ABC\" maxlength=\"24\" autocomplete=\"off\" spellcheck=\"false\">",
+      "css": ".ds-field-label{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:block;margin-bottom:8px;color:var(--ink,#192d45);font-size:.875rem;font-weight:650;line-height:1.6;}.ds-input{font-family:var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);width:100%;min-width:0;min-height:46px;padding:10px 13px;border:1px solid #bdcadb;border-radius:8px;background:var(--sheet,#fff);color:var(--ink,#192d45);font-size:1rem;font-weight:500;letter-spacing:.035em;text-transform:uppercase;caret-color:var(--accent,#245ee9);transition:border-color 150ms,background-color 150ms;}.ds-input::placeholder{color:#62738a;opacity:1;}.ds-input:hover{border-color:#7d93af;}.ds-input:focus-visible{outline:3px solid var(--focus,#245ee9);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
     },
     {
-      "name": "Area unggah",
-      "kind": "card",
-      "description": "Menampung aksi pilih berkas dan keterangan format.",
-      "html": "<div class=\"ds-drop\"><button class=\"ds-upload\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 12.5h12M7 10V2m-3 3 3-3 3 3\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Pilih foto</button><p class=\"ds-drop-hint\">Atau seret foto ke sini</p><small>JPG, PNG, atau WebP · Maks. 10 MB</small></div>",
-      "css": ".ds-upload { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 7px; background: var(--accent, #f8cc40); color: var(--ink, #222320); font: inherit; font-weight: 740; cursor: pointer; transition: background 150ms; } .ds-upload:hover { background: var(--accent-hover, #f0bc27); } .ds-upload:active { background: #eeb119; } .ds-upload:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; } .ds-drop { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; padding: 16px 8px; border: 1px dashed #a8a293; border-radius: 8px; background: #faf8f1; color: var(--muted, #585a50); text-align: center; transition: border-color 150ms, background 150ms; } .ds-drop:focus-within { border-color: var(--focus, #805c03); } .ds-drop-hint { margin: 9px 0 2px; font-size: 0.84rem; } .ds-drop small { font-size: 0.75rem; }"
-    },
-    {
-      "name": "Tautan repositori",
+      "name": "Navigasi ruang kerja",
       "kind": "nav",
-      "description": "Membuka kode dan hasil eksperimen proyek.",
-      "html": "<a class=\"ds-project-link\" href=\"https://github.com/Tuagus23/projek-kecerdasan-buatan-lanjut-\">GitHub <svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 10 10 2m-6 0h6v6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
-      "css": ".ds-project-link { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: inline-flex; align-items: center; gap: 10px; color: var(--ink, #222320); font-size: 0.88rem; font-weight: 650; text-underline-offset: 0.23em; } .ds-project-link:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; }"
+      "refersTo": "navigation",
+      "description": "Pilihan foto, video, dan eksperimen pada bidang biru tinta.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Ruang kerja\"><button type=\"button\" aria-pressed=\"true\">Analisis foto</button><button type=\"button\" aria-pressed=\"false\">Pelacakan video</button><button type=\"button\" aria-pressed=\"false\">Model &amp; eksperimen</button></nav>",
+      "css": ".ds-nav{display:grid;gap:8px;padding:18px;background:var(--sidebar,#152c48);}.ds-nav button{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 14px;border:0;border-radius:9px;color:#c6d3e5;background:transparent;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer;transition:color 160ms,background 160ms;}.ds-nav button:hover{color:#fff;background:#223c5c;}.ds-nav button[aria-pressed=\"true\"]{background:var(--accent-soft,#edf3ff);color:#174dbd;font-weight:750;}.ds-nav button:focus-visible{outline:3px solid #95b8ff;outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
     },
     {
-      "name": "Baris hasil deteksi",
+      "name": "Contoh NRKB",
+      "kind": "chip",
+      "description": "Tombol untuk mengisi rekaman sintetis yang tersedia.",
+      "html": "<button class=\"ds-chip\" type=\"button\">DK 1234 ABC</button>",
+      "css": ".ds-chip{font-family:var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);min-height:40px;padding:7px 9px;border:1px solid var(--rule,#dce3ec);border-radius:6px;color:#435b78;background:#f6f8fb;font-size:.6875rem;cursor:pointer;transition:background 150ms,border-color 150ms;}.ds-chip:hover{background:var(--accent-soft,#edf3ff);border-color:#9db9f0;color:#214d96;}.ds-chip:focus-visible{outline:3px solid var(--focus,#245ee9);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
+    },
+    {
+      "name": "Sumber sintetis",
+      "kind": "chip",
+      "refersTo": "source-tag",
+      "description": "Label sumber data noninteraktif di kepala pencocokan.",
+      "html": "<span class=\"ds-source\">Data sintetis</span>",
+      "css": ".ds-source{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:inline-block;color:#76520d;background:#fff3d8;border-radius:5px;padding:4px 8px;font-size:.6875rem;font-weight:750;line-height:1.6;}"
+    },
+    {
+      "name": "Panel inspector",
+      "kind": "card",
+      "refersTo": "inspector",
+      "description": "Wadah putih untuk pilihan sumber dan metode.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-heading\"><h2>Analisis foto</h2></div><p>Foto mode riset dikirim ke server untuk OCR. Periksa bacaan pelat sebelum pencocokan.</p></section>",
+      "css": ".ds-panel{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;min-width:0;width:304px;max-width:100%;padding:22px;border:1px solid var(--rule,#dce3ec);border-radius:var(--radius,14px);background:var(--sheet,#fff);color:var(--ink,#192d45);}.ds-panel-heading{padding-bottom:19px;border-bottom:1px solid var(--rule,#dce3ec);}.ds-panel h2{margin:0;font-size:1.0625rem;line-height:1.4;font-weight:800;letter-spacing:-.02em;}.ds-panel p{margin:20px 0 0;color:var(--muted,#5a6a7d);font-size:.875rem;line-height:1.65;}"
+    },
+    {
+      "name": "Baris temuan",
       "kind": "custom",
-      "description": "Menyandingkan ID kotak, label kendaraan, dan skor deteksi.",
-      "html": "<button class=\"ds-result\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-result-id\">1</span><span>Motor</span><span class=\"ds-result-score\">79,7%</span></button>",
-      "css": ".ds-result { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 42px; width: 100%; padding: 6px 4px; border: 0; border-block: 1px solid var(--rule, #d9d6cb); background: transparent; color: var(--ink, #222320); text-align: left; font-size: 0.9rem; cursor: pointer; } .ds-result:hover { background: #f4f1e7; } .ds-result[aria-pressed=\"true\"] { background: #fbefbf; } .ds-result:focus-visible { outline: 3px solid var(--focus, #805c03); outline-offset: 4px; } .ds-result-id { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #f0eddf; font-size: 0.74rem; font-weight: 750; } .ds-result-score { color: var(--muted, #585a50); font-variant-numeric: tabular-nums; }"
+      "refersTo": "result-row",
+      "description": "Nomor, kandidat bacaan, dan skor kendaraan yang terkait anotasi.",
+      "html": "<button class=\"ds-result\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-id\">1</span><span class=\"ds-result-label\">Motor<small>NRKB belum terbaca</small></span><span class=\"ds-score\">79,7%<span class=\"ds-meter\"><i></i></span></span></button>",
+      "css": ".ds-result{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 10px;background:transparent;border:0;border-radius:6px;color:var(--ink,#192d45);text-align:left;cursor:pointer;transition:background 170ms;}.ds-result:hover{background:#f3f7fc;}.ds-result[aria-pressed=\"true\"]{background:var(--accent-soft,#edf3ff);}.ds-result:focus-visible{outline:3px solid var(--focus,#245ee9);outline-offset:4px;}.ds-id{font-family:var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--rule,#dce3ec);border-radius:6px;color:var(--muted,#5a6a7d);font-size:.75rem;}.ds-result[aria-pressed=\"true\"] .ds-id{background:var(--annotation,#ffdc73);border-color:var(--annotation,#ffdc73);color:#23374f;}.ds-result-label{flex:1;font-size:.875rem;font-weight:750;}.ds-result-label small{display:block;margin-top:3px;font-size:.75rem;font-weight:450;color:var(--muted,#5a6a7d);}.ds-score{font-family:var(--mono,\"IBM Plex Mono\",ui-monospace,monospace);display:grid;justify-items:end;gap:6px;min-width:70px;font-size:.75rem;font-weight:500;}.ds-meter{width:60px;height:3px;background:#dce6f4;border-radius:2px;overflow:hidden;}.ds-meter i{display:block;height:100%;background:var(--accent,#245ee9);transform:scaleX(.797);transform-origin:left;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
     },
     {
-      "name": "Kotak kendaraan",
+      "name": "Anotasi kendaraan",
       "kind": "custom",
       "refersTo": "object-label",
-      "description": "Menandai batas kendaraan dengan nomor yang sama seperti baris hasil.",
-      "html": "<div class=\"ds-stage\"><div class=\"ds-box\"><span class=\"ds-box-label\">1 Motor</span></div></div>",
-      "css": ".ds-stage { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; position: relative; min-height: 105px; background: var(--stage, #292b26); } .ds-box { position: absolute; inset: 14px 22%; border: 2px solid var(--accent, #f8cc40); box-shadow: inset 0 0 0 1px #211b13, 0 0 0 1px #211b13; } .ds-box-label { position: absolute; left: -1px; top: 0; padding: 2px 5px; color: var(--ink, #222320); background: var(--accent, #f8cc40); font-size: 0.75rem; font-weight: 750; line-height: 1.15; }"
+      "description": "Kotak amber bernomor di atas media aktual; contoh ini mengisolasi bentuknya.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-box\"><span>1 Motor</span></div></div>",
+      "css": ".ds-stage{font-family:\"Manrope Variable\",\"Segoe UI\",sans-serif;position:relative;min-height:125px;background:var(--stage,#142437);overflow:hidden;}.ds-box{position:absolute;inset:18px 22%;border:2px solid var(--annotation,#ffdc73);transition:opacity 180ms,border-color 180ms;}.ds-box span{position:absolute;top:0;left:-1px;padding:3px 6px;background:var(--annotation,#ffdc73);color:#17273c;white-space:nowrap;line-height:1.2;font-size:.75rem;font-weight:800;}@media(prefers-reduced-motion:reduce){.ds-button,.ds-example,.ds-input,.ds-nav button,.ds-chip,.ds-result,.ds-box{transition-duration:.01ms!important;}.ds-button:active{transform:none;}}"
     }
   ],
   "narrative": {
-    "northStar": "Lembar survei jalan",
-    "overview": "Permukaan krem, garis tipis, dan angka kecil mengambil bahasa visual dari lembar survei jalan. Foto menjadi tempat mencatat temuan. Panel analisis menata tindakan dan hasil di dekat foto.\n\nKuning rambu menghubungkan tombol unggah dengan kotak kendaraan. Setiap kotak memakai nomor yang sama dengan baris hasil sehingga foto dan daftar bisa dibaca bersamaan.",
+    "northStar": "Lembar inspeksi teknis",
+    "overview": "Kertas putih dingin, tinta biru, dan garis pemisah halus membentuk ruang kerja inspeksi yang tenang dan padat informasi. Navigasi biru tinta menjadi struktur yang menetap; foto, temuan, dan bukti pelat tetap menjadi materi utama yang diperiksa.\n\nKobalt menandai tindakan dan pilihan aktif. Amber menautkan nomor temuan dengan anotasi kendaraan. Manrope membawa bahasa antarmuka, sedangkan IBM Plex Mono menampilkan bacaan, ukuran, ID, skor, dan perintah yang benar-benar digunakan.",
     "keyCharacteristics": [
-      "Foto dengan anotasi bernomor.",
-      "Panel terang dengan garis pemisah tipis.",
-      "Kuning rambu untuk tindakan utama dan temuan."
+      "Kertas putih dingin dengan navigasi biru tinta.",
+      "Kobalt untuk tindakan; amber untuk hubungan temuan dan anotasi.",
+      "Foto aktual, bukti terkelompok, dan numerik monospace yang fungsional.",
+      "Umpan balik keadaan yang singkat dan tetap terbaca dengan gerak dikurangi."
     ],
-    "rules": [],
-    "dos": [],
-    "donts": []
+    "rules": [
+      {
+        "name": "The Action and Evidence Rule",
+        "body": "Gunakan kobalt untuk tindakan dan pilihan aktif, serta amber untuk anotasi kendaraan dan hubungan nomor temuan; pertahankan penanda sumber sintetis yang eksplisit.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Readings Rule",
+        "body": "Pakai monospace pada bacaan pelat, skor, ukuran, ID, kode wilayah, dan perintah aktual; pertahankan teks antarmuka dalam Manrope.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Inspection Rule",
+        "body": "Bangun hierarki melalui garis, ruang, dan warna permukaan; pertahankan panel inspeksi tanpa bayangan.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pertahankan kaitan nomor antara temuan, anotasi kendaraan, dan bukti terpilih.",
+      "Do gunakan kobalt untuk tindakan dan amber untuk anotasi serta nomor temuan terpilih.",
+      "Do tampilkan bacaan, ukuran, skor, ID, dan perintah aktual dengan IBM Plex Mono.",
+      "Do jaga fokus keyboard, nama aksesibel lengkap, dan umpan balik proses saat gerak dikurangi.",
+      "Do pertahankan label sumber sintetis dan kelompok observasi yang berbeda dari pencocokan administrasi."
+    ],
+    "donts": [
+      "Don't kembalikan palet krem/kuning tindakan, Instrument Sans, atau batas konten 1160px dari sistem terdahulu.",
+      "Don't tambahkan kisi blueprint dekoratif atau angka teknis yang tidak merepresentasikan nilai aktual.",
+      "Don't beri bayangan pada panel inspeksi atau mengganti foto kerja dengan ilustrasi dekoratif.",
+      "Don't ubah transisi keadaan menjadi animasi masuk dari opasitas nol atau koreografi berurutan."
+    ]
   }
 }

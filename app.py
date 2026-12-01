@@ -22,7 +22,7 @@ CHECKPOINT_PATHS = {
     "MobileNetV3 Small (sampel Drive)": Path("artifacts/drive_subset/mobilenet_v3_small.pt"),
     "CNN (sampel Drive)": Path("artifacts/drive_subset/cnn.pt"),
 }
-CLASS_LABELS = {"bus": "Bus", "car": "Mobil", "motorbike": "Motor"}
+CLASS_LABELS = {"bus": "Bus", "car": "Mobil", "motorbike": "Motor", "truck": "Truk"}
 MAX_UPLOAD_MB = 10
 MAX_IMAGE_PIXELS = 32_000_000
 DETECT_MODE = "Deteksi kendaraan"
@@ -138,7 +138,7 @@ def show_detection(photo: Image.Image) -> None:
         return
 
     if not detections:
-        st.info(f"Tidak ada bus, mobil, atau motor dengan skor deteksi minimal {MIN_DETECTION_SCORE:.0%}.")
+        st.info(f"Tidak ada bus, mobil, motor, atau truk dengan skor deteksi minimal {MIN_DETECTION_SCORE:.0%}.")
         photo.thumbnail((900, 640))
         st.image(photo, alt="Foto kendaraan yang diunggah")
         return

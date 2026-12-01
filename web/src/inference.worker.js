@@ -3,6 +3,7 @@ import wasmModule from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 import wasmBinary from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 
 const LABELS = ['bus', 'car', 'motorbike'];
+const DETECTION_LABELS = [...LABELS, 'truck'];
 const DETECTION_THRESHOLD = 0.5;
 const OVERLAP_THRESHOLD = 0.55;
 const DETECTION_LIMIT = 300;
@@ -23,7 +24,7 @@ let queue = Promise.resolve();
 
 async function sessionFor(mode) {
   if (!sessions.has(mode)) {
-    const modelUrl = new URL(`${import.meta.env.BASE_URL}models/${MODEL[mode].filename}`, self.location.origin);
+    const modelUrl = new URL(`${import.meta.env.BASE_URL}models/${MODEL[mode].filename}?schema=2`, self.location.origin);
     const session = await InferenceSession.create(modelUrl.href, { executionProviders: ['wasm'] });
     sessions.set(mode, session);
   }
@@ -43,15 +44,15 @@ function overlap(first, second) {
 
 function detectedVehicles(boxes, scores) {
   const count = boxes.length / 4;
-  if (!Number.isInteger(count) || scores.length !== count * LABELS.length) {
+  if (!Number.isInteger(count) || scores.length !== count * DETECTION_LABELS.length) {
     throw new Error('Unexpected detector output shape.');
   }
 
   const detections = [];
-  for (const [classIndex, label] of LABELS.entries()) {
+  for (const [classIndex, label] of DETECTION_LABELS.entries()) {
     const candidates = [];
     for (let index = 0; index < count; index += 1) {
-      const score = scores[index * LABELS.length + classIndex];
+      const score = scores[index * DETECTION_LABELS.length + classIndex];
       if (!(score >= DETECTION_THRESHOLD)) continue;
 
       const box = Array.from(boxes.subarray(index * 4, index * 4 + 4), clampCoordinate);

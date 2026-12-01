@@ -33,7 +33,7 @@ class BrowserDetector(nn.Module):
         self.register_buffer("std", torch.tensor(model.transform.image_std).reshape(1, 3, 1, 1))
 
         category_ids = {name: category for category, name in VEHICLE_LABELS.items()}
-        self.register_buffer("category_ids", torch.tensor([category_ids[name] for name in CLASSES]))
+        self.register_buffer("category_ids", torch.tensor([category_ids[name] for name in (*CLASSES, "truck")]))
 
         # The SSD input is fixed at 320 x 320, so all photos share these anchor boxes.
         sample = torch.zeros(1, 3, 320, 320)

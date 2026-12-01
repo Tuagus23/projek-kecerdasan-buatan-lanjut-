@@ -1,6 +1,14 @@
 # Klasifikasi kendaraan v2
 
-Demo mendeteksi bus, mobil, dan motor dalam foto. Eksperimennya membandingkan CNN dari notebook lama dengan MobileNetV3 Small berbobot awal ImageNet untuk klasifikasi satu kendaraan.
+## Ruang riset TNKB Bali
+
+Lajur kini memiliki alur foto dengan OCR NRKB, video dengan ID track dan konsensus bacaan, pencocokan administrasi sintetis, serta perangkat pelatihan/evaluasi detektor pelat dan CNN atribut single/multi-task. Deteksi kendaraan mendukung bus, mobil, motor, dan truk; pengklasifikasi arsip tetap tiga kelas.
+
+Jalankan `python -m pip install -r requirements-research.txt`, build `web` dengan `npm ci` dan `npm run build`, kemudian jalankan `python -m uvicorn api:app --host 127.0.0.1 --port 8000` dari root proyek. Buka [aplikasi lokal](http://127.0.0.1:8000). Lihat [panduan riset](RESEARCH.md) untuk anotasi, pelatihan, evaluasi, sumber baseline, serta batas implementasi.
+
+Model khusus Bali, merek/model/warna, dan integrasi pemerintah belum tersedia. UI menampilkan ketersediaan checkpoint dan memberi label eksplisit untuk data sintetis. OCR/video memerlukan server Python; deployment Vite statis hanya menjalankan model browser.
+
+Demo mendeteksi bus, mobil, motor, dan truk dalam foto. Eksperimennya membandingkan CNN dari notebook lama dengan MobileNetV3 Small berbobot awal ImageNet untuk klasifikasi satu kendaraan dalam tiga kelas arsip.
 
 Confusion matrix di notebook lama mencatat 378 prediksi benar dari 400 gambar (94,5%). Sel pembagian data mencatat 399 gambar test. Pakai hasil dari `compare` untuk menilai kedua model pada pembagian data v2.
 
@@ -16,9 +24,9 @@ npm run dev
 
 Untuk Vercel, gunakan root `web`, preset Vite, `npm run build`, dan output `dist`.
 
-- Detektor adalah ekspor SSDLite320 MobileNetV3 Large dengan bobot COCO V1 TorchVision. [Model TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) · [Ketentuan COCO](https://cocodataset.org/dataset/termsofuse.htm)
+- Detektor adalah ekspor SSDLite320 MobileNetV3 Large dengan bobot COCO V1 TorchVision. [Model TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) Â· [Ketentuan COCO](https://cocodataset.org/dataset/termsofuse.htm)
 - Pengklasifikasi adalah MobileNetV3 Small dari eksperimen arsip proyek ini dengan bobot awal ImageNet. Keduanya dapat diekspor ulang dengan `python -m pip install onnx` lalu `python export_models.py` dari root proyek. Ekspor klasifikasi memerlukan checkpoint eksperimen di `artifacts/balanced_archive/`. [Ketentuan bobot TorchVision](https://github.com/pytorch/vision#pre-trained-model-license)
-- Foto contoh oleh Nugroho Adie, dikecilkan dan dikonversi ke WebP. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traffic_in_the_street_of_Casablanca,_Jakarta;_November_2011.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Foto contoh oleh Nugroho Adie, dikecilkan dan dikonversi ke WebP. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traffic_in_the_street_of_Casablanca,_Jakarta;_November_2011.jpg) Â· [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 
 ## Demo Streamlit
 
@@ -29,7 +37,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-- **Deteksi kendaraan** membuka mode bawaan. Unggah foto jalan untuk melihat kotak, kelas, dan skor tiap kendaraan. Detektor SSDLite memakai bobot COCO dan menampilkan deteksi bus, mobil, atau motor dengan skor minimal 50%. Bobot diunduh saat pertama kali dipakai. [Dokumentasi TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html)
+- **Deteksi kendaraan** membuka mode bawaan. Unggah foto jalan untuk melihat kotak, kelas, dan skor tiap kendaraan. Detektor SSDLite memakai bobot COCO dan menampilkan deteksi bus, mobil, motor, atau truk dengan skor minimal 50%. Bobot diunduh saat pertama kali dipakai. [Dokumentasi TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html)
 - **Klasifikasi satu kendaraan** memakai checkpoint di `artifacts/` atau `data/legacy/model_best.pth` jika tersedia. Unggah foto atau potongan yang berfokus pada satu kendaraan. Skor yang tampil berasal dari softmax tiga kelas.
 
 Untuk memakai checkpoint dari lokasi lain, atur `$env:VEHICLE_CHECKPOINT` ke path file sebelum membuka demo. Pengaturan ini membuka mode klasifikasi secara bawaan. Gunakan checkpoint yang sumbernya kamu kenal.
@@ -91,3 +99,8 @@ Pengujian awal memakai 90 foto dari `Data Awal` dengan 30 foto per kelas. Kedua 
 | MobileNetV3 Small pretrained | 8 dari 9 | 0,886 |
 
 Jumlah gambar test ini cukup untuk memeriksa bahwa alur klasifikasi berjalan. Ukur performa dengan pembagian data yang lebih besar sebelum membandingkannya dengan hasil notebook lama. Hasil uji coba tersimpan di `artifacts/drive_subset/evaluation/comparison.json`. Kedua model uji coba bisa dipilih di demo saat checkpoint-nya tersedia.
+
+
+### Notebook OOP dan visualisasi
+
+Notebook `Lajur_Riset_Lengkap_Colab.ipynb` memakai objek data, trainer, evaluator dan visualizer yang sama dengan CLI. Laporan mencakup ROC/PR, confusion matrix ternormalisasi, calibration/ECE/Brier/NLL, CI 95%, paired bootstrap, CSV probabilitas, LIME, TensorBoard dan ekspor ONNX untuk Netron. Instal dependensi melalui `python -m pip install -r requirements-research.txt`. Tambahkan `--tensorboard` pada `experiment.py train` untuk event selama training. Detail protokol dan keterbatasan ada di `RESEARCH.md`.
