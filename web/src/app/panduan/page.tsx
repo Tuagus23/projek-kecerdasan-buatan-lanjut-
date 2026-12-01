@@ -54,8 +54,13 @@ export default function GuidePage() {
             <div>
               <dt>OCR pelat</dt>
               <dd>
-                Mengirim foto ke server riset untuk deteksi kendaraan dan
-                kandidat bacaan pelat. Hasil OCR harus diperiksa pada foto.
+                Mode browser memakai Tesseract LSTM dan tidak mengirim foto ke
+                server. Untuk foto kendaraan, pelat dicari pada kendaraan yang
+                terdeteksi; jika belum terbaca, tekan Pilih area pelat dan
+                tandai nomor utama. Kamu juga bisa mengatur batas area melalui
+                keyboard. Mode server memakai EasyOCR jika backend riset
+                terhubung. Hasil keduanya merupakan kandidat yang harus
+                diperiksa pada foto.
               </dd>
             </div>
             <div>
@@ -113,9 +118,10 @@ export default function GuidePage() {
             Siapkan server dan eksperimen
           </h2>
           <p>
-            Deteksi dan klasifikasi browser dapat dipakai tanpa server Python.
-            OCR, video, dan pencocokan sintetis memerlukan backend riset. Untuk
-            menjalankan secara lokal, instal dependensi lalu buka dua terminal:
+            Deteksi, klasifikasi, dan OCR foto browser dapat dipakai tanpa
+            server Python. EasyOCR server, video, dan pencocokan sintetis
+            memerlukan backend riset. Untuk menjalankan secara lokal, instal
+            dependensi lalu buka dua terminal:
           </p>
           <h3>Server riset · direktori proyek</h3>
           <pre>

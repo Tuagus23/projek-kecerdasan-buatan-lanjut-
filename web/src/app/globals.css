@@ -2329,3 +2329,140 @@ pre {
     animation-duration: 2.5s;
   }
 }
+.ocr-options {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px;
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.ocr-options label {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.ocr-options select {
+  margin-top: 7px;
+  min-height: 44px;
+  font-size: 0.75rem;
+}
+.ocr-options p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.plate-region-controls {
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.plate-region-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plate-region-heading > div {
+  flex: 1;
+}
+.plate-region-heading strong {
+  font-size: 0.8125rem;
+}
+.plate-region-heading p {
+  margin: 4px 0 0;
+  max-width: 75ch;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.plate-region-heading .button {
+  font-size: 0.75rem;
+  flex: none;
+}
+.plate-region-heading .text-button {
+  font-size: 0.75rem;
+  flex: none;
+  min-height: 44px;
+}
+.plate-region-editor {
+  margin-top: 17px;
+  padding: 15px;
+  background: var(--canvas);
+  border-radius: 9px;
+}
+.plate-region-editor > p {
+  margin: 0 0 12px;
+  max-width: 90ch;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.plate-region-image {
+  position: relative;
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.plate-region-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.plate-region-box {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--annotation);
+  box-shadow: 0 0 0 1px var(--ink) inset;
+  background: #ffdc7315;
+}
+.plate-region-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 100px));
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 13px 0 0;
+}
+.plate-region-fields legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.plate-region-fields label {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+.plate-region-fields input {
+  margin-top: 4px;
+  min-height: 42px;
+  padding: 7px 9px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+@media (max-width: 780px) {
+  .ocr-options {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .plate-region-heading {
+    flex-wrap: wrap;
+  }
+  .plate-region-heading > div {
+    flex-basis: 100%;
+  }
+  .plate-region-editor {
+    padding: 12px;
+  }
+  .plate-region-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .plate-region-heading .button {
+    min-height: 44px;
+  }
+  .plate-region-fields input {
+    padding-inline: 6px;
+  }
+}

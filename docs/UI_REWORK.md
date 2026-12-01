@@ -2,6 +2,8 @@
 
 Lajur memprioritaskan riset foto/video dan pemeriksaan pelat rutin. Navigasi sekarang memakai rute `/`, `/video`, `/eksperimen`, dan `/panduan`. Toolbar sumber berada sebelum area foto dan hasil; penanda amber terhubung dengan baris kendaraan. Bukti citra dipisahkan secara visual dari pencocokan data sintetis.
 
+Pembaruan setelah migrasi: OCR foto kini juga berjalan di browser, tanpa backend Python. Penyebab, perbaikan, dan batas uji terdapat pada [catatan OCR browser](BROWSER_OCR.md).
+
 ## Implementasi
 
 - Next.js App Router dan React, dengan TypeScript `strict` untuk halaman, komponen, kontrak API, preprocessing, dan worker inferensi.

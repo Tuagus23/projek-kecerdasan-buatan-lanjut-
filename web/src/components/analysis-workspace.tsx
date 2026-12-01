@@ -1,6 +1,5 @@
 "use client";
 import {
-  useEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -42,12 +41,14 @@ import { useInView } from "motion/react";
 import { useAnalysis } from "@/hooks/use-analysis";
 import { useResearch } from "./providers";
 import { IdentityPanel } from "./identity-panel";
+import { PlateRegion } from "./plate-region";
 import {
   VEHICLE_LABELS,
   percentage,
   timecode,
   type Engine,
   type Track,
+  type Vehicle,
 } from "@/lib/types";
 const methods: Array<{ value: Engine; name: string; detail: string }> = [
   {
@@ -60,7 +61,7 @@ const methods: Array<{ value: Engine; name: string; detail: string }> = [
     value: "research",
     name: "OCR pelat",
     detail:
-      "Deteksi kendaraan dan baca kandidat NRKB. Foto dikirim ke server riset, lalu buktinya dapat kamu periksa.",
+      "Baca kandidat NRKB langsung di browser. Pilih area pelat bila perlu; foto tidak dikirim ke server pada mode browser.",
   },
   {
     value: "classification",
@@ -99,17 +100,19 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
   const input = useRef<HTMLInputElement>(null),
     video = useRef<HTMLVideoElement>(null);
   const [dragging, setDragging] = useState(false);
-  const { preferResearch } = a;
-  useEffect(() => {
-    if (state === "online" && kind === "photo") preferResearch();
-  }, [state, kind, preferResearch]);
   const classification = kind === "photo" && a.engine === "classification";
   const result = kind === "photo" ? a.photoResult : a.videoResult;
   const width =
     a.frame?.width ?? a.photoResult?.width ?? a.source?.width ?? 1200;
   const height =
     a.frame?.height ?? a.photoResult?.height ?? a.source?.height ?? 900;
-  const hasServerMethod = kind === "video" || a.engine === "research";
+  const hasServerMethod =
+    kind === "video" || (a.engine === "research" && a.ocrMode === "server");
+  const browserOcr =
+    kind === "photo" && a.engine === "research" && a.ocrMode === "browser";
+  const ocrEnabled = kind === "video" || a.engine === "research";
+  const scoreFor = (object: Vehicle) =>
+    ocrEnabled && object.plate ? object.plate.confidence : object.score;
   function jumpToTrack(track: Track) {
     const frame = a.frameFor(track);
     if (!frame) return;
@@ -163,7 +166,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                   value={method.value}
                   className="method-content"
                 >
-                  <p>{method.detail}</p>
+                  <p>
+                    {method.value === "research" && a.ocrMode === "server"
+                      ? "Foto penuh dikirim ke server riset untuk deteksi kendaraan dan EasyOCR. Periksa kandidat bacaan pada buktinya."
+                      : method.detail}
+                  </p>
                 </TabsContent>
               ))}
             </TabsContents>
@@ -261,6 +268,42 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               : `Analisis ${kind === "photo" ? "foto" : "video"}`}
           </Button>
         </div>
+        {kind === "photo" && a.engine === "research" && (
+          <div className="ocr-options">
+            <label htmlFor="ocr-engine">
+              Pemrosesan OCR
+              <select
+                id="ocr-engine"
+                value={a.ocrMode}
+                disabled={a.busy}
+                onChange={(event) =>
+                  a.changeOcrMode(event.target.value as "browser" | "server")
+                }
+              >
+                <option value="browser">Browser · tersedia tanpa server</option>
+                <option value="server" disabled={state !== "online"}>
+                  Server riset · EasyOCR
+                  {state !== "online" ? " (belum terhubung)" : ""}
+                </option>
+              </select>
+            </label>
+            <p>
+              Hasil berupa kandidat bacaan, bukan verifikasi identitas. Foto
+              buram, miring, atau pelat yang sangat kecil dapat gagal dibaca.
+            </p>
+          </div>
+        )}
+        {browserOcr && a.source && (
+          <PlateRegion
+            key={a.source.url}
+            url={a.source.url}
+            width={a.source.width}
+            height={a.source.height}
+            region={a.ocrRegion}
+            disabled={a.busy || a.preparing}
+            onChange={a.changeOcrRegion}
+          />
+        )}
       </section>
       {hasServerMethod && state === "offline" && (
         <div className="connection-notice" role="status">
@@ -309,7 +352,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                     height={a.source.height}
                     alt={
                       a.source.example
-                        ? "Lalu lintas di Jalan Casablanca, Jakarta, untuk contoh deteksi kendaraan"
+                        ? a.source.exampleKind === "plate"
+                          ? "Contoh gambar pelat sintetis untuk mencoba OCR"
+                          : "Lalu lintas di Jalan Casablanca, Jakarta, untuk contoh deteksi kendaraan"
                         : "Foto kendaraan yang dipilih untuk analisis"
                     }
                   />
@@ -358,7 +403,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                               {object.track_id
                                 ? `T${object.track_id}`
                                 : index + 1}{" "}
-                              {VEHICLE_LABELS[object.label]}
+                              {object.label === "unknown" && object.plate
+                                ? "Pelat"
+                                : VEHICLE_LABELS[object.label]}
                             </span>
                           </div>
                         ),
@@ -395,7 +442,13 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                     : "Pilih “Lihat frame” pada jejak kendaraan. Kotak tidak diperkirakan di antara frame sampel."
                   : "Pilih baris hasil untuk menyorot kendaraan dan melihat buktinya."}
             </p>
-            {a.source?.example && (
+            {a.source?.exampleKind === "plate" && (
+              <span>
+                Gambar dan nomor sintetis untuk mencoba alur OCR. Bukan hasil
+                uji akurasi lapangan.
+              </span>
+            )}
+            {a.source?.exampleKind === "traffic" && (
               <span>
                 <a
                   href="https://commons.wikimedia.org/wiki/File:Traffic_in_the_street_of_Casablanca,_Jakarta;_November_2011.jpg"
@@ -437,7 +490,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               ? "SSDLite + EasyOCR"
               : classification
                 ? "MobileNetV3 Small"
-                : "SSDLite · COCO"}
+                : browserOcr
+                  ? "Tesseract LSTM · OCR browser"
+                  : "SSDLite · COCO"}
           </div>
           <div
             className="analysis-status"
@@ -478,7 +533,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                   : a.videoResult?.tracks.length
                     ? "Pilih frame untuk ditinjau"
                     : result
-                      ? "Belum ada kendaraan terdeteksi"
+                      ? browserOcr
+                        ? "Pelat belum terbaca"
+                        : "Belum ada kendaraan terdeteksi"
                       : "Temuan dimulai dari sini"}
               </strong>
               <p>
@@ -487,7 +544,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                   : a.videoResult?.tracks.length
                     ? "Jejak kendaraan tersedia di bawah. Pilih “Lihat frame” untuk meninjau buktinya."
                     : result
-                      ? "Coba foto yang lebih dekat, terang, dan berfokus pada kendaraan."
+                      ? browserOcr
+                        ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
+                        : "Coba foto yang lebih dekat, terang, dan berfokus pada kendaraan."
                       : "Jalankan analisis. Setiap kendaraan akan memiliki penanda yang terhubung dengan foto."}
               </p>
               {a.phase === "error" && (
@@ -523,7 +582,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                     {classification ? (
                       <div className="finding-row classification-row">
                         <span className="finding-name">
-                          {VEHICLE_LABELS[object.label]}
+                          {object.label === "unknown" && object.plate
+                            ? "Pelat teramati"
+                            : VEHICLE_LABELS[object.label]}
                           {index === 0 && <small>Prediksi utama</small>}
                         </span>
                         <span className="finding-score">
@@ -542,20 +603,24 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                             : String(index + 1).padStart(2, "0")}
                         </span>
                         <span className="finding-name">
-                          {VEHICLE_LABELS[object.label]}
+                          {object.label === "unknown" && object.plate
+                            ? "Pelat teramati"
+                            : VEHICLE_LABELS[object.label]}
                           <small>
                             {object.plate?.nrkb ??
-                              (hasServerMethod
+                              (ocrEnabled
                                 ? "NRKB belum terbaca"
                                 : "Pilih untuk memeriksa")}
                           </small>
                         </span>
                         <span className="finding-score">
-                          {percentage(object.score)}
+                          {scoreFor(object) == null
+                            ? "—"
+                            : percentage(scoreFor(object))}
                           <span className="score-track" aria-hidden="true">
                             <span
                               style={{
-                                width: `${Math.max(0, Math.min(1, object.score ?? 0)) * 100}%`,
+                                width: `${Math.max(0, Math.min(1, scoreFor(object) ?? 0)) * 100}%`,
                               }}
                             />
                           </span>

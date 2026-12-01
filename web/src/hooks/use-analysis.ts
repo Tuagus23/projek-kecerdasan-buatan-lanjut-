@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, downloadFile } from "@/lib/api";
 import { analyze, cancelBrowserAnalysis } from "@/lib/inference";
+import { readPlatesInBrowser } from "@/lib/plate-ocr";
 import type {
   Box,
   Engine,
@@ -18,6 +19,7 @@ export type MediaSource = {
   url: string;
   file: File | null;
   example: boolean;
+  exampleKind?: "traffic" | "plate";
   width: number;
   height: number;
   duration?: number;
@@ -27,8 +29,18 @@ export const EXAMPLE: MediaSource = {
   url: "/media/jalan-jakarta.webp",
   file: null,
   example: true,
+  exampleKind: "traffic",
   width: 1200,
   height: 900,
+};
+const PLATE_EXAMPLE: MediaSource = {
+  name: "Pelat sintetis · uji alur OCR",
+  url: "/media/contoh-pelat.png",
+  file: null,
+  example: true,
+  exampleKind: "plate",
+  width: 640,
+  height: 200,
 };
 type Phase = "idle" | "loading" | "done" | "error";
 function pause(ms: number, signal: AbortSignal) {
@@ -47,9 +59,13 @@ function pause(ms: number, signal: AbortSignal) {
 }
 export function useAnalysis(kind: "photo" | "video") {
   const [source, setSource] = useState<MediaSource | null>(
-    kind === "photo" ? EXAMPLE : null,
+    kind === "photo" ? PLATE_EXAMPLE : null,
   );
-  const [engine, setEngine] = useState<Engine>("detection");
+  const [engine, setEngine] = useState<Engine>(
+    kind === "photo" ? "research" : "detection",
+  );
+  const [ocrMode, setOcrMode] = useState<"browser" | "server">("browser");
+  const [ocrRegion, setOcrRegion] = useState<Box | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState(
     kind === "photo"
@@ -68,7 +84,6 @@ export function useAnalysis(kind: "photo" | "video") {
     controller = useRef<AbortController | null>(null),
     jobId = useRef<string | null>(null),
     objectUrl = useRef<string | null>(null);
-  const engineTouched = useRef(false);
   const cancel = useCallback((announce = true) => {
     sequence.current++;
     controller.current?.abort();
@@ -101,13 +116,33 @@ export function useAnalysis(kind: "photo" | "video") {
   function changeEngine(next: Engine) {
     cancel(false);
     clear();
-    engineTouched.current = true;
     setEngine(next);
+    if (source?.example) {
+      setSource(next === "research" ? PLATE_EXAMPLE : EXAMPLE);
+      setOcrRegion(null);
+    }
     setMessage("Metode diperbarui. Jalankan analisis untuk melihat hasilnya.");
   }
-  const preferResearch = useCallback(() => {
-    if (!engineTouched.current && sequence.current === 0) setEngine("research");
-  }, []);
+  function changeOcrMode(mode: "browser" | "server") {
+    cancel(false);
+    clear();
+    setOcrMode(mode);
+    setMessage(
+      mode === "browser"
+        ? "OCR foto siap di browser. Pilih area pelat bila perlu, lalu jalankan analisis."
+        : "Foto akan dikirim ke server riset saat analisis dijalankan.",
+    );
+  }
+  function changeOcrRegion(region: Box | null) {
+    cancel(false);
+    clear();
+    setOcrRegion(region);
+    setMessage(
+      region
+        ? "Area pelat dipilih. Jalankan analisis untuk membacanya."
+        : "Seluruh foto akan diperiksa. Jalankan analisis untuk membaca pelat.",
+    );
+  }
   async function acceptFile(file?: File) {
     if (!file) return;
     const isVideo = kind === "video";
@@ -149,6 +184,7 @@ export function useAnalysis(kind: "photo" | "video") {
       if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
       objectUrl.current = url;
       setSource({ name: file.name, url, file, example: false, width, height });
+      setOcrRegion(null);
       setCodecError(false);
       setMessage("Berkas siap. Pilih analisis untuk memprosesnya.");
     } catch (error) {
@@ -168,7 +204,8 @@ export function useAnalysis(kind: "photo" | "video") {
     clear();
     if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
     objectUrl.current = null;
-    setSource(EXAMPLE);
+    setSource(engine === "research" ? PLATE_EXAMPLE : EXAMPLE);
+    setOcrRegion(null);
     setMessage("Foto contoh siap dianalisis.");
   }
   async function run() {
@@ -207,7 +244,24 @@ export function useAnalysis(kind: "photo" | "video") {
           "Berkas kosong atau tidak dapat dibaca. Pilih berkas lain.",
         );
       if (signal.aborted) return;
-      if (kind === "photo" && engine !== "research") {
+      if (kind === "photo" && engine === "research" && ocrMode === "browser") {
+        const result = await readPlatesInBrowser(file, {
+          signal,
+          region: ocrRegion,
+          onStatus: (status) => {
+            if (id === sequence.current) setMessage(status);
+          },
+        });
+        if (id !== sequence.current) return;
+        setPhotoResult(result);
+        const plates = result.objects.filter((object) => object.plate).length;
+        setMessage(
+          (result.limited ? "Enam kendaraan teratas diperiksa. " : "") +
+            (plates
+              ? `${plates} kandidat NRKB terbaca di browser. Periksa potongan buktinya sebelum mencocokkan.`
+              : "Belum ada kandidat NRKB lengkap. Pilih area pelat yang lebih dekat, pastikan tajam dan terang, lalu analisis kembali."),
+        );
+      } else if (kind === "photo" && engine !== "research") {
         const result = await analyze(file, engine, {
           onStatus: (status) => {
             if (id === sequence.current)
@@ -325,6 +379,9 @@ export function useAnalysis(kind: "photo" | "video") {
           source: "Lajur research",
           kind,
           engine: kind === "video" ? "research" : engine,
+          ...(kind === "photo" && engine === "research"
+            ? { ocr_mode: ocrMode, selected_region: ocrRegion }
+            : {}),
           verification_source: "synthetic",
           result: videoResult ?? photoResult,
         },
@@ -337,6 +394,10 @@ export function useAnalysis(kind: "photo" | "video") {
   return {
     source,
     engine,
+    ocrMode,
+    ocrRegion,
+    changeOcrMode,
+    changeOcrRegion,
     phase,
     message,
     photoResult,
@@ -360,7 +421,6 @@ export function useAnalysis(kind: "photo" | "video") {
     run,
     cancel,
     changeEngine,
-    preferResearch,
     frameFor,
     setDimensions,
     exportResults,

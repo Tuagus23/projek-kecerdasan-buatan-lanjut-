@@ -90,7 +90,10 @@ export function AppSidebar() {
                 ? "Memeriksa koneksi…"
                 : "Belum terhubung"}
           </p>
-          <small>OCR pelat dan video memerlukan server Python.</small>
+          <small>
+            Video dan EasyOCR memerlukan server Python. OCR foto tersedia di
+            browser.
+          </small>
           <Button
             className="connection-retry"
             onClick={() => void refresh()}

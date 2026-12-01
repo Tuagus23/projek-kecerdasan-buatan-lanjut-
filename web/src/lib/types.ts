@@ -7,6 +7,8 @@ export type Consensus = { nrkb: string; count: number; share: number };
 export type Plate = {
   nrkb: string;
   confidence: number;
+  raw?: string;
+  box?: Box;
   detector_confidence?: number | null;
   method?: string;
   evidence?: string;
@@ -41,6 +43,11 @@ export type PhotoResult = {
   objects: Vehicle[];
   latency_ms?: number;
   limited?: boolean;
+  ocr?: {
+    engine: "tesseract-browser";
+    scope: "selected-region" | "detected-vehicles";
+    inspected: number;
+  };
 };
 export type VideoResult = {
   frames: Frame[];

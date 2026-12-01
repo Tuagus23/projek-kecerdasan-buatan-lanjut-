@@ -60,7 +60,13 @@ export function ResearchWorkspace() {
       true,
     ],
     [
-      "OCR baseline",
+      "OCR foto · browser",
+      "Tesseract LSTM · model publik",
+      "Siap di browser · pilih area pelat bila perlu",
+      true,
+    ],
+    [
+      "OCR server",
       "CRAFT + CRNN · EasyOCR",
       online
         ? "Siap di server · unduhan bobot pertama"

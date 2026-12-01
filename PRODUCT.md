@@ -18,7 +18,7 @@ Pengguna melakukan riset rutin: analisis foto/video, pemeriksaan bacaan pelat, d
 
 - Deteksi menampilkan letak bus, mobil, motor, dan truk di foto jalan.
 - Klasifikasi memberi satu label untuk foto yang berfokus pada satu kendaraan.
-- Mode deteksi/klasifikasi browser memproses piksel di browser. Mode riset mengirim foto/video ke backend Python lokal untuk OCR dan pelacakan.
+- Mode deteksi, klasifikasi, dan OCR foto browser memproses piksel di perangkat. OCR foto memakai Tesseract LSTM dengan area otomatis atau pilihan pengguna. Mode EasyOCR server dan video mengirim berkas ke backend Python untuk OCR dan pelacakan.
 - Hasil 99,25% pada README berasal dari uji model klasifikasi pada 400 foto arsip. Angka itu berlaku untuk eksperimen klasifikasi tersebut.
 
 ## Prinsip
