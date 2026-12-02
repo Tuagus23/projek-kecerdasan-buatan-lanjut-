@@ -65,11 +65,15 @@ export function PlateRegion({
     <div className="plate-region-controls">
       <div className="plate-region-heading">
         <div>
-          <strong>Area pelat {region ? "dipilih" : "otomatis"}</strong>
+          <strong>
+            {region
+              ? "Area pelat sudah dipilih"
+              : "Nomor pelat kecil atau sulit dibaca?"}
+          </strong>
           <p>
             {region
               ? "Hanya area ini yang akan dibaca. Jenis kendaraan tidak disimpulkan dari potongan pelat."
-              : "Foto dan kendaraan diperiksa otomatis. Pilih area jika pelat terlalu kecil atau belum terbaca."}
+              : "Pilih bagian foto yang berisi pelat agar pembacaan lebih terarah."}
           </p>
         </div>
         <Button

@@ -22,6 +22,12 @@ import {
 } from "@/lib/types";
 type Props = { vehicle?: Vehicle; engine: Engine; kind: "photo" | "video" };
 const syntheticPlates = ["DK1234ABC", "DK5678XYZ", "DK9012BUS"];
+const detailLabels: Record<string, string> = {
+  vehicle_type: "Jenis kendaraan",
+  make: "Merek",
+  model: "Model",
+  color: "Warna",
+};
 function displayPlate(value: string) {
   return value.replace(/^([A-Z]+)(\d+)([A-Z]+)$/, "$1 $2 $3");
 }
@@ -105,29 +111,30 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
     >
       <div className="section-heading">
         <div>
-          <h2 id="identity-heading">Dari temuan ke identitas</h2>
+          <h2 id="identity-heading">Periksa nomor pelat</h2>
           <p>
-            Periksa bukti citra terlebih dahulu, lalu cocokkan kandidat NRKB.
+            Bandingkan bacaan dengan foto. Perbaiki nomornya sebelum mencocokkan
+            data contoh.
           </p>
         </div>
         <span className="section-context">
           <Fingerprint aria-hidden="true" />
-          Pemeriksaan manusia
+          Perlu diperiksa kembali
         </span>
       </div>
       <div className="identity-grid">
         <section className="evidence-panel" aria-labelledby="evidence-title">
           <div className="panel-title">
-            <h3 id="evidence-title">Bukti teramati</h3>
+            <h3 id="evidence-title">Bacaan dari foto</h3>
             <ScanLine aria-hidden="true" />
           </div>
           {!vehicle ? (
             <div className="evidence-empty">
               <Fingerprint aria-hidden="true" />
-              <strong>Pilih kendaraan untuk melihat buktinya</strong>
+              <strong>Belum ada bacaan dari foto</strong>
               <p>
-                Jenis kendaraan, bacaan pelat, dan atribut yang tersedia akan
-                muncul di sini.
+                Jalankan pemeriksaan foto, lalu pilih salah satu hasil. Nomor
+                pelat dan detail yang tersedia akan muncul di sini.
               </p>
             </div>
           ) : (
@@ -141,9 +148,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   alt="Potongan foto yang digunakan untuk membaca pelat kendaraan terpilih"
                 />
               )}
-              <span className="field-caption">
-                {ocrEnabled ? "Kandidat bacaan pelat" : "Pelat nomor"}
-              </span>
+              <span className="field-caption">Nomor pelat</span>
               <p className="plate-reading">
                 {vehicle.plate?.nrkb
                   ? displayPlate(vehicle.plate.nrkb)
@@ -153,7 +158,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
               </p>
               {!ocrEnabled && (
                 <p className="muted small">
-                  Pilih metode OCR pelat untuk membaca nomor registrasi dari
+                  Pilih Baca nomor pelat untuk membaca huruf dan angka dari
                   foto.
                 </p>
               )}
@@ -163,17 +168,17 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   <dd>{VEHICLE_LABELS[vehicle.label]}</dd>
                 </div>
                 <div>
-                  <dt>Skor deteksi</dt>
+                  <dt>Keyakinan jenis kendaraan</dt>
                   <dd>{percentage(vehicle.score)}</dd>
                 </div>
                 {ocrEnabled && (
                   <>
                     <div>
-                      <dt>Skor OCR</dt>
+                      <dt>Keyakinan bacaan</dt>
                       <dd>{percentage(vehicle.plate?.confidence)}</dd>
                     </div>
                     <div>
-                      <dt>Lokalisasi pelat</dt>
+                      <dt>Metode pembacaan</dt>
                       <dd>
                         {vehicle.plate?.method ?? "Pelat belum ditemukan"}
                       </dd>
@@ -186,7 +191,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                     <dd>
                       {vehicle.attributes?.[key]
                         ? `${COLOR_LABELS[vehicle.attributes[key].label] ?? vehicle.attributes[key].label} · ${percentage(vehicle.attributes[key].confidence)}`
-                        : "Model belum dilatih"}
+                        : "Belum tersedia"}
                     </dd>
                   </div>
                 ))}
@@ -204,8 +209,8 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
           )}
           <p className="evidence-note">
             <Info aria-hidden="true" />
-            OCR merupakan kandidat bacaan. Periksa atau koreksi berdasarkan foto
-            sebelum pencocokan.
+            Bacaan otomatis bisa salah. Periksa huruf dan angka pada foto
+            sebelum mencocokkan.
           </p>
         </section>
         <section
@@ -213,21 +218,21 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
           aria-labelledby="verification-title"
         >
           <div className="panel-title">
-            <h3 id="verification-title">Pencocokan administrasi</h3>
-            <span className="tag synthetic">Data sintetis</span>
+            <h3 id="verification-title">Cocokkan dengan data contoh</h3>
+            <span className="tag synthetic">Data buatan</span>
           </div>
           <p className="muted small">
-            Uji pencocokan menggunakan rekaman buatan. Bukan verifikasi
-            pemerintah.
+            Coba alurnya dengan tiga data kendaraan buatan. Ini bukan data
+            Samsat atau pemeriksaan status kendaraan resmi.
           </p>
           <div className="database-connection" role="status">
             <span className="status-dot" data-state={databaseState} />
             <span>
               {databaseState === "online"
-                ? "Neon terhubung · data sintetis"
+                ? "Data contoh siap dicocokkan"
                 : databaseState === "checking"
-                  ? "Memeriksa database Neon…"
-                  : "Database Neon belum terhubung"}
+                  ? "Menyiapkan data contoh…"
+                  : "Data contoh belum bisa diakses. Coba periksa ulang."}
             </span>
             {databaseState === "offline" && (
               <Button className="text-button" onClick={() => void refresh()}>
@@ -241,7 +246,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
             tooldescription="Cocokkan NRKB dengan tiga rekaman penelitian sintetis, setelah pengguna memeriksa bacaan dan memberikan konfirmasi. Bukan pemeriksaan data pemerintah."
             onSubmit={verify}
           >
-            <label htmlFor="nrkb">Nomor registrasi kendaraan (NRKB)</label>
+            <label htmlFor="nrkb">Nomor pelat (NRKB)</label>
             <div className="plate-input-row">
               <input
                 id="nrkb"
@@ -255,14 +260,10 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                 required
                 aria-describedby="plate-hint"
               />
-              <Button className="button primary" disabled={busy} type="submit">
-                <ClipboardCheck aria-hidden="true" />
-                {busy ? "Mencocokkan…" : "Cocokkan"}
-              </Button>
             </div>
             <p id="plate-hint" className="field-help">
-              Isi kode wilayah, nomor, dan seri huruf. Atau coba salah satu
-              contoh berikut.
+              Misalnya DK 1234 ABC. Untuk mencoba, pilih salah satu nomor contoh
+              di bawah.
             </p>
             <div className="sample-plates" aria-label="Contoh pelat sintetis">
               {syntheticPlates.map((plate) => (
@@ -285,10 +286,16 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                 onChange={(event) => setConfirmed(event.target.checked)}
                 required
               />
-              <span>
-                Saya sudah memeriksa atau mengoreksi NRKB yang akan dicocokkan.
-              </span>
+              <span>Nomor pelat sudah saya periksa atau koreksi.</span>
             </label>
+            <Button
+              className="button primary verify-button"
+              disabled={busy}
+              type="submit"
+            >
+              <ClipboardCheck aria-hidden="true" />
+              {busy ? "Mencocokkan…" : "Cocokkan data contoh"}
+            </Button>
           </form>
           <div
             className="verification-status"
@@ -297,10 +304,10 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
             data-state={error ? "error" : output?.decision}
           >
             {busy
-              ? "Mencocokkan NRKB dengan data sintetis…"
+              ? "Mencocokkan nomor pelat dengan data contoh…"
               : error ||
                 output?.reason ||
-                "Belum ada pencocokan. Sumber ini bukan data pemerintah."}
+                "Isi nomor pelat dan centang konfirmasi, lalu cocokkan data contoh."}
           </div>
           <AnimatePresence initial={false}>
             {output?.record && (
@@ -312,7 +319,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
               >
                 <div className="matched-record-heading">
                   <BadgeCheck aria-hidden="true" />
-                  Rekaman sintetis ditemukan
+                  Data contoh ditemukan
                 </div>
                 <dl className="detail-list">
                   <div>
@@ -329,7 +336,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                     </dd>
                   </div>
                   <div>
-                    <dt>PKB tahunan</dt>
+                    <dt>Pajak kendaraan tahunan</dt>
                     <dd>
                       {output.record.annual_tax_status === "ACTIVE"
                         ? "Aktif"
@@ -358,12 +365,16 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   {output.mismatches.length > 0 && (
                     <div>
                       <dt>Perlu tinjauan</dt>
-                      <dd>{output.mismatches.join(", ")}</dd>
+                      <dd>
+                        {output.mismatches
+                          .map((key) => detailLabels[key] ?? key)
+                          .join(", ")}
+                      </dd>
                     </div>
                   )}
                   <div>
                     <dt>Sumber</dt>
-                    <dd>Neon · database penelitian sintetis.</dd>
+                    <dd>Data buatan untuk penelitian · Neon</dd>
                   </div>
                 </dl>
               </motion.div>

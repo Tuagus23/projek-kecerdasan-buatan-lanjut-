@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         detail:
-          "Database Neon belum terhubung. Pencocokan belum dapat dilakukan.",
+          "Data contoh belum tersedia. Coba lagi sebentar untuk mencocokkan nomor pelat.",
       },
       { status: 503, headers },
     );
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         detail:
-          "Database Neon tidak merespons. Coba lagi setelah koneksi pulih.",
+          "Data contoh belum dapat diakses. Tunggu sebentar, lalu coba cocokkan kembali.",
       },
       { status: 503, headers },
     );

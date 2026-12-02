@@ -12,7 +12,7 @@ export default function VideoPage() {
     <>
       <PageHeading
         title="Pelacakan video"
-        description="Ikuti kendaraan dari satu frame sampel ke frame berikutnya, lalu periksa bukti bacaan pelatnya."
+        description="Temukan kendaraan dan bacaan pelat dari beberapa gambar dalam video. Fitur ini memerlukan server riset yang terhubung."
         extra={<span className="scope-badge">Video hingga 2 menit</span>}
       />
       <AnalysisWorkspace kind="video" />

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 export const metadata: Metadata = {
-  title: "Panduan Riset Kendaraan",
+  title: "Panduan Penggunaan Lajur",
   description:
     "Panduan analisis foto, OCR pelat, pelacakan video, pelatihan dan batas penggunaan Lajur.",
   alternates: {
@@ -23,12 +23,12 @@ export default function GuidePage() {
   return (
     <>
       <PageHeading
-        title="Panduan riset"
-        description="Pahami alurnya, periksa sumbernya, dan gunakan setiap hasil sesuai batas model yang tersedia."
+        title="Panduan penggunaan"
+        description="Mulai dari foto, baca hasilnya, lalu periksa kembali nomor pelat. Pengaturan riset tersedia di bagian akhir."
         extra={
           <a className="button secondary" href="/RESEARCH.md" download>
             <Download aria-hidden="true" />
-            Protokol lengkap
+            Panduan riset lengkap
           </a>
         }
       />
@@ -38,33 +38,39 @@ export default function GuidePage() {
             <ImageIcon aria-hidden="true" />
             Mulai dari foto
           </h2>
-          <p>
-            Unggah foto JPG, PNG atau WebP maksimal 10 MB dan 32 megapiksel.
-            Pilih metode, lalu tekan <strong>Analisis foto</strong>. Berkas
-            tidak dikirim ke server sebelum analisis dijalankan.
-          </p>
+          <ol className="guide-start-steps">
+            <li>
+              <strong>Pilih pemeriksaan.</strong> Baca nomor pelat atau cari
+              kendaraan dalam foto.
+            </li>
+            <li>
+              <strong>Pilih foto.</strong> Gunakan JPG, PNG, atau WebP maksimal
+              10 MB dan 32 megapiksel, atau coba foto contoh.
+            </li>
+            <li>
+              <strong>Jalankan pemeriksaan.</strong> Tekan tombol biru, lalu
+              lihat hasil di samping atau di bawah foto.
+            </li>
+          </ol>
           <dl className="guide-definitions">
             <div>
-              <dt>Deteksi kendaraan</dt>
+              <dt>Cari kendaraan</dt>
               <dd>
-                Menandai bus, mobil, motor, dan truk dalam satu foto. Piksel
-                diproses di browser dengan model ONNX.
+                Menandai bus, mobil, motor, dan truk dalam satu foto. Pilih
+                salah satu hasil untuk melihat tandanya di foto.
               </dd>
             </div>
             <div>
-              <dt>OCR pelat</dt>
+              <dt>Baca nomor pelat</dt>
               <dd>
-                Mode browser memakai Tesseract LSTM dan tidak mengirim foto ke
-                server. Untuk foto kendaraan, pelat dicari pada kendaraan yang
-                terdeteksi; jika belum terbaca, tekan Pilih area pelat dan
-                tandai nomor utama. Kamu juga bisa mengatur batas area melalui
-                keyboard. Mode server memakai EasyOCR jika backend riset
-                terhubung. Hasil keduanya merupakan kandidat yang harus
-                diperiksa pada foto.
+                Membaca huruf dan angka pada pelat. Jika belum terbaca, tekan{" "}
+                <strong>Pilih area pelat</strong> dan tandai nomor utama. Foto
+                diproses di perangkatmu pada pengaturan bawaan. Periksa kembali
+                bacaan pada foto karena hasil otomatis dapat salah.
               </dd>
             </div>
             <div>
-              <dt>Klasifikasi foto</dt>
+              <dt>Foto satu kendaraan</dt>
               <dd>
                 Menghasilkan prediksi bus, mobil, atau motor untuk foto yang
                 berfokus pada satu kendaraan.
@@ -81,15 +87,15 @@ export default function GuidePage() {
             Telusuri video
           </h2>
           <p>
-            Gunakan MP4, MOV atau WebM maksimal 100 MB dan dua menit. Untuk
-            pratinjau browser, gunakan MP4 H.264 atau WebM VP8. Pilih sampling
-            0,5–2 frame per detik, lalu jalankan analisis.
+            Pilih video MP4, MOV, atau WebM maksimal dua menit dan 100 MB. Atur
+            seberapa sering gambar diperiksa, lalu tekan Analisis video. MP4
+            H.264 atau WebM VP8 dapat diputar pada pratinjau.
           </p>
           <p>
-            Setiap track menggabungkan bacaan pelat dari beberapa frame. Tombol{" "}
-            <strong>Lihat frame</strong> membuka bukti pada waktu sampel. Kotak
-            tidak digambar seolah mengikuti kendaraan pada setiap frame. Oklusi
-            dan interval sampling dapat mengubah ID.
+            Satu kendaraan diberi ID agar bisa ditelusuri pada beberapa gambar
+            dari video. Tombol <strong>Lihat frame</strong> membuka gambar pada
+            waktu pemeriksaan. Kendaraan yang tertutup objek lain bisa terbaca
+            sebagai ID baru. Fitur video memerlukan server riset yang terhubung.
           </p>
           <Link className="guide-link" href="/video">
             Buka pelacakan video
@@ -101,72 +107,77 @@ export default function GuidePage() {
             Periksa bacaan sebelum mencocokkan
           </h2>
           <p>
-            Pilih satu kendaraan, periksa potongan bukti bila tersedia, lalu
-            koreksi NRKB lengkap. Centang konfirmasi sebelum pencocokan. Skor
-            model adalah petunjuk keyakinan, bukan jaminan kebenaran.
+            Pilih hasil pemeriksaan, bandingkan nomor pelat dengan foto, lalu
+            perbaiki huruf atau angka yang salah. Centang konfirmasi, kemudian
+            tekan <strong>Cocokkan data contoh</strong>. Persentase keyakinan
+            model bukan jaminan hasil yang benar.
           </p>
           <p>
-            Pencocokan memakai tiga rekaman <strong>sintetis</strong>. Status
+            Pencocokan memakai tiga <strong>data contoh buatan</strong>. Status
             PKB, pengesahan tahunan, dan masa berlaku STNK berasal dari data
             buatan. Lajur tidak terhubung ke Samsat atau layanan pemerintah dan
             tidak menampilkan identitas pemilik.
           </p>
         </section>
-        <section>
-          <h2>
-            <FlaskConical aria-hidden="true" />
-            Siapkan server dan eksperimen
-          </h2>
-          <p>
-            Deteksi, klasifikasi, dan OCR foto browser dapat dipakai tanpa
-            server Python. Pencocokan sintetis memakai database Neon melalui API
-            Next.js, dengan koneksi yang diatur pada environment server. EasyOCR
-            server dan video memerlukan backend riset. Untuk menjalankan secara
-            lokal, instal dependensi lalu buka dua terminal:
-          </p>
-          <h3>Server riset · direktori proyek</h3>
-          <pre>
-            <code>
-              python -m pip install -r requirements-research.txt{"\n"}python -m
-              uvicorn api:app --host 127.0.0.1 --port 8000
-            </code>
-          </pre>
-          <h3>Antarmuka · direktori web</h3>
-          <pre>
-            <code>npm ci{"\n"}npm run dev</code>
-          </pre>
-          <p>
-            Antarmuka tersedia di <code>http://127.0.0.1:5173</code>. Pada
-            deployment, alamat backend diatur melalui{" "}
-            <code>RESEARCH_API_URL</code>. Unggahan besar memerlukan hosting
-            backend dan batas request yang sesuai.
-          </p>
-          <Link className="guide-link" href="/eksperimen">
-            Siapkan perintah eksperimen
-          </Link>
-        </section>
-        <section>
-          <h2>
-            <Info aria-hidden="true" />
-            Batas yang perlu diperhatikan
-          </h2>
-          <p>
-            Detektor menggunakan baseline publik COCO. EasyOCR memakai model
-            teks umum; tanpa checkpoint khusus, lokalisasi teks bukan detektor
-            TNKB Bali yang tervalidasi. Model merek, model kendaraan, dan warna
-            membutuhkan label serta checkpoint sendiri.
-          </p>
-          <p>
-            Angka 99,25% pada arsip proyek merupakan hasil klasifikasi 400 foto
-            arsip dengan split tertentu. Angka itu tidak mengukur akurasi OCR,
-            video, atau performa lapangan di Bali. Dataset Bali beranotasi dan
-            uji eksternal tetap diperlukan.
-          </p>
-          <a className="guide-link" href="/RESEARCH.md">
-            <FileText aria-hidden="true" />
-            Baca protokol dan batas implementasi lengkap
-          </a>
-        </section>
+        <details className="guide-technical">
+          <summary>Untuk peneliti dan pengembang</summary>
+          <section>
+            <h2>
+              <FlaskConical aria-hidden="true" />
+              Siapkan server dan eksperimen
+            </h2>
+            <p>
+              Deteksi, klasifikasi, dan OCR foto browser dapat dipakai tanpa
+              server Python. Pencocokan sintetis memakai database Neon melalui
+              API Next.js, dengan koneksi yang diatur pada environment server.
+              EasyOCR server dan video memerlukan backend riset. Untuk
+              menjalankan secara lokal, instal dependensi lalu buka dua
+              terminal:
+            </p>
+            <h3>Server riset · direktori proyek</h3>
+            <pre>
+              <code>
+                python -m pip install -r requirements-research.txt{"\n"}python
+                -m uvicorn api:app --host 127.0.0.1 --port 8000
+              </code>
+            </pre>
+            <h3>Antarmuka · direktori web</h3>
+            <pre>
+              <code>npm ci{"\n"}npm run dev</code>
+            </pre>
+            <p>
+              Antarmuka tersedia di <code>http://127.0.0.1:5173</code>. Pada
+              deployment, alamat backend diatur melalui{" "}
+              <code>RESEARCH_API_URL</code>. Unggahan besar memerlukan hosting
+              backend dan batas request yang sesuai.
+            </p>
+            <Link className="guide-link" href="/eksperimen">
+              Siapkan perintah eksperimen
+            </Link>
+          </section>
+          <section>
+            <h2>
+              <Info aria-hidden="true" />
+              Batas yang perlu diperhatikan
+            </h2>
+            <p>
+              Detektor menggunakan baseline publik COCO. EasyOCR memakai model
+              teks umum; tanpa checkpoint khusus, lokalisasi teks bukan detektor
+              TNKB Bali yang tervalidasi. Model merek, model kendaraan, dan
+              warna membutuhkan label serta checkpoint sendiri.
+            </p>
+            <p>
+              Angka 99,25% pada arsip proyek merupakan hasil klasifikasi 400
+              foto arsip dengan split tertentu. Angka itu tidak mengukur akurasi
+              OCR, video, atau performa lapangan di Bali. Dataset Bali
+              beranotasi dan uji eksternal tetap diperlukan.
+            </p>
+            <a className="guide-link" href="/RESEARCH.md">
+              <FileText aria-hidden="true" />
+              Baca protokol dan batas implementasi lengkap
+            </a>
+          </section>
+        </details>
       </article>
     </>
   );

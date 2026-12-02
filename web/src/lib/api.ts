@@ -17,13 +17,13 @@ export async function api<T>(
     if (options.signal?.aborted)
       throw new DOMException("Dibatalkan", "AbortError");
     throw new Error(
-      "Server riset tidak merespons. Periksa koneksi atau gunakan deteksi di browser.",
+      "Layanan tidak merespons. Periksa koneksi internet, lalu coba lagi.",
     );
   }
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("application/json"))
     throw new Error(
-      "Server riset belum tersedia. Deteksi foto tetap dapat dijalankan di browser.",
+      "Layanan belum tersedia. Coba lagi sebentar; pemeriksaan foto di perangkat tetap bisa digunakan.",
     );
   const payload: T & { detail?: unknown } = await response.json();
   if (!response.ok)

@@ -10,8 +10,7 @@ export default function PhotoPage() {
     <>
       <PageHeading
         title="Analisis foto"
-        description="Dari foto ke temuan yang bisa diperiksa. Deteksi kendaraan, tinjau pelat, dan telusuri setiap detail."
-        extra={<span className="scope-badge">Bus · Mobil · Motor · Truk</span>}
+        description="Baca nomor pelat atau temukan kendaraan dalam foto. Pilih pemeriksaan, masukkan foto, lalu lihat hasilnya."
       />
       <AnalysisWorkspace kind="photo" />
     </>

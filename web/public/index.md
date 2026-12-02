@@ -3,15 +3,15 @@
 Lajur membantu peneliti mendeteksi kendaraan dalam foto, menelusuri kendaraan dalam video, dan meninjau bukti bacaan pelat nomor. Sumber proyek: https://github.com/Tuagus23/projek-kecerdasan-buatan-lanjut-.
 
 ## Analisis foto
-Unggah JPG, PNG atau WebP maksimal 10 MB dan 32 megapiksel, pilih metode, lalu jalankan analisis. Deteksi browser mendukung bus, mobil, motor dan truk. Klasifikasi browser mendukung satu kendaraan dalam tiga kelas: bus, mobil dan motor. Model ONNX diunduh pada penggunaan pertama. Piksel mode browser diproses di perangkat pengguna.
+Pilih Cari kendaraan untuk menemukan bus, mobil, motor, dan truk dalam foto. Pilih Foto satu kendaraan untuk memperkirakan jenis bus, mobil, atau motor pada foto yang berfokus pada satu kendaraan. Gunakan JPG, PNG, atau WebP maksimal 10 MB dan 32 megapiksel. Model ONNX diunduh pada penggunaan pertama. Foto mode browser diproses di perangkat pengguna.
 
 ## OCR dan video
-OCR foto tersedia langsung di browser melalui Tesseract LSTM. Pilih OCR pelat, unggah foto, lalu jalankan analisis. Foto tetap di perangkat; model OCR dimuat dari aplikasi dan disimpan pada cache browser. Pilih area pelat dengan seret kotak atau batas numerik bila perlu. Gambar contoh pelat diberi label sintetis dan hanya menguji alur program, bukan akurasi lapangan.
+Pilih Baca nomor pelat, lalu Pilih foto dan tekan Baca nomor pelat. Pengaturan pembacaan bawaan memakai Tesseract LSTM di browser. Foto tetap di perangkat; model dimuat dari aplikasi dan disimpan pada cache browser. Pilih area pelat dengan seret kotak atau batas numerik bila perlu. Gambar contoh pelat dibuat untuk mencoba alur aplikasi, bukan mengukur akurasi lapangan. Nama model dan pengaturan server tersedia melalui bagian Detail dan Pengaturan pembacaan.
 
 EasyOCR server dan video memerlukan backend Python terpisah. Berkas mode server dikirim setelah analisis dijalankan. Video maksimal 100 MB dan 2 menit, dengan 0,5–2 frame sampel per detik pada antarmuka. Kotak merujuk frame sampel, bukan setiap frame.
 
 ## Pencocokan sintetis
-Periksa atau koreksi NRKB lengkap, centang konfirmasi, lalu cocokkan. Rekaman adalah data buatan. Tidak ada koneksi pemerintah, Samsat, data pemilik atau bukti status administrasi dunia nyata.
+Periksa atau koreksi nomor pelat (NRKB), centang konfirmasi, lalu tekan Cocokkan data contoh. Tersedia tiga rekaman buatan. Tidak ada koneksi pemerintah, Samsat, data pemilik atau bukti status administrasi dunia nyata.
 
 ## Navigasi
 - [Foto](/)

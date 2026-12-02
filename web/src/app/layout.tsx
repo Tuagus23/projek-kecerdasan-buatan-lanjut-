@@ -98,9 +98,9 @@ export default function RootLayout({
               </main>
             </PageTransition>
             <footer className="workspace-footer">
-              <span>Lajur · Riset kendaraan dan TNKB Bali</span>
+              <span>Lajur · Riset kendaraan dan pelat Bali</span>
               <span>
-                Pencocokan sintetis. Tidak terhubung ke layanan pemerintah.
+                Pencocokan memakai data buatan, bukan data pemerintah.
               </span>
               <a href="/index.md">Versi Markdown</a>
             </footer>

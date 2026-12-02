@@ -53,21 +53,21 @@ import {
 const methods: Array<{ value: Engine; name: string; detail: string }> = [
   {
     value: "detection",
-    name: "Deteksi kendaraan",
+    name: "Cari kendaraan",
     detail:
-      "Temukan bus, mobil, motor, dan truk. Piksel diproses di browser; model diunduh saat pertama digunakan.",
+      "Temukan bus, mobil, motor, dan truk dalam satu foto. Pilih hasil untuk melihat letaknya.",
   },
   {
     value: "research",
-    name: "OCR pelat",
+    name: "Baca nomor pelat",
     detail:
-      "Baca kandidat NRKB langsung di browser. Pilih area pelat bila perlu; foto tidak dikirim ke server pada mode browser.",
+      "Baca huruf dan angka pada pelat. Gunakan foto yang jelas, lalu periksa kembali nomor yang terbaca.",
   },
   {
     value: "classification",
-    name: "Klasifikasi foto",
+    name: "Foto satu kendaraan",
     detail:
-      "Satu kendaraan per foto: bus, mobil, atau motor. Piksel diproses di browser.",
+      "Kenali jenis bus, mobil, atau motor dari foto yang berfokus pada satu kendaraan.",
   },
 ];
 const subscribeVisibility = (listener: () => void) => {
@@ -134,6 +134,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
         className="analysis-toolbar"
         aria-label="Berkas dan metode analisis"
       >
+        <h2 className="toolbar-heading">
+          {kind === "photo"
+            ? "Apa yang ingin diperiksa?"
+            : "Pilih video untuk diperiksa"}
+        </h2>
         {kind === "photo" ? (
           <Tabs
             value={a.engine}
@@ -168,7 +173,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                 >
                   <p>
                     {method.value === "research" && a.ocrMode === "server"
-                      ? "Foto penuh dikirim ke server riset untuk deteksi kendaraan dan EasyOCR. Periksa kandidat bacaan pada buktinya."
+                      ? "Foto dikirim ke server riset untuk dibaca. Periksa kembali nomor yang terbaca pada foto."
                       : method.detail}
                   </p>
                 </TabsContent>
@@ -179,20 +184,20 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           <div className="video-method">
             <div>
               <Video aria-hidden="true" />
-              <strong>Deteksi, pelacakan & OCR</strong>
-              <p>Video diproses pada frame sampel melalui server riset.</p>
+              <strong>Cari kendaraan dan baca pelat di video</strong>
+              <p>Beberapa gambar dari video diperiksa melalui server riset.</p>
             </div>
             <label htmlFor="sample-fps">
-              Sampling video
+              Frekuensi pemeriksaan
               <select
                 id="sample-fps"
                 value={a.sampleFps}
                 disabled={a.busy}
                 onChange={(event) => a.setSampleFps(event.target.value)}
               >
-                <option value="0.5">1 frame / 2 detik</option>
-                <option value="1">1 frame / detik</option>
-                <option value="2">2 frame / detik</option>
+                <option value="0.5">1 gambar setiap 2 detik</option>
+                <option value="1">1 gambar setiap detik</option>
+                <option value="2">2 gambar setiap detik</option>
               </select>
             </label>
           </div>
@@ -235,7 +240,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             <Upload aria-hidden="true" />
             {a.preparing
               ? "Menyiapkan…"
-              : `Unggah ${kind === "photo" ? "foto" : "video"}`}
+              : `Pilih ${kind === "photo" ? "foto" : "video"}`}
           </Button>
           <div className="source-description">
             <strong>{a.source?.name ?? "Belum ada video dipilih"}</strong>
@@ -243,7 +248,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               {dragging
                 ? "Lepaskan berkas untuk mengunggah"
                 : kind === "photo"
-                  ? "JPG, PNG, WebP · maks. 10 MB · bisa seret berkas ke sini"
+                  ? "JPG, PNG, WebP · maksimal 10 MB"
                   : "MP4, MOV, WebM · maks. 100 MB dan 2 menit"}
             </span>
           </div>
@@ -254,7 +259,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               disabled={a.busy}
             >
               <ImageIcon aria-hidden="true" />
-              Gunakan contoh
+              Coba foto contoh
             </Button>
           )}
           <Button
@@ -265,33 +270,49 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             <ScanLine aria-hidden="true" />
             {a.busy
               ? "Menganalisis…"
-              : `Analisis ${kind === "photo" ? "foto" : "video"}`}
+              : kind === "video"
+                ? "Analisis video"
+                : a.engine === "research"
+                  ? "Baca nomor pelat"
+                  : a.engine === "detection"
+                    ? "Cari kendaraan"
+                    : "Kenali kendaraan"}
           </Button>
         </div>
         {kind === "photo" && a.engine === "research" && (
-          <div className="ocr-options">
-            <label htmlFor="ocr-engine">
-              Pemrosesan OCR
-              <select
-                id="ocr-engine"
-                value={a.ocrMode}
-                disabled={a.busy}
-                onChange={(event) =>
-                  a.changeOcrMode(event.target.value as "browser" | "server")
-                }
-              >
-                <option value="browser">Browser · tersedia tanpa server</option>
-                <option value="server" disabled={state !== "online"}>
-                  Server riset · EasyOCR
-                  {state !== "online" ? " (belum terhubung)" : ""}
-                </option>
-              </select>
-            </label>
-            <p>
-              Hasil berupa kandidat bacaan, bukan verifikasi identitas. Foto
-              buram, miring, atau pelat yang sangat kecil dapat gagal dibaca.
-            </p>
-          </div>
+          <details className="processing-options">
+            <summary>
+              Pengaturan pembacaan{" "}
+              <span>
+                {a.ocrMode === "browser"
+                  ? "Di perangkat ini"
+                  : "Di server riset"}
+              </span>
+            </summary>
+            <div className="ocr-options">
+              <label htmlFor="ocr-engine">
+                Tempat membaca pelat
+                <select
+                  id="ocr-engine"
+                  value={a.ocrMode}
+                  disabled={a.busy}
+                  onChange={(event) =>
+                    a.changeOcrMode(event.target.value as "browser" | "server")
+                  }
+                >
+                  <option value="browser">Di perangkat ini (disarankan)</option>
+                  <option value="server" disabled={state !== "online"}>
+                    Server riset · EasyOCR
+                    {state !== "online" ? " (belum terhubung)" : ""}
+                  </option>
+                </select>
+              </label>
+              <p>
+                Foto buram, miring, atau pelat yang terlalu kecil dapat gagal
+                dibaca. Pilihan server akan mengirim foto saat analisis dimulai.
+              </p>
+            </div>
+          </details>
         )}
         {browserOcr && a.source && (
           <PlateRegion
@@ -312,7 +333,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             Metode ini memerlukan server riset.{" "}
             {kind === "photo"
               ? "Deteksi dan klasifikasi foto tetap tersedia di browser."
-              : "Hubungkan server untuk menganalisis video."}
+              : "Fitur video belum tersedia. Kamu tetap bisa memeriksa foto di halaman Analisis foto."}
           </p>
           <Button className="text-button" onClick={() => void refresh()}>
             Periksa koneksi
@@ -444,8 +465,8 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             </p>
             {a.source?.exampleKind === "plate" && (
               <span>
-                Gambar dan nomor sintetis untuk mencoba alur OCR. Bukan hasil
-                uji akurasi lapangan.
+                Foto dan nomor pelat buatan untuk mencoba aplikasi. Contoh ini
+                tidak mengukur ketepatan pada foto kendaraan asli.
               </span>
             )}
             {a.source?.exampleKind === "traffic" && (
@@ -474,7 +495,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           <div className="panel-title">
             <div className="findings-title">
               <h2 id="findings-title">
-                {classification ? "Prediksi kelas" : "Hasil analisis"}
+                {classification
+                  ? "Perkiraan jenis kendaraan"
+                  : browserOcr
+                    ? "Nomor pelat yang terbaca"
+                    : "Hasil pemeriksaan"}
               </h2>
               {result && (
                 <span className="result-count">
@@ -485,15 +510,18 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             </div>
             <Crosshair aria-hidden="true" />
           </div>
-          <div className="model-caption">
-            {hasServerMethod
-              ? "SSDLite + EasyOCR"
-              : classification
-                ? "MobileNetV3 Small"
-                : browserOcr
-                  ? "Tesseract LSTM · OCR browser"
-                  : "SSDLite · COCO"}
-          </div>
+          <details className="model-details">
+            <summary>Detail model</summary>
+            <p className="model-caption">
+              {hasServerMethod
+                ? "SSDLite + EasyOCR"
+                : classification
+                  ? "MobileNetV3 Small"
+                  : browserOcr
+                    ? "Tesseract LSTM · OCR browser"
+                    : "SSDLite · COCO"}
+            </p>
+          </details>
           <div
             className="analysis-status"
             role="status"
@@ -536,7 +564,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                       ? browserOcr
                         ? "Pelat belum terbaca"
                         : "Belum ada kendaraan terdeteksi"
-                      : "Temuan dimulai dari sini"}
+                      : "Hasil akan muncul di sini"}
               </strong>
               <p>
                 {a.phase === "error"
@@ -547,7 +575,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                       ? browserOcr
                         ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
                         : "Coba foto yang lebih dekat, terang, dan berfokus pada kendaraan."
-                      : "Jalankan analisis. Setiap kendaraan akan memiliki penanda yang terhubung dengan foto."}
+                      : browserOcr
+                        ? "Pilih foto, lalu tekan Baca nomor pelat. Kamu juga bisa mencoba foto contoh."
+                        : "Pilih foto, lalu jalankan pemeriksaan. Pilih kendaraan pada hasil untuk melihat tandanya di foto."}
               </p>
               {a.phase === "error" && (
                 <Button
@@ -583,7 +613,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                       <div className="finding-row classification-row">
                         <span className="finding-name">
                           {object.label === "unknown" && object.plate
-                            ? "Pelat teramati"
+                            ? "Nomor pelat"
                             : VEHICLE_LABELS[object.label]}
                           {index === 0 && <small>Prediksi utama</small>}
                         </span>
@@ -604,12 +634,12 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                         </span>
                         <span className="finding-name">
                           {object.label === "unknown" && object.plate
-                            ? "Pelat teramati"
+                            ? "Nomor pelat"
                             : VEHICLE_LABELS[object.label]}
                           <small>
                             {object.plate?.nrkb ??
                               (ocrEnabled
-                                ? "NRKB belum terbaca"
+                                ? "Nomor pelat belum terbaca"
                                 : "Pilih untuk memeriksa")}
                           </small>
                         </span>
@@ -635,9 +665,15 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           {a.selectedVehicle && !classification && (
             <a className="inspect-link" href="#identitas">
               <Fingerprint aria-hidden="true" />
-              Periksa bukti kendaraan
+              Periksa nomor dan detail
               <ChevronDown aria-hidden="true" />
             </a>
+          )}
+          {a.objects.length > 0 && (
+            <p className="field-help result-score-help">
+              Persentase menunjukkan keyakinan model, bukan jaminan hasil yang
+              benar.
+            </p>
           )}
           {result && (
             <Button
@@ -657,7 +693,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             <p>
               {hasServerMethod
                 ? "Berkas dikirim ke server riset saat analisis dijalankan. Bacaan OCR tetap perlu diperiksa."
-                : "Piksel foto diproses di perangkatmu. Model diunduh saat pertama kali digunakan."}
+                : "Foto diproses di perangkatmu. Penggunaan pertama perlu mengunduh model."}
             </p>
           </div>
         </section>
@@ -742,9 +778,8 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
       <div className="workflow-reminder">
         <CheckCircle2 aria-hidden="true" />
         <p>
-          <strong>Hasil untuk ditinjau, bukan keputusan otomatis.</strong> Skor
-          model tidak menjamin kebenaran. Pencocokan administrasi selalu
-          menggunakan data sintetis.
+          <strong>Periksa kembali hasilnya pada foto.</strong> Model dapat salah
+          membaca. Pencocokan memakai data contoh buatan untuk penelitian.
         </p>
       </div>
     </>

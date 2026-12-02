@@ -74,18 +74,19 @@ export async function verifyPlate(
     return {
       ...base,
       reason:
-        "NRKB belum lengkap. Periksa kode wilayah, angka, dan seri huruf.",
+        "Nomor pelat belum lengkap. Isi kode wilayah, angka, dan seri huruf, misalnya DK 1234 ABC.",
     };
   if (!input.nrkb.startsWith("DK"))
     return {
       ...base,
-      reason: "NRKB di luar lingkup DK Bali. Perlu pemeriksaan manual.",
+      reason:
+        "Data contoh hanya mencakup pelat DK Bali. Periksa kembali kode wilayahnya.",
     };
   if (!input.confirmed)
     return {
       ...base,
       reason:
-        "Periksa atau koreksi NRKB, lalu centang konfirmasi sebelum pencocokan.",
+        "Periksa atau koreksi nomor pelat, lalu centang konfirmasi sebelum mencocokkan.",
     };
   const stored = await lookup(input.nrkb);
   if (!stored)
@@ -93,7 +94,7 @@ export async function verifyPlate(
       ...base,
       decision: "NO_MATCH",
       reason:
-        "NRKB tidak ditemukan dalam data sintetis Neon. Ini bukan bukti status administrasi.",
+        "Nomor pelat tidak ada dalam tiga data contoh. Coba salah satu nomor contoh di atas. Hasil ini tidak menunjukkan status kendaraan resmi.",
     };
   const record: AdminRecord = {
     make: stored.make,
@@ -124,7 +125,7 @@ export async function verifyPlate(
     record,
     mismatches,
     reason: mismatches.length
-      ? "Atribut teramati berbeda dari data sintetis Neon."
-      : "NRKB cocok dengan rekaman sintetis di Neon, bukan verifikasi pemerintah.",
+      ? "Ada detail kendaraan yang berbeda dari data contoh. Periksa kembali hasil pada foto."
+      : "Nomor pelat cocok dengan data contoh buatan. Ini bukan verifikasi pemerintah.",
   };
 }

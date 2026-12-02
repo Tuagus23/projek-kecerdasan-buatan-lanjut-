@@ -14,6 +14,8 @@ Next.js App Router, React, TypeScript ketat, Animate UI, Motion, ONNX Runtime We
 
 Pengguna melakukan riset rutin: analisis foto/video, pemeriksaan bacaan pelat, dan penyiapan eksperimen. Unggah, metode, analisis, bukti citra, dan hasil harus mudah ditelusuri. Animasi ringan, cepat, dan halus merupakan preferensi pengguna.
 
+Antarmuka utama juga melayani pengguna umum. Membaca nomor pelat dan mencari kendaraan sama pentingnya. Dahulukan kata yang mudah dipahami; tempatkan singkatan, nama model, dan pengaturan pengembang di detail yang bisa dibuka. Form pencocokan tetap meminta pemeriksaan dan konfirmasi pengguna serta menjelaskan bahwa sumbernya data buatan.
+
 ## Kemampuan dan batasan
 
 - Deteksi menampilkan letak bus, mobil, motor, dan truk di foto jalan.

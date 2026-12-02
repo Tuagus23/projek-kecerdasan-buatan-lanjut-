@@ -24,7 +24,7 @@ typography:
     lineHeight: 1.25
   body:
     fontFamily: Manrope Variable, Segoe UI, sans-serif
-    fontSize: 0.875rem
+    fontSize: 0.9375rem
     fontWeight: 400
     lineHeight: 1.7
   numeric:
@@ -62,7 +62,7 @@ Permukaan utama rata dengan garis satu piksel dan sudut 14px. Hindari bayangan d
 
 ## Tipografi dan kontrol
 
-Judul halaman 32px, bobot 800; turun menjadi 28.8px pada tablet dan 25.6px pada ponsel. Penjelasan utama 14px, dengan tinggi baris 1.7. Nama kendaraan lebih kuat daripada metadata dan skor. Tombol aksi dan kontrol ponsel minimal 44px; focus outline 3px, offset 4px, langsung terlihat.
+Judul halaman 32px, bobot 800; turun menjadi 28.8px pada tablet dan 25.6px pada ponsel. Penjelasan utama 15px, teks metode dan hasil 14px, serta bantuan sekunder 13px. Nama kendaraan lebih kuat daripada metadata dan skor. Tombol aksi dan kontrol ponsel minimal 44px; focus outline 3px, offset 4px, langsung terlihat.
 
 Satu tombol utama menjalankan analisis secara eksplisit. Unggah menyiapkan sumber dan tidak langsung mengirim piksel. Pilih baris hasil untuk mengubah kotak dan bukti kendaraan. Data administrasi tetap merupakan rekaman penelitian sintetis, dipisahkan dari observasi citra.
 
@@ -75,3 +75,5 @@ Konten utama tidak disembunyikan pada first paint. Tidak ada entrance berurutan 
 ## Akses dan isi
 
 Gunakan tautan Next.js dengan `aria-current` untuk navigasi, tab keyboard dengan roving focus, nama lengkap untuk ikon, label input yang nyata, live status, serta checkbox konfirmasi wajib. Metadata dan konten panduan tersedia dari server. Canonical, sitemap, robots, llms.txt, JSON-LD serta versi Markdown membantu pembacaan halaman; jangan mengarang identitas Organization atau server MCP.
+
+Layar foto menggunakan label “Cari kendaraan”, “Baca nomor pelat”, dan “Foto satu kendaraan”. Tempat membaca pelat serta nama model dibuka melalui disclosure native; alur utama tetap terlihat tanpa membuka pengaturan. Panduan memulai dari langkah penggunaan dan menyimpan instruksi pengembang dalam bagian terpisah. “Data buatan” menjelaskan sumber sintetis kepada pengguna umum; label itu tetap dekat formulir dan hasil pencocokan.

@@ -31,14 +31,14 @@ const links = [
   },
   {
     href: "/panduan",
-    label: "Panduan riset",
+    label: "Panduan penggunaan",
     short: "Panduan",
     icon: BookOpen,
   },
 ];
 export function AppSidebar() {
   const pathname = usePathname();
-  const { state, health, databaseState, refresh } = useResearch();
+  const { state, databaseState, refresh } = useResearch();
   return (
     <aside className="app-sidebar" aria-label="Navigasi utama">
       <Link className="brand" href="/" aria-label="Lajur, beranda">
@@ -46,7 +46,7 @@ export function AppSidebar() {
           <ScanLine aria-hidden="true" />
         </span>
         <span>
-          Lajur<small>Vehicle research workspace</small>
+          Lajur<small>Periksa foto dan kendaraan</small>
         </span>
       </Link>
       <nav aria-label="Ruang kerja">
@@ -81,20 +81,20 @@ export function AppSidebar() {
         <div className="connection-card">
           <div className="connection-heading">
             <Cable aria-hidden="true" />
-            <span>Server riset</span>
+            <span>Analisis video</span>
             <span className="status-dot" data-state={state} />
           </div>
           <p>
-            <span className="mobile-server-label">Riset · </span>
+            <span className="mobile-server-label">Video · </span>
             {state === "online"
-              ? `Terhubung · ${health?.device.toUpperCase()}`
+              ? "Siap digunakan"
               : state === "checking"
                 ? "Memeriksa koneksi…"
-                : "Belum terhubung"}
+                : "Belum tersedia"}
           </p>
           <small>
-            Video dan EasyOCR memerlukan server Python. OCR foto tersedia di
-            browser.
+            Video memerlukan server riset. Pemeriksaan foto tetap bisa digunakan
+            di perangkatmu.
           </small>
           <Button
             className="connection-retry"
@@ -108,9 +108,9 @@ export function AppSidebar() {
         <div className="database-mini">
           <Database aria-hidden="true" />
           <span>
-            Neon ·{" "}
+            Data contoh ·{" "}
             {databaseState === "online"
-              ? "Terhubung"
+              ? "Siap"
               : databaseState === "checking"
                 ? "Memeriksa…"
                 : "Belum terhubung"}
@@ -126,7 +126,7 @@ export function AppSidebar() {
           <GitBranch aria-hidden="true" />
           Sumber di GitHub
         </a>
-        <span className="project-note">Riset TNKB Bali · DK</span>
+        <span className="project-note">Riset pelat Bali · kode DK</span>
       </div>
     </aside>
   );
@@ -143,12 +143,17 @@ export function WorkspaceTopbar() {
         <span>{current?.label ?? "Lajur"}</span>
       </div>
       <span className="runtime-indicator">
-        <span className="status-dot" data-state={state} />
-        {state === "online"
-          ? "Server riset terhubung"
-          : state === "checking"
-            ? "Memeriksa koneksi"
-            : "Mode browser tersedia"}
+        <span
+          className="status-dot"
+          data-state={pathname === "/video" ? state : "online"}
+        />
+        {pathname !== "/video"
+          ? "Pemeriksaan foto tersedia"
+          : state === "online"
+            ? "Video siap diperiksa"
+            : state === "checking"
+              ? "Memeriksa fitur video"
+              : "Fitur video belum tersedia"}
       </span>
     </header>
   );

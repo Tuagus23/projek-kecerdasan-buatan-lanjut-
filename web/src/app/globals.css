@@ -153,7 +153,7 @@ input {
   padding: 11px 13px;
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   border-radius: 9px;
 }
@@ -319,7 +319,7 @@ input {
   max-width: 70ch;
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
 }
 .page-heading-extra {
@@ -378,7 +378,7 @@ h3 {
   padding: 10px 15px;
   border-radius: 8px;
   border: 1px solid transparent;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.5;
   text-decoration: none;
@@ -452,7 +452,7 @@ select {
 .field-help {
   margin: 8px 0;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 .tag {
@@ -461,7 +461,7 @@ select {
   min-height: 24px;
   padding: 3px 7px;
   border-radius: 5px;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 750;
   line-height: 1.5;
   white-space: nowrap;
@@ -492,6 +492,67 @@ select {
   background: var(--surface);
   margin-bottom: 20px;
 }
+.toolbar-heading {
+  margin: 0 0 14px;
+  font-size: 1rem;
+}
+.processing-options {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.processing-options > summary,
+.model-details > summary,
+.guide-technical > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.7;
+}
+.processing-options > summary span {
+  margin-left: 12px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.processing-options .ocr-options {
+  margin: 0 0 4px;
+  padding-top: 4px;
+  border-top: 0;
+}
+.model-details {
+  margin-top: 6px;
+}
+.model-details > summary {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.model-details .model-caption {
+  margin: 0 0 8px;
+}
+.verify-button {
+  min-height: 46px;
+  margin-bottom: 6px;
+}
+.guide-technical {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.guide-technical > summary {
+  font-size: 1rem;
+}
+.guide-technical[open] > summary {
+  margin-bottom: 24px;
+}
+.guide-start-steps {
+  padding-left: 24px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.guide-start-steps li {
+  margin: 8px 0;
+}
 .method-tabs {
   min-width: 0;
 }
@@ -499,7 +560,7 @@ select {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3px;
-  width: min(100%, 600px);
+  width: min(100%, 720px);
   padding: 4px;
   border-radius: 9px;
   background: #f0f3f8;
@@ -514,9 +575,9 @@ select {
   border: 0;
   background: transparent;
   color: var(--muted);
-  min-height: 36px;
-  padding: 7px 13px;
-  font-size: 0.8125rem;
+  min-height: 46px;
+  padding: 9px 13px;
+  font-size: 0.875rem;
   font-weight: 650;
   border-radius: 6px;
 }
@@ -529,7 +590,7 @@ select {
 }
 .method-content p {
   margin: 10px 0 14px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -555,13 +616,13 @@ select {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 .source-description span {
   display: block;
   margin-top: 3px;
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -724,7 +785,7 @@ select {
   padding: 13px 17px 15px;
 }
 .viewer-caption p {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--muted);
   margin: 0;
@@ -733,7 +794,7 @@ select {
   display: block;
   margin-top: 5px;
   color: var(--muted);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 .empty-video {
@@ -830,12 +891,12 @@ select {
 }
 .model-caption {
   margin-top: 6px;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .analysis-status {
   margin-top: 15px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -860,13 +921,13 @@ select {
   color: #8199b8;
 }
 .findings-empty strong {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 .findings-empty p {
   max-width: 28ch;
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -968,13 +1029,13 @@ select {
 .finding-name {
   flex: 1;
   min-width: 0;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 750;
 }
 .finding-name small {
   display: block;
   margin-top: 4px;
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.5;
   color: var(--muted);
@@ -986,7 +1047,7 @@ select {
   gap: 7px;
   flex: none;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
 }
 .score-track {
   display: block;
@@ -1050,7 +1111,7 @@ select {
 }
 .inspector-note p {
   margin: 0;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.8;
 }
 .identity-section,
@@ -1068,7 +1129,7 @@ select {
 .section-heading p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 .section-context {
@@ -1115,12 +1176,12 @@ select {
   stroke-width: 1.3;
 }
 .evidence-empty strong {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 .evidence-empty p {
   margin: 0;
   max-width: 37ch;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -1132,7 +1193,7 @@ select {
   padding-top: 16px;
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.8;
 }
 .evidence-note svg {
@@ -1155,7 +1216,7 @@ select {
 }
 .field-caption {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .plate-reading {
@@ -1167,7 +1228,7 @@ select {
 }
 .detail-list {
   margin: 13px 0 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .detail-list > div {
   display: grid;
@@ -1214,7 +1275,7 @@ select {
   background: #f8fafd;
   color: #4c6482;
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   border-radius: 6px;
 }
 .confirmation {
@@ -1222,7 +1283,7 @@ select {
   align-items: flex-start;
   gap: 10px;
   padding: 18px 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 450;
   line-height: 1.8;
   cursor: pointer;
@@ -1237,7 +1298,7 @@ select {
 .verification-status {
   padding: 14px 0 0;
   border-top: 1px solid var(--line);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.8;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -1256,7 +1317,7 @@ select {
   gap: 9px;
   margin-top: 22px;
   color: var(--green);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 750;
 }
 .matched-record-heading svg {
@@ -1278,7 +1339,7 @@ select {
 .workflow-reminder p {
   margin: 0;
   max-width: 90ch;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.8;
 }
 .workflow-reminder strong {
@@ -1402,7 +1463,7 @@ pre {
   gap: 8px;
 }
 .training-actions .button {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 .training-actions .button > span:first-child {
   display: inline-flex;
@@ -1669,7 +1730,7 @@ pre {
     gap: 6px;
   }
   .nav-link {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     min-height: 44px;
     padding: 10px 13px;
     gap: 8px;
@@ -1739,7 +1800,7 @@ pre {
     position: static;
   }
   .viewer-caption p {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .media-stage {
     min-height: 230px;
@@ -1801,10 +1862,10 @@ pre {
     gap: 16px;
   }
   .page-heading p {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
   .page-heading-extra .button {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .inspection-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1828,7 +1889,7 @@ pre {
     min-height: 68px;
   }
   .finding-score {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
   .score-track {
     width: 60px;
@@ -1898,7 +1959,7 @@ pre {
     flex: none;
   }
   .workflow-reminder p {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .video-method {
     gap: 14px;
@@ -1941,7 +2002,7 @@ pre {
     flex-direction: column;
     gap: 5px;
     padding: 8px 9px;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   .nav-label {
     display: none;
@@ -1989,7 +2050,7 @@ pre {
     font-size: 1.6rem;
   }
   .page-heading p {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     margin-top: 9px;
   }
   .page-heading-extra {
@@ -2009,13 +2070,13 @@ pre {
   }
   .method-trigger {
     min-height: 44px;
-    padding: 7px 4px;
-    font-size: 0.6875rem;
+    padding: 9px 6px;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
   .method-content p {
     margin-top: 11px;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     line-height: 1.8;
   }
   .source-bar {
@@ -2031,18 +2092,18 @@ pre {
   }
   .source-description strong {
     max-width: 100%;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
   .source-description span {
     display: block;
-    font-size: 0.625rem;
+    font-size: 0.8125rem;
     margin-top: 4px;
   }
   .source-bar .upload-button {
     grid-column: 1;
     grid-row: 2;
     padding-inline: 10px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .source-bar .example-button {
     grid-column: 2;
@@ -2050,12 +2111,12 @@ pre {
     justify-content: center;
     min-height: 44px;
     padding: 10px 6px;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .source-bar .run-button {
     grid-column: 1/-1;
     grid-row: 3;
-    min-height: 44px;
+    min-height: 48px;
   }
   .source-bar:has(.upload-button):not(:has(.example-button)) .upload-button {
     grid-column: 1/-1;
@@ -2096,7 +2157,7 @@ pre {
     font-size: 0.625rem;
   }
   .viewer-header .tag {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
     min-height: 20px;
     padding: 2px 5px;
   }
@@ -2104,10 +2165,10 @@ pre {
     padding: 12px 13px;
   }
   .viewer-caption p {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .viewer-caption > span {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     line-height: 1.9;
   }
   .media-stage {
@@ -2135,16 +2196,16 @@ pre {
     font-size: 1rem;
   }
   .analysis-status {
-    font-size: 0.75rem;
-  }
-  .finding-name {
     font-size: 0.875rem;
   }
+  .finding-name {
+    font-size: 0.9375rem;
+  }
   .finding-name small {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .finding-score {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
   .finding-row {
     padding-inline: 7px;
@@ -2156,7 +2217,7 @@ pre {
     font-size: 1.125rem;
   }
   .section-heading p {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .section-heading .button {
     margin-top: 14px;
@@ -2174,13 +2235,13 @@ pre {
     min-height: 200px;
   }
   .evidence-empty strong {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
   .evidence-empty p {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .detail-list {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .detail-list > div {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -2203,11 +2264,11 @@ pre {
     gap: 6px;
   }
   .plate-sample {
-    font-size: 0.625rem;
+    font-size: 0.8125rem;
     padding-inline: 7px;
   }
   .confirmation {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .verification-panel > .small {
     font-size: 0.75rem;
@@ -2216,7 +2277,7 @@ pre {
     gap: 8px;
   }
   .workflow-reminder p {
-    font-size: 0.625rem;
+    font-size: 0.8125rem;
   }
   .model-table table,
   .model-table tbody {
@@ -2271,7 +2332,7 @@ pre {
     padding-left: 9px;
   }
   .training-actions .button {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     padding-inline: 11px;
   }
   .protocol-panel .detail-list > div {
@@ -2339,17 +2400,17 @@ pre {
   border-top: 1px solid var(--line);
 }
 .ocr-options label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 650;
 }
 .ocr-options select {
   margin-top: 7px;
   min-height: 44px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 .ocr-options p {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -2367,21 +2428,21 @@ pre {
   flex: 1;
 }
 .plate-region-heading strong {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .plate-region-heading p {
   margin: 4px 0 0;
   max-width: 75ch;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   line-height: 1.8;
 }
 .plate-region-heading .button {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   flex: none;
 }
 .plate-region-heading .text-button {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   flex: none;
   min-height: 44px;
 }
@@ -2476,7 +2537,7 @@ pre {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--canvas);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .database-connection .text-button {

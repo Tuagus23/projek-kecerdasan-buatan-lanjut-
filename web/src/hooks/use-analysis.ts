@@ -34,7 +34,7 @@ export const EXAMPLE: MediaSource = {
   height: 900,
 };
 const PLATE_EXAMPLE: MediaSource = {
-  name: "Pelat sintetis · uji alur OCR",
+  name: "Contoh pelat buatan",
   url: "/media/contoh-pelat.png",
   file: null,
   example: true,
@@ -121,7 +121,9 @@ export function useAnalysis(kind: "photo" | "video") {
       setSource(next === "research" ? PLATE_EXAMPLE : EXAMPLE);
       setOcrRegion(null);
     }
-    setMessage("Metode diperbarui. Jalankan analisis untuk melihat hasilnya.");
+    setMessage(
+      "Pilihan diperbarui. Tekan tombol pemeriksaan untuk melihat hasilnya.",
+    );
   }
   function changeOcrMode(mode: "browser" | "server") {
     cancel(false);
@@ -129,7 +131,7 @@ export function useAnalysis(kind: "photo" | "video") {
     setOcrMode(mode);
     setMessage(
       mode === "browser"
-        ? "OCR foto siap di browser. Pilih area pelat bila perlu, lalu jalankan analisis."
+        ? "Pelat siap dibaca di perangkatmu. Pilih area pelat bila perlu, lalu jalankan pemeriksaan."
         : "Foto akan dikirim ke server riset saat analisis dijalankan.",
     );
   }
@@ -258,8 +260,8 @@ export function useAnalysis(kind: "photo" | "video") {
         setMessage(
           (result.limited ? "Enam kendaraan teratas diperiksa. " : "") +
             (plates
-              ? `${plates} kandidat NRKB terbaca di browser. Periksa potongan buktinya sebelum mencocokkan.`
-              : "Belum ada kandidat NRKB lengkap. Pilih area pelat yang lebih dekat, pastikan tajam dan terang, lalu analisis kembali."),
+              ? `${plates} nomor pelat terbaca. Periksa kembali huruf dan angkanya pada foto sebelum mencocokkan.`
+              : "Nomor pelat belum terbaca lengkap. Pilih area pelat yang lebih dekat, pastikan tajam dan terang, lalu coba lagi."),
         );
       } else if (kind === "photo" && engine !== "research") {
         const result = await analyze(file, engine, {
