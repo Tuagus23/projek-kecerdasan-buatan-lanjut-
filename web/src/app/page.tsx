@@ -9,8 +9,8 @@ export default function PhotoPage() {
   return (
     <>
       <PageHeading
-        title="Analisis foto"
-        description="Baca nomor pelat atau temukan kendaraan dalam foto. Pilih pemeriksaan, masukkan foto, lalu lihat hasilnya."
+        title="Periksa foto kendaraan"
+        description="Unggah foto, temukan kendaraan, lalu baca nomor pelatnya. Semua dimulai dari satu foto."
       />
       <AnalysisWorkspace kind="photo" />
     </>

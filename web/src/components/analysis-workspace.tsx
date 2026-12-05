@@ -131,13 +131,80 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
   return (
     <>
       <section
+        id="analysis-controls"
         className="analysis-toolbar"
         aria-label="Berkas dan metode analisis"
       >
         <h2 className="toolbar-heading">
-          {kind === "photo"
-            ? "Apa yang ingin diperiksa?"
-            : "Pilih video untuk diperiksa"}
+          <span className="step-number">1</span> Unggah{" "}
+          {kind === "photo" ? "foto" : "video"}
+        </h2>
+        <div
+          className="source-bar"
+          data-dragging={dragging}
+          onDragOver={(event) => {
+            event.preventDefault();
+            if (!a.busy) setDragging(true);
+          }}
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node))
+              setDragging(false);
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            if (!a.busy) void a.acceptFile(event.dataTransfer.files[0]);
+          }}
+        >
+          <input
+            ref={input}
+            id="media-file"
+            type="file"
+            accept={
+              kind === "photo" ? ".jpg,.jpeg,.png,.webp" : ".mp4,.mov,.webm"
+            }
+            hidden
+            onChange={(event) => {
+              void a.acceptFile(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+          <Button
+            className={`button ${a.source ? "secondary" : "primary"} upload-button`}
+            onClick={() => input.current?.click()}
+            disabled={a.busy || a.preparing}
+          >
+            <Upload aria-hidden="true" />
+            {a.preparing
+              ? "Menyiapkan…"
+              : `Pilih ${kind === "photo" ? "foto" : "video"}`}
+          </Button>
+          <div className="source-description">
+            <strong>
+              {a.source?.name ??
+                `Pilih atau tarik ${kind === "photo" ? "foto" : "video"} ke sini`}
+            </strong>
+            <span>
+              {dragging
+                ? "Lepaskan berkas untuk mengunggah"
+                : kind === "photo"
+                  ? "JPG, PNG, WebP · maksimal 10 MB"
+                  : "MP4, MOV, WebM · maks. 100 MB dan 2 menit"}
+            </span>
+          </div>
+          {kind === "photo" && (
+            <Button
+              className="button quiet example-button"
+              onClick={a.loadExample}
+              disabled={a.busy}
+            >
+              <ImageIcon aria-hidden="true" />
+              Coba foto contoh
+            </Button>
+          )}
+        </div>
+        <h2 className="toolbar-heading method-heading">
+          <span className="step-number">2</span> Pilih pemeriksaan
         </h2>
         {kind === "photo" ? (
           <Tabs
@@ -154,6 +221,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                     asChild
                   >
                     <TabsTrigger
+                      id={`method-${method.value}`}
                       className="method-trigger"
                       value={method.value}
                       disabled={a.busy}
@@ -202,66 +270,12 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             </label>
           </div>
         )}
-        <div
-          className="source-bar"
-          data-dragging={dragging}
-          onDragOver={(event) => {
-            event.preventDefault();
-            if (!a.busy) setDragging(true);
-          }}
-          onDragLeave={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node))
-              setDragging(false);
-          }}
-          onDrop={(event) => {
-            event.preventDefault();
-            setDragging(false);
-            if (!a.busy) void a.acceptFile(event.dataTransfer.files[0]);
-          }}
-        >
-          <input
-            ref={input}
-            id="media-file"
-            type="file"
-            accept={
-              kind === "photo" ? ".jpg,.jpeg,.png,.webp" : ".mp4,.mov,.webm"
-            }
-            hidden
-            onChange={(event) => {
-              void a.acceptFile(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-          />
-          <Button
-            className="button secondary upload-button"
-            onClick={() => input.current?.click()}
-            disabled={a.busy || a.preparing}
-          >
-            <Upload aria-hidden="true" />
-            {a.preparing
-              ? "Menyiapkan…"
-              : `Pilih ${kind === "photo" ? "foto" : "video"}`}
-          </Button>
-          <div className="source-description">
-            <strong>{a.source?.name ?? "Belum ada video dipilih"}</strong>
-            <span>
-              {dragging
-                ? "Lepaskan berkas untuk mengunggah"
-                : kind === "photo"
-                  ? "JPG, PNG, WebP · maksimal 10 MB"
-                  : "MP4, MOV, WebM · maks. 100 MB dan 2 menit"}
-            </span>
-          </div>
-          {kind === "photo" && (
-            <Button
-              className="button quiet example-button"
-              onClick={a.loadExample}
-              disabled={a.busy}
-            >
-              <ImageIcon aria-hidden="true" />
-              Coba foto contoh
-            </Button>
-          )}
+        <div className="analysis-action">
+          <p>
+            {hasServerMethod
+              ? "Berkas dikirim ke server saat dijalankan."
+              : "Diproses di perangkatmu. Foto tidak diunggah ke server."}
+          </p>
           <Button
             className="button primary run-button"
             onClick={() => void a.run()}
@@ -356,7 +370,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               {a.source ? `${width} × ${height}` : "Belum ada berkas"}
             </span>
           </div>
-          <div className="media-stage" aria-busy={a.busy}>
+          <div
+            className="media-stage"
+            data-empty={!a.source}
+            aria-busy={a.busy}
+          >
             {a.source ? (
               <div
                 className="media-frame"
@@ -435,13 +453,25 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                 )}
               </div>
             ) : (
-              <div className="empty-video">
-                <Video aria-hidden="true" />
-                <strong>Mulai dari satu video</strong>
+              <div className="media-empty">
+                {kind === "photo" ? (
+                  <ImageIcon aria-hidden="true" />
+                ) : (
+                  <Video aria-hidden="true" />
+                )}
+                <strong>
+                  {kind === "photo"
+                    ? "Foto kendaraanmu tampil di sini"
+                    : "Mulai dari satu video"}
+                </strong>
                 <p>
-                  Unggah rekaman untuk menelusuri ID kendaraan dan konsensus
-                  bacaan pelat.
+                  {kind === "photo"
+                    ? "Pilih foto di atas atau coba foto contoh. Hasil analisis akan ditampilkan di sebelahnya."
+                    : "Unggah rekaman untuk menelusuri kendaraan dan bacaan pelat."}
                 </p>
+                {kind === "photo" && (
+                  <span>JPG, PNG, WebP · maksimal 10 MB</span>
+                )}
               </div>
             )}
             {a.busy && (
@@ -461,7 +491,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                   ? a.frame
                     ? `Frame sampel ${timecode(a.frame.timestamp)} · kotak hanya ditampilkan dekat waktu sampel.`
                     : "Pilih “Lihat frame” pada jejak kendaraan. Kotak tidak diperkirakan di antara frame sampel."
-                  : "Pilih baris hasil untuk menyorot kendaraan dan melihat buktinya."}
+                  : !a.source
+                    ? kind === "photo"
+                      ? "Gunakan foto yang terang agar kendaraan dan nomor pelat terlihat jelas."
+                      : "Gunakan rekaman yang terang dan stabil agar kendaraan terlihat jelas."
+                    : "Pilih baris hasil untuk menyorot kendaraan dan melihat buktinya."}
             </p>
             {a.source?.exampleKind === "plate" && (
               <span>
@@ -510,18 +544,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             </div>
             <Crosshair aria-hidden="true" />
           </div>
-          <details className="model-details">
-            <summary>Detail model</summary>
-            <p className="model-caption">
-              {hasServerMethod
-                ? "SSDLite + EasyOCR"
-                : classification
-                  ? "MobileNetV3 Small"
-                  : browserOcr
-                    ? "Tesseract LSTM · OCR browser"
-                    : "SSDLite · COCO"}
-            </p>
-          </details>
+
           <div
             className="analysis-status"
             role="status"
@@ -575,9 +598,11 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                       ? browserOcr
                         ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
                         : "Coba foto yang lebih dekat, terang, dan berfokus pada kendaraan."
-                      : browserOcr
-                        ? "Pilih foto, lalu tekan Baca nomor pelat. Kamu juga bisa mencoba foto contoh."
-                        : "Pilih foto, lalu jalankan pemeriksaan. Pilih kendaraan pada hasil untuk melihat tandanya di foto."}
+                      : kind === "video"
+                        ? "Pilih video, lalu jalankan analisis setelah server riset terhubung."
+                        : browserOcr
+                          ? "Pilih foto, lalu tekan Baca nomor pelat. Kamu juga bisa mencoba foto contoh."
+                          : "Pilih foto, lalu jalankan pemeriksaan. Pilih kendaraan pada hasil untuk melihat tandanya di foto."}
               </p>
               {a.phase === "error" && (
                 <Button
@@ -662,7 +687,28 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               ))}
             </Highlight>
           )}
-          {a.selectedVehicle && !classification && (
+          {kind === "photo" && result && a.engine !== "research" && (
+            <div className="next-action">
+              <span>Langkah berikutnya</span>
+              <Button
+                className="button secondary"
+                onClick={() => {
+                  a.changeEngine("research");
+                  document.getElementById("method-research")?.focus();
+                  document
+                    .getElementById("analysis-controls")
+                    ?.scrollIntoView({ block: "start", behavior: "instant" });
+                }}
+              >
+                <ScanLine aria-hidden="true" /> Baca pelat dari foto ini
+              </Button>
+              <p>
+                Foto tetap dipakai. Pilih area pelat bila perlu, lalu jalankan
+                pembacaan.
+              </p>
+            </div>
+          )}
+          {a.selectedVehicle && !classification && ocrEnabled && (
             <a className="inspect-link" href="#identitas">
               <Fingerprint aria-hidden="true" />
               Periksa nomor dan detail
@@ -684,6 +730,18 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               Unduh hasil JSON
             </Button>
           )}
+          <details className="model-details">
+            <summary>Detail model</summary>
+            <p className="model-caption">
+              {hasServerMethod
+                ? "SSDLite + EasyOCR"
+                : classification
+                  ? "MobileNetV3 Small"
+                  : browserOcr
+                    ? "Tesseract LSTM · OCR browser"
+                    : "SSDLite · COCO"}
+            </p>
+          </details>
           <div className="inspector-note">
             {hasServerMethod ? (
               <Info aria-hidden="true" />

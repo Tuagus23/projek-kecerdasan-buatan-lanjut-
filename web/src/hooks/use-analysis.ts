@@ -58,12 +58,8 @@ function pause(ms: number, signal: AbortSignal) {
   });
 }
 export function useAnalysis(kind: "photo" | "video") {
-  const [source, setSource] = useState<MediaSource | null>(
-    kind === "photo" ? PLATE_EXAMPLE : null,
-  );
-  const [engine, setEngine] = useState<Engine>(
-    kind === "photo" ? "research" : "detection",
-  );
+  const [source, setSource] = useState<MediaSource | null>(null);
+  const [engine, setEngine] = useState<Engine>("detection");
   const [ocrMode, setOcrMode] = useState<"browser" | "server">("browser");
   const [ocrRegion, setOcrRegion] = useState<Box | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -117,10 +113,6 @@ export function useAnalysis(kind: "photo" | "video") {
     cancel(false);
     clear();
     setEngine(next);
-    if (source?.example) {
-      setSource(next === "research" ? PLATE_EXAMPLE : EXAMPLE);
-      setOcrRegion(null);
-    }
     setMessage(
       "Pilihan diperbarui. Tekan tombol pemeriksaan untuk melihat hasilnya.",
     );

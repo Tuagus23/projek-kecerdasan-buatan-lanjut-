@@ -40,18 +40,23 @@ export default function GuidePage() {
           </h2>
           <ol className="guide-start-steps">
             <li>
-              <strong>Pilih pemeriksaan.</strong> Baca nomor pelat atau cari
-              kendaraan dalam foto.
-            </li>
-            <li>
               <strong>Pilih foto.</strong> Gunakan JPG, PNG, atau WebP maksimal
               10 MB dan 32 megapiksel, atau coba foto contoh.
+            </li>
+            <li>
+              <strong>Pilih pemeriksaan.</strong> Baca nomor pelat atau cari
+              kendaraan dalam foto.
             </li>
             <li>
               <strong>Jalankan pemeriksaan.</strong> Tekan tombol biru, lalu
               lihat hasil di samping atau di bawah foto.
             </li>
           </ol>
+          <p>
+            Setelah kendaraan ditemukan, tekan{" "}
+            <strong>Baca pelat dari foto ini</strong>. Foto tetap dipakai; pilih
+            area pelat bila perlu, lalu jalankan pembacaan.
+          </p>
           <dl className="guide-definitions">
             <div>
               <dt>Cari kendaraan</dt>
