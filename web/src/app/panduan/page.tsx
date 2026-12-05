@@ -62,7 +62,11 @@ export default function GuidePage() {
               <dt>Cari kendaraan</dt>
               <dd>
                 Menandai bus, mobil, motor, dan truk dalam satu foto. Pilih
-                salah satu hasil untuk melihat tandanya di foto.
+                salah satu hasil untuk melihat tandanya di foto. Batas skor
+                minimum bisa diatur dari 10% sampai 90%, dengan bawaan 50%.
+                Setelah analisis, mengganti batas langsung memperbarui kotak dan
+                daftar hasil. Batas rendah dapat menampilkan prediksi salah atau
+                kotak berulang.
               </dd>
             </div>
             <div>

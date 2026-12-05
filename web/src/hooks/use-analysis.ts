@@ -2,6 +2,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, downloadFile } from "@/lib/api";
 import { analyze, cancelBrowserAnalysis } from "@/lib/inference";
+import {
+  DEFAULT_DETECTION_THRESHOLD,
+  MIN_DETECTION_THRESHOLD,
+  validateDetectionThreshold,
+} from "@/lib/detection";
 import { readPlatesInBrowser } from "@/lib/plate-ocr";
 import type {
   Box,
@@ -59,6 +64,9 @@ function pause(ms: number, signal: AbortSignal) {
 }
 export function useAnalysis(kind: "photo" | "video") {
   const [source, setSource] = useState<MediaSource | null>(null);
+  const [detectionThreshold, setDetectionThreshold] = useState(
+    DEFAULT_DETECTION_THRESHOLD,
+  );
   const [engine, setEngine] = useState<Engine>("detection");
   const [ocrMode, setOcrMode] = useState<"browser" | "server">("browser");
   const [ocrRegion, setOcrRegion] = useState<Box | null>(null);
@@ -116,6 +124,11 @@ export function useAnalysis(kind: "photo" | "video") {
     setMessage(
       "Pilihan diperbarui. Tekan tombol pemeriksaan untuk melihat hasilnya.",
     );
+  }
+  function changeDetectionThreshold(threshold: number) {
+    validateDetectionThreshold(threshold);
+    setDetectionThreshold(threshold);
+    setSelected(0);
   }
   function changeOcrMode(mode: "browser" | "server") {
     cancel(false);
@@ -257,6 +270,8 @@ export function useAnalysis(kind: "photo" | "video") {
         );
       } else if (kind === "photo" && engine !== "research") {
         const result = await analyze(file, engine, {
+          // Retain candidates so changing the display threshold does not rerun inference.
+          scoreThreshold: MIN_DETECTION_THRESHOLD,
           onStatus: (status) => {
             if (id === sequence.current)
               setMessage(
@@ -278,11 +293,10 @@ export function useAnalysis(kind: "photo" | "video") {
                 ) as Box,
               }));
         setPhotoResult({ width: result.width, height: result.height, objects });
-        setMessage(
-          engine === "classification"
-            ? `Prediksi utama: ${VEHICLE_LABELS[objects[0]?.label ?? "unknown"]}.`
-            : `${objects.length} kendaraan terdeteksi dengan skor minimal 50%.`,
-        );
+        if (engine === "classification")
+          setMessage(
+            `Prediksi utama: ${VEHICLE_LABELS[objects[0]?.label ?? "unknown"]}.`,
+          );
       } else {
         const data = new FormData();
         data.append("file", file, source.file?.name ?? "contoh.jpg");
@@ -340,8 +354,13 @@ export function useAnalysis(kind: "photo" | "video") {
       videoResult.frames[0];
     return Math.abs(time - current.timestamp) <= 0.15 ? current : null;
   }, [videoResult, time]);
-  const objects =
-    kind === "photo" ? (photoResult?.objects ?? []) : (frame?.objects ?? []);
+  const objects = useMemo(() => {
+    if (kind !== "photo") return frame?.objects ?? [];
+    const candidates = photoResult?.objects ?? [];
+    return engine === "detection"
+      ? candidates.filter((item) => (item.score ?? 0) >= detectionThreshold)
+      : candidates;
+  }, [kind, frame, photoResult, engine, detectionThreshold]);
   function frameFor(track: Track) {
     return (
       videoResult?.frames.find((item) =>
@@ -376,8 +395,12 @@ export function useAnalysis(kind: "photo" | "video") {
           ...(kind === "photo" && engine === "research"
             ? { ocr_mode: ocrMode, selected_region: ocrRegion }
             : {}),
+          ...(kind === "photo" && engine === "detection"
+            ? { detection_threshold: detectionThreshold }
+            : {}),
           verification_source: "synthetic",
-          result: videoResult ?? photoResult,
+          result:
+            videoResult ?? (photoResult ? { ...photoResult, objects } : null),
         },
         null,
         2,
@@ -388,12 +411,20 @@ export function useAnalysis(kind: "photo" | "video") {
   return {
     source,
     engine,
+    detectionThreshold,
+    changeDetectionThreshold,
     ocrMode,
     ocrRegion,
     changeOcrMode,
     changeOcrRegion,
     phase,
-    message,
+    message:
+      kind === "photo" &&
+      engine === "detection" &&
+      phase === "done" &&
+      photoResult
+        ? `${objects.length} kandidat kendaraan dengan skor minimal ${Math.round(detectionThreshold * 100)}%.`
+        : message,
     photoResult,
     videoResult,
     progress,

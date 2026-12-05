@@ -5,6 +5,8 @@ Lajur membantu peneliti mendeteksi kendaraan dalam foto, menelusuri kendaraan da
 ## Analisis foto
 Unggah foto terlebih dahulu, lalu pilih Cari kendaraan untuk menemukan bus, mobil, motor, dan truk dalam foto. Pilih Foto satu kendaraan untuk memperkirakan jenis bus, mobil, atau motor pada foto yang berfokus pada satu kendaraan. Gunakan JPG, PNG, atau WebP maksimal 10 MB dan 32 megapiksel. Model ONNX diunduh pada penggunaan pertama. Foto mode browser diproses di perangkat pengguna.
 
+Batas skor minimum pada Cari kendaraan dapat diatur dari 10% sampai 90% (bawaan 50%). Setelah analisis, perubahan batas langsung memperbarui kotak dan daftar hasil tanpa menjalankan model ulang. Batas rendah dapat menambah prediksi salah atau kotak berulang. Ekspor JSON mencatat batas yang dipakai dan hanya menyertakan hasil yang ditampilkan.
+
 ## OCR dan video
 Setelah deteksi, tekan Baca pelat dari foto ini untuk melanjutkan dengan foto yang sama. Atau unggah foto, pilih metode Baca nomor pelat, lalu jalankan pembacaan. Pengaturan pembacaan bawaan memakai Tesseract LSTM di browser. Foto tetap di perangkat; model dimuat dari aplikasi dan disimpan pada cache browser. Pilih area pelat dengan seret kotak atau batas numerik bila perlu. Gambar contoh pelat dibuat untuk mencoba alur aplikasi, bukan mengukur akurasi lapangan. Nama model dan pengaturan server tersedia melalui bagian Detail dan Pengaturan pembacaan.
 

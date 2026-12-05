@@ -68,6 +68,7 @@ export type InferenceRequest = {
   width: number;
   height: number;
   pixels: Float32Array;
+  scoreThreshold?: number;
 };
 export type InferenceResponse = {
   id: number;

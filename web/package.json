@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test:ocr": "node --test tests/plate-text.test.mjs",
     "test:database": "node --test tests/verification.test.mjs",
+    "test:detection": "node --test tests/detection.test.mjs",
     "db:migrate": "node scripts/migrate-db.mjs"
   },
   "dependencies": {

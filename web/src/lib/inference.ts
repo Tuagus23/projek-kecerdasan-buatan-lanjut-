@@ -1,3 +1,7 @@
+import {
+  DEFAULT_DETECTION_THRESHOLD,
+  validateDetectionThreshold,
+} from "./detection";
 import type { BrowserMode, BrowserResult, InferenceResponse } from "./types";
 const INPUT_SIZE = { detection: 320, classification: 224 };
 const MAX_IMAGE_PIXELS = 32_000_000;
@@ -14,7 +18,7 @@ let nextRequest = 0;
 function inferenceWorker() {
   if (worker) return worker;
 
-  const instance = new Worker("/runtime/inference.worker.js", {
+  const instance = new Worker("/runtime/inference.worker.js?schema=3", {
     type: "module",
   });
   instance.addEventListener(
@@ -56,13 +60,16 @@ function runModel(
   height: number,
   pixels: Float32Array,
   onStatus?: (status: string) => void,
+  scoreThreshold = DEFAULT_DETECTION_THRESHOLD,
 ): Promise<BrowserResult> {
   const engine = inferenceWorker();
   const id = ++nextRequest;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject, onStatus });
     try {
-      engine.postMessage({ id, mode, width, height, pixels }, [pixels.buffer]);
+      engine.postMessage({ id, mode, width, height, pixels, scoreThreshold }, [
+        pixels.buffer,
+      ]);
     } catch (error) {
       pending.delete(id);
       reject(error);
@@ -176,8 +183,15 @@ function detectionPixels(
 export async function analyze(
   source: Blob,
   mode: BrowserMode,
-  { onStatus }: { onStatus?: (status: string) => void } = {},
+  {
+    onStatus,
+    scoreThreshold = DEFAULT_DETECTION_THRESHOLD,
+  }: {
+    onStatus?: (status: string) => void;
+    scoreThreshold?: number;
+  } = {},
 ): Promise<BrowserResult> {
+  if (mode === "detection") validateDetectionThreshold(scoreThreshold);
   const image = await createImageBitmap(source, {
     imageOrientation: "from-image",
   }).catch(() => {
@@ -191,7 +205,14 @@ export async function analyze(
       mode === "detection"
         ? detectionPixels(image, width, height)
         : classificationPixels(image, width, height);
-    return await runModel(mode, width, height, pixels, onStatus);
+    return await runModel(
+      mode,
+      width,
+      height,
+      pixels,
+      onStatus,
+      scoreThreshold,
+    );
   } finally {
     image.close();
   }

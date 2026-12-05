@@ -524,6 +524,26 @@ select {
 .method-heading {
   margin-top: 24px;
 }
+.detection-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 180px);
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.detection-options p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+@media (max-width: 560px) {
+  .detection-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .analysis-action {
   display: flex;
   align-items: center;

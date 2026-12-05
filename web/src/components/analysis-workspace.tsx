@@ -270,6 +270,33 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             </label>
           </div>
         )}
+        {kind === "photo" && a.engine === "detection" && (
+          <div className="detection-options">
+            <div>
+              <label htmlFor="detection-threshold">Batas skor minimum</label>
+              <p id="detection-threshold-help">
+                Turunkan untuk melihat lebih banyak kandidat. Skor rendah lebih
+                rentan salah atau berulang. Setelah analisis, hasil berubah
+                langsung saat batas diganti.
+              </p>
+            </div>
+            <select
+              id="detection-threshold"
+              value={a.detectionThreshold}
+              disabled={a.busy || a.preparing}
+              aria-describedby="detection-threshold-help"
+              onChange={(event) =>
+                a.changeDetectionThreshold(Number(event.target.value))
+              }
+            >
+              {[10, 20, 30, 40, 50, 60, 70, 80, 90].map((score) => (
+                <option key={score} value={score / 100}>
+                  {score}%{score === 50 ? " (bawaan)" : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="analysis-action">
           <p>
             {hasServerMethod
@@ -597,7 +624,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                     : result
                       ? browserOcr
                         ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
-                        : "Coba foto yang lebih dekat, terang, dan berfokus pada kendaraan."
+                        : "Coba turunkan batas skor atau gunakan foto yang lebih dekat dan terang."
                       : kind === "video"
                         ? "Pilih video, lalu jalankan analisis setelah server riset terhubung."
                         : browserOcr
