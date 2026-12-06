@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   BadgeCheck,
@@ -21,7 +22,10 @@ import {
   type Vehicle,
   type Verification,
 } from "@/lib/types";
-type Props = { vehicle?: Vehicle; engine: Engine; kind: "photo" | "video" };
+type Props = {
+  vehicle?: Vehicle;
+  engine: Engine;
+};
 const syntheticPlates = ["DK1234ABC", "DK5678XYZ", "DK9012BUS"];
 const detailLabels: Record<string, string> = {
   vehicle_type: "Jenis kendaraan",
@@ -38,7 +42,7 @@ function date(value: string) {
     timeZone: "Asia/Singapore",
   }).format(new Date(`${value}T00:00:00Z`));
 }
-export function IdentityPanel({ vehicle, engine, kind }: Props) {
+export function IdentityPanel({ vehicle, engine }: Props) {
   const [nrkb, setNrkb] = useState(""),
     [confirmed, setConfirmed] = useState(false);
   const [output, setOutput] = useState<Verification | null>(null),
@@ -47,7 +51,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
   const request = useRef<AbortController | null>(null);
   const { transition } = useMotionTokens();
   const { databaseState, refresh } = useResearch();
-  const ocrEnabled = kind === "video" || engine === "research";
+  const ocrEnabled = engine === "research";
   useEffect(() => {
     request.current?.abort();
     setNrkb(vehicle?.plate?.nrkb ?? "");
@@ -88,8 +92,14 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
         : null;
       const result = await api<Verification>("/verify", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nrkb, confirmed, observed }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          nrkb,
+          confirmed,
+          observed,
+        }),
         signal: controller.signal,
       });
       if (!controller.signal.aborted) setOutput(result);
@@ -128,9 +138,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
         {ocrEnabled && (
           <section className="evidence-panel" aria-labelledby="evidence-title">
             <div className="panel-title">
-              <h3 id="evidence-title">
-                Bacaan dari {kind === "video" ? "video" : "foto"}
-              </h3>
+              <h3 id="evidence-title">Bacaan dari {"foto"}</h3>
               <ScanLine aria-hidden="true" />
             </div>
             {!vehicle ? (
@@ -200,15 +208,6 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                       </dd>
                     </div>
                   ))}
-                  {vehicle.consensus && (
-                    <div>
-                      <dt>Konsensus track</dt>
-                      <dd>
-                        {vehicle.consensus.nrkb} · {vehicle.consensus.count}{" "}
-                        bacaan
-                      </dd>
-                    </div>
-                  )}
                 </dl>
               </div>
             )}
@@ -267,7 +266,7 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   onChange={(event) => editPlate(event.target.value)}
                   maxLength={24}
                   autoComplete="off"
-                  spellCheck={false}
+                  spellCheck
                   required
                   aria-describedby="plate-hint"
                 />
@@ -320,13 +319,21 @@ export function IdentityPanel({ vehicle, engine, kind }: Props) {
                   output?.reason ||
                   "Isi nomor pelat dan centang konfirmasi, lalu cocokkan data contoh."}
             </div>
-            <AnimatePresence initial={false}>
+            <AnimatePresence initial>
               {output?.record && (
                 <motion.div
                   key="verification-result"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1, transition: transition.swap }}
-                  exit={{ opacity: 0, transition: transition.swap }}
+                  initial={{
+                    opacity: 0,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    transition: transition.swap,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    transition: transition.swap,
+                  }}
                 >
                   <div className="matched-record-heading">
                     <BadgeCheck aria-hidden="true" />

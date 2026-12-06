@@ -1,6 +1,10 @@
-"""Build the small Drive-backed notebook; kept as a compatible entry point."""
+"""Bangun notebook Colab OOP mandiri tanpa bundle kode eksternal."""
 
-from build_colab_notebook import ROOT, build
+if __package__:
+    from .build_oop_notebook import ROOT, build
+else:
+    from build_oop_notebook import ROOT, build
+
 
 if __name__ == "__main__":
     build(ROOT / "Lajur_Riset_Lengkap_Colab.ipynb")

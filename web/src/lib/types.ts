@@ -3,7 +3,6 @@ export type Engine = "detection" | "research" | "classification";
 export type BrowserMode = Exclude<Engine, "research">;
 export type Box = [number, number, number, number];
 export type Attribute = { label: string; confidence: number };
-export type Consensus = { nrkb: string; count: number; share: number };
 export type Plate = {
   nrkb: string;
   confidence: number;
@@ -18,24 +17,8 @@ export type Vehicle = {
   label: VehicleType;
   score: number | null;
   box?: Box;
-  track_id?: number;
   plate?: Plate | null;
   attributes?: Partial<Record<"make" | "model" | "color", Attribute>>;
-  consensus?: Consensus;
-};
-export type Frame = {
-  timestamp: number;
-  width: number;
-  height: number;
-  objects: Vehicle[];
-};
-export type Track = {
-  id: number;
-  label: VehicleType;
-  first_seen: number;
-  last_seen: number;
-  observations: number;
-  consensus?: Consensus;
 };
 export type PhotoResult = {
   width: number;
@@ -48,12 +31,6 @@ export type PhotoResult = {
     scope: "selected-region" | "detected-vehicles";
     inspected: number;
   };
-};
-export type VideoResult = {
-  frames: Frame[];
-  tracks: Track[];
-  duration: number;
-  sample_fps: number;
 };
 export type BrowserResult = {
   mode: BrowserMode;
@@ -112,17 +89,11 @@ export type DatabaseHealth = {
   records: number;
   official_connected: false;
 };
-export type JobProgress = {
-  timestamp: number;
-  duration: number;
-  samples: number;
-};
 export type Job = {
   id: string;
   state: "queued" | "running" | "done" | "error" | "cancelled";
   message: string;
-  progress?: JobProgress;
-  result?: PhotoResult | VideoResult;
+  result?: PhotoResult;
 };
 export const VEHICLE_LABELS: Record<VehicleType, string> = {
   bus: "Bus",
@@ -146,7 +117,3 @@ export const percentage = (value?: number | null) =>
         style: "percent",
         maximumFractionDigits: 1,
       }).format(value);
-export const timecode = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, "0")}`;

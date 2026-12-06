@@ -165,27 +165,23 @@ def test_ocr_reports_missing_end_to_end_annotations_as_unavailable():
         {
             "plate_text": "dk 1234 abc",
             "prediction": "DK1234ABC",
-            "track_id": 1,
             "confidence": 0.9,
         },
         {
             "plate_text": "DK1234ABC",
             "prediction": "dk 1234 abc",
-            "track_id": 1,
             "confidence": 0.8,
         },
     ]
     report = OCRBenchmark().evaluate(rows)
     assert report["end_to_end_rate"] is None
     assert report["end_to_end_coverage"]["annotated"] == 0
-    assert report["track_consensus"]["exact_plate_match"] == 1
+    assert report["overall"]["exact_plate_match"] == 1
+    assert "track_consensus" not in report
     rows[0].update({key: True for key in OCRBenchmark.STAGES})
     report = OCRBenchmark().evaluate(rows)
     assert report["end_to_end_rate"] == 1
     assert report["end_to_end_coverage"]["fraction"] == 0.5
-    rows[0]["confidence"] = float("nan")
-    with pytest.raises(ValueError, match="Confidence"):
-        OCRBenchmark().evaluate(rows)
 
 
 def test_detection_counts_duplicate_wrong_class_and_missing_objects():

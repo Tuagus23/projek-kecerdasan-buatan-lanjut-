@@ -10,7 +10,6 @@ from PIL import Image
 
 from research.data import load_manifest, read_annotations, split_annotations, validate_splits
 from research.metrics import classification_metrics, detection_metrics, edit_distance, ocr_metrics
-from research.tracking import TemporalTracker
 from research.verification import VerificationService, normalize_plate, plate_syntax
 
 
@@ -48,29 +47,6 @@ def test_mismatch_is_review_and_does_not_mutate_synthetic_database():
     assert result["mismatches"] == ["vehicle_type"]
     result["record"]["make"] = "changed"
     assert service.verify("DK1234ABC", confirmed=True)["record"]["make"] == "Toyota"
-
-
-def object_at(left, label="car", nrkb="DK1234ABC", confidence=0.9):
-    return {"label": label, "box": [left, 0, left + 100, 100], "plate": {"valid": True, "nrkb": nrkb, "confidence": confidence}}
-
-
-def test_tracking_voting_does_not_merge_different_vehicle_types_or_stale_tracks():
-    tracker = TemporalTracker()
-    first = tracker.update([object_at(0)], 0)[0]
-    second = tracker.update([object_at(5, nrkb="DK1284ABC", confidence=0.4)], 1)[0]
-    third = tracker.update([object_at(8)], 2)[0]
-    assert first["track_id"] == second["track_id"] == third["track_id"]
-    assert third["consensus"]["nrkb"] == "DK1234ABC"
-    assert third["consensus"]["count"] == 2
-    assert tracker.update([object_at(8, label="bus")], 2.1)[0]["track_id"] != first["track_id"]
-    assert tracker.update([object_at(8)], 10)[0]["track_id"] != first["track_id"]
-
-
-def test_tracker_assigns_each_object_once():
-    tracker = TemporalTracker()
-    tracker.update([object_at(0), object_at(200)], 0)
-    objects = tracker.update([object_at(5), object_at(205)], 1)
-    assert len({item["track_id"] for item in objects}) == 2
 
 
 def test_group_split_joins_transitive_duplicates():
@@ -132,7 +108,8 @@ def test_api_contract_validation_and_explicit_confirmation():
         assert client.post("/api/verify", json={"nrkb": "DK1234ABC", "confirmed": True}).json()["decision"] == "MATCH"
         assert client.post("/api/analyze", files={"file": ("bad.exe", b"bad")}).status_code == 415
         assert client.post("/api/analyze", files={"file": ("empty.jpg", b"")}).status_code == 422
-        assert client.post("/api/analyze", files={"file": ("test.jpg", b"x")}, data={"sample_fps": "nan"}).status_code == 422
+        assert client.post("/api/analyze", files={"file": ("test.jpg", b"x")}, data={"kind": "video"}).status_code == 422
+        assert client.post("/api/analyze", files={"file": ("test.mp4", b"x")}).status_code == 415
         assert client.get("/api/jobs/unknown").status_code == 404
 
 

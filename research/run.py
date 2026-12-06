@@ -8,21 +8,14 @@ from vehicle_model import load_rgb
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Inferensi foto, video, atau benchmark OCR dari terminal.")
+    parser = argparse.ArgumentParser(description="Inferensi foto atau benchmark OCR dari terminal.")
     parser.add_argument("source", type=Path)
-    parser.add_argument("--kind", choices=("photo", "video", "ocr-batch"), default="photo")
+    parser.add_argument("--kind", choices=("photo", "ocr-batch"), default="photo")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--data", type=Path, help="Direktori gambar untuk anotasi ocr-batch")
-    parser.add_argument("--sample-fps", type=float, default=1)
-    parser.add_argument("--max-seconds", type=int, default=120)
     args = parser.parse_args()
-    if not 0.25 <= args.sample_fps <= 2:
-        parser.error("Gunakan sampling 0,25 sampai 2 FPS.")
     pipeline = ResearchPipeline()
-    if args.kind == "video":
-        result = pipeline.video(args.source, sample_fps=args.sample_fps, max_seconds=args.max_seconds,
-                                progress=print, on_frame=lambda entry: print(json.dumps(entry), flush=True))
-    elif args.kind == "photo":
+    if args.kind == "photo":
         result = pipeline.image(load_rgb(args.source), print)
     else:
         if args.data is None:

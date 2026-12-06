@@ -1,4 +1,5 @@
 "use client";
+
 import {
   useRef,
   useState,
@@ -11,13 +12,11 @@ import {
   FileImage,
   ImageIcon,
   Info,
-  Play,
   RefreshCw,
   ScanLine,
   ShieldCheck,
   Square,
   Upload,
-  Video,
   CheckCircle2,
   Fingerprint,
   ChevronDown,
@@ -45,12 +44,14 @@ import { PlateRegion } from "./plate-region";
 import {
   VEHICLE_LABELS,
   percentage,
-  timecode,
   type Engine,
-  type Track,
   type Vehicle,
 } from "@/lib/types";
-const methods: Array<{ value: Engine; name: string; detail: string }> = [
+const methods: Array<{
+  value: Engine;
+  name: string;
+  detail: string;
+}> = [
   {
     value: "detection",
     name: "Cari kendaraan",
@@ -94,40 +95,20 @@ function ProcessingIndicator() {
     </span>
   );
 }
-export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
-  const a = useAnalysis(kind);
+export function AnalysisWorkspace() {
+  const a = useAnalysis();
   const { state, refresh } = useResearch();
-  const input = useRef<HTMLInputElement>(null),
-    video = useRef<HTMLVideoElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
-  const classification = kind === "photo" && a.engine === "classification";
-  const result = kind === "photo" ? a.photoResult : a.videoResult;
-  const width =
-    a.frame?.width ?? a.photoResult?.width ?? a.source?.width ?? 1200;
-  const height =
-    a.frame?.height ?? a.photoResult?.height ?? a.source?.height ?? 900;
-  const hasServerMethod =
-    kind === "video" || (a.engine === "research" && a.ocrMode === "server");
-  const browserOcr =
-    kind === "photo" && a.engine === "research" && a.ocrMode === "browser";
-  const ocrEnabled = kind === "video" || a.engine === "research";
+  const classification = a.engine === "classification";
+  const result = a.photoResult;
+  const width = a.photoResult?.width ?? a.source?.width ?? 1200;
+  const height = a.photoResult?.height ?? a.source?.height ?? 900;
+  const hasServerMethod = a.engine === "research" && a.ocrMode === "server";
+  const browserOcr = a.engine === "research" && a.ocrMode === "browser";
+  const ocrEnabled = a.engine === "research";
   const scoreFor = (object: Vehicle) =>
     ocrEnabled && object.plate ? object.plate.confidence : object.score;
-  function jumpToTrack(track: Track) {
-    const frame = a.frameFor(track);
-    if (!frame) return;
-    video.current?.pause();
-    if (video.current && !a.codecError)
-      video.current.currentTime = frame.timestamp;
-    a.setTime(frame.timestamp);
-    a.setSelected(
-      Math.max(
-        0,
-        frame.objects.findIndex((item) => item.track_id === track.id),
-      ),
-    );
-    video.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
-  }
   return (
     <>
       <section
@@ -136,8 +117,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
         aria-label="Berkas dan metode analisis"
       >
         <h2 className="toolbar-heading">
-          <span className="step-number">1</span> Unggah{" "}
-          {kind === "photo" ? "foto" : "video"}
+          <span className="step-number">1</span> Unggah foto
         </h2>
         <div
           className="source-bar"
@@ -160,9 +140,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             ref={input}
             id="media-file"
             type="file"
-            accept={
-              kind === "photo" ? ".jpg,.jpeg,.png,.webp" : ".mp4,.mov,.webm"
-            }
+            accept={".jpg,.jpeg,.png,.webp"}
             hidden
             onChange={(event) => {
               void a.acceptFile(event.target.files?.[0]);
@@ -175,24 +153,17 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             disabled={a.busy || a.preparing}
           >
             <Upload aria-hidden="true" />
-            {a.preparing
-              ? "Menyiapkan…"
-              : `Pilih ${kind === "photo" ? "foto" : "video"}`}
+            {a.preparing ? "Menyiapkan…" : "Pilih foto"}
           </Button>
           <div className="source-description">
-            <strong>
-              {a.source?.name ??
-                `Pilih atau tarik ${kind === "photo" ? "foto" : "video"} ke sini`}
-            </strong>
+            <strong>{a.source?.name ?? "Pilih atau tarik foto ke sini"}</strong>
             <span>
               {dragging
                 ? "Lepaskan berkas untuk mengunggah"
-                : kind === "photo"
-                  ? "JPG, PNG, WebP · maksimal 10 MB"
-                  : "MP4, MOV, WebM · maks. 100 MB dan 2 menit"}
+                : "JPG, PNG, WebP · maksimal 10 MB"}
             </span>
           </div>
-          {kind === "photo" && (
+          {
             <Button
               className="button quiet example-button"
               onClick={a.loadExample}
@@ -201,12 +172,12 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               <ImageIcon aria-hidden="true" />
               Coba foto contoh
             </Button>
-          )}
+          }
         </div>
         <h2 className="toolbar-heading method-heading">
           <span className="step-number">2</span> Pilih pemeriksaan
         </h2>
-        {kind === "photo" ? (
+        {
           <Tabs
             value={a.engine}
             onValueChange={(value) => a.changeEngine(value as Engine)}
@@ -248,29 +219,8 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               ))}
             </TabsContents>
           </Tabs>
-        ) : (
-          <div className="video-method">
-            <div>
-              <Video aria-hidden="true" />
-              <strong>Cari kendaraan dan baca pelat di video</strong>
-              <p>Beberapa gambar dari video diperiksa melalui server riset.</p>
-            </div>
-            <label htmlFor="sample-fps">
-              Frekuensi pemeriksaan
-              <select
-                id="sample-fps"
-                value={a.sampleFps}
-                disabled={a.busy}
-                onChange={(event) => a.setSampleFps(event.target.value)}
-              >
-                <option value="0.5">1 gambar setiap 2 detik</option>
-                <option value="1">1 gambar setiap detik</option>
-                <option value="2">2 gambar setiap detik</option>
-              </select>
-            </label>
-          </div>
-        )}
-        {kind === "photo" && a.engine === "detection" && (
+        }
+        {a.engine === "detection" && (
           <div className="detection-options">
             <div>
               <label htmlFor="detection-threshold">Batas skor minimum</label>
@@ -311,16 +261,14 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
             <ScanLine aria-hidden="true" />
             {a.busy
               ? "Menganalisis…"
-              : kind === "video"
-                ? "Analisis video"
-                : a.engine === "research"
-                  ? "Baca nomor pelat"
-                  : a.engine === "detection"
-                    ? "Cari kendaraan"
-                    : "Kenali kendaraan"}
+              : a.engine === "research"
+                ? "Baca nomor pelat"
+                : a.engine === "detection"
+                  ? "Cari kendaraan"
+                  : "Kenali kendaraan"}
           </Button>
         </div>
-        {kind === "photo" && a.engine === "research" && (
+        {a.engine === "research" && (
           <details className="processing-options">
             <summary>
               Pengaturan pembacaan{" "}
@@ -372,9 +320,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           <Info aria-hidden="true" />
           <p>
             Metode ini memerlukan server riset.{" "}
-            {kind === "photo"
-              ? "Deteksi dan klasifikasi foto tetap tersedia di browser."
-              : "Fitur video belum tersedia. Kamu tetap bisa memeriksa foto di halaman Analisis foto."}
+            {"Deteksi dan klasifikasi foto tetap tersedia di browser."}
           </p>
           <Button className="text-button" onClick={() => void refresh()}>
             Periksa koneksi
@@ -385,12 +331,8 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
         <figure className="media-viewer">
           <div className="viewer-header">
             <div>
-              {kind === "photo" ? (
-                <FileImage aria-hidden="true" />
-              ) : (
-                <Video aria-hidden="true" />
-              )}
-              <span>Pratinjau {kind === "photo" ? "foto" : "video"}</span>
+              {<FileImage aria-hidden="true" />}
+              <span>Pratinjau foto</span>
               {a.source?.example && <span className="tag neutral">Contoh</span>}
             </div>
             <span className="media-dimensions">
@@ -411,7 +353,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                   } as CSSProperties
                 }
               >
-                {kind === "photo" ? (
+                {
                   <img
                     src={a.source.url}
                     width={a.source.width}
@@ -424,35 +366,14 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                         : "Foto kendaraan yang dipilih untuk analisis"
                     }
                   />
-                ) : (
-                  <video
-                    ref={video}
-                    src={a.source.url}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    aria-label="Video kendaraan yang dipilih"
-                    onLoadedMetadata={(event) => {
-                      const player = event.currentTarget;
-                      a.setDimensions(
-                        player.videoWidth,
-                        player.videoHeight,
-                        player.duration,
-                      );
-                    }}
-                    onTimeUpdate={(event) =>
-                      a.setTime(event.currentTarget.currentTime)
-                    }
-                    onError={() => a.setCodecError(true)}
-                  />
-                )}
-                {!classification && !a.codecError && (
+                }
+                {!classification && (
                   <div className="vehicle-overlays" aria-hidden="true">
                     {a.objects.map(
                       (object, index) =>
                         object.box && (
                           <div
-                            key={`${object.track_id ?? index}-${object.label}`}
+                            key={`${index}-${object.label}`}
                             className={`vehicle-box ${index === a.selected ? "selected" : ""}`}
                             style={{
                               left: `${(object.box[0] / width) * 100}%`,
@@ -466,9 +387,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                                 object.box[0] / width > 0.75 ? "align-end" : ""
                               }
                             >
-                              {object.track_id
-                                ? `T${object.track_id}`
-                                : index + 1}{" "}
+                              {index + 1}{" "}
                               {object.label === "unknown" && object.plate
                                 ? "Pelat"
                                 : VEHICLE_LABELS[object.label]}
@@ -481,24 +400,14 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               </div>
             ) : (
               <div className="media-empty">
-                {kind === "photo" ? (
-                  <ImageIcon aria-hidden="true" />
-                ) : (
-                  <Video aria-hidden="true" />
-                )}
-                <strong>
-                  {kind === "photo"
-                    ? "Foto kendaraanmu tampil di sini"
-                    : "Mulai dari satu video"}
-                </strong>
+                {<ImageIcon aria-hidden="true" />}
+                <strong>{"Foto kendaraanmu tampil di sini"}</strong>
                 <p>
-                  {kind === "photo"
-                    ? "Pilih foto di atas atau coba foto contoh. Hasil analisis akan ditampilkan di sebelahnya."
-                    : "Unggah rekaman untuk menelusuri kendaraan dan bacaan pelat."}
+                  {
+                    "Pilih foto di atas atau coba foto contoh. Hasil analisis akan ditampilkan di sebelahnya."
+                  }
                 </p>
-                {kind === "photo" && (
-                  <span>JPG, PNG, WebP · maksimal 10 MB</span>
-                )}
+                {<span>JPG, PNG, WebP · maksimal 10 MB</span>}
               </div>
             )}
             {a.busy && (
@@ -512,17 +421,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           </div>
           <figcaption className="viewer-caption">
             <p>
-              {a.codecError
-                ? "Codec tidak dapat diputar di browser ini. Hasil server tetap tersedia; gunakan MP4 H.264 atau WebM VP8 untuk meninjau frame."
-                : kind === "video" && a.videoResult
-                  ? a.frame
-                    ? `Frame sampel ${timecode(a.frame.timestamp)} · kotak hanya ditampilkan dekat waktu sampel.`
-                    : "Pilih “Lihat frame” pada jejak kendaraan. Kotak tidak diperkirakan di antara frame sampel."
-                  : !a.source
-                    ? kind === "photo"
-                      ? "Gunakan foto yang terang agar kendaraan dan nomor pelat terlihat jelas."
-                      : "Gunakan rekaman yang terang dan stabil agar kendaraan terlihat jelas."
-                    : "Pilih baris hasil untuk menyorot kendaraan dan melihat buktinya."}
+              {a.source
+                ? "Pilih baris hasil untuk menyorot kendaraan dan melihat buktinya."
+                : "Gunakan foto yang terang agar kendaraan dan nomor pelat terlihat jelas."}
             </p>
             {a.source?.exampleKind === "plate" && (
               <span>
@@ -585,8 +486,6 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               <progress
                 className="analysis-progress"
                 aria-label="Kemajuan analisis"
-                max={a.progress?.duration ?? 1}
-                value={a.progress ? a.progress.timestamp : undefined}
               />
               <div className="result-skeleton" aria-hidden="true">
                 <span />
@@ -608,28 +507,22 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               <strong>
                 {a.phase === "error"
                   ? "Analisis belum berhasil"
-                  : a.videoResult?.tracks.length
-                    ? "Pilih frame untuk ditinjau"
-                    : result
-                      ? browserOcr
-                        ? "Pelat belum terbaca"
-                        : "Belum ada kendaraan terdeteksi"
-                      : "Hasil akan muncul di sini"}
+                  : result
+                    ? browserOcr
+                      ? "Pelat belum terbaca"
+                      : "Belum ada kendaraan terdeteksi"
+                    : "Hasil akan muncul di sini"}
               </strong>
               <p>
                 {a.phase === "error"
                   ? "Periksa pesan di atas, lalu jalankan kembali atau pilih berkas lain."
-                  : a.videoResult?.tracks.length
-                    ? "Jejak kendaraan tersedia di bawah. Pilih “Lihat frame” untuk meninjau buktinya."
-                    : result
-                      ? browserOcr
-                        ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
-                        : "Coba turunkan batas skor atau gunakan foto yang lebih dekat dan terang."
-                      : kind === "video"
-                        ? "Pilih video, lalu jalankan analisis setelah server riset terhubung."
-                        : browserOcr
-                          ? "Pilih foto, lalu tekan Baca nomor pelat. Kamu juga bisa mencoba foto contoh."
-                          : "Pilih foto, lalu jalankan pemeriksaan. Pilih kendaraan pada hasil untuk melihat tandanya di foto."}
+                  : result
+                    ? browserOcr
+                      ? "Pilih area yang mengelilingi nomor pelat, lalu jalankan analisis kembali. Gunakan foto tajam dengan huruf yang cukup besar."
+                      : "Coba turunkan batas skor atau gunakan foto yang lebih dekat dan terang."
+                    : browserOcr
+                      ? "Pilih foto, lalu tekan Baca nomor pelat. Kamu juga bisa mencoba foto contoh."
+                      : "Pilih foto, lalu jalankan pemeriksaan. Pilih kendaraan pada hasil untuk melihat tandanya di foto."}
               </p>
               {a.phase === "error" && (
                 <Button
@@ -648,15 +541,15 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               as="ol"
               controlledItems
               value={classification ? null : String(a.selected)}
-              hover={false}
-              click={false}
+              hover
+              click
               className="finding-highlight"
               containerClassName="findings-list"
               aria-label="Hasil analisis per kendaraan"
             >
               {a.objects.map((object, index) => (
                 <HighlightItem
-                  key={`${object.track_id ?? index}-${object.label}`}
+                  key={`${index}-${object.label}`}
                   value={String(index)}
                   asChild
                 >
@@ -680,9 +573,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                         onClick={() => a.setSelected(index)}
                       >
                         <span className="finding-number">
-                          {object.track_id
-                            ? `T${object.track_id}`
-                            : String(index + 1).padStart(2, "0")}
+                          {String(index + 1).padStart(2, "0")}
                         </span>
                         <span className="finding-name">
                           {object.label === "unknown" && object.plate
@@ -714,7 +605,7 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
               ))}
             </Highlight>
           )}
-          {kind === "photo" && result && a.engine !== "research" && (
+          {result && a.engine !== "research" && (
             <div className="next-action">
               <span>Langkah berikutnya</span>
               <Button
@@ -722,9 +613,10 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
                 onClick={() => {
                   a.changeEngine("research");
                   document.getElementById("method-research")?.focus();
-                  document
-                    .getElementById("analysis-controls")
-                    ?.scrollIntoView({ block: "start", behavior: "instant" });
+                  document.getElementById("analysis-controls")?.scrollIntoView({
+                    block: "start",
+                    behavior: "instant",
+                  });
                 }}
               >
                 <ScanLine aria-hidden="true" /> Baca pelat dari foto ini
@@ -783,82 +675,9 @@ export function AnalysisWorkspace({ kind }: { kind: "photo" | "video" }) {
           </div>
         </section>
       </div>
-      {a.videoResult && (
-        <section className="tracks-section" aria-labelledby="tracks-title">
-          <div className="section-heading">
-            <div>
-              <h2 id="tracks-title">Jejak kendaraan</h2>
-              <p>
-                IoU + Hungarian baseline. Oklusi dapat menyebabkan ID berganti.
-              </p>
-            </div>
-            <span className="tag neutral">
-              {a.videoResult.tracks.length} track
-            </span>
-          </div>
-          <p className="scroll-hint">
-            Geser tabel untuk melihat semua kolom dan tombol frame.
-          </p>
-          <div
-            className="table-scroll"
-            role="region"
-            aria-label="Jejak kendaraan dan frame bukti"
-            tabIndex={0}
-          >
-            <table>
-              <thead>
-                <tr>
-                  {[
-                    "ID",
-                    "Kendaraan",
-                    "Rentang waktu",
-                    "Observasi",
-                    "Konsensus NRKB",
-                    "Frame bukti",
-                  ].map((label) => (
-                    <th key={label} scope="col">
-                      {label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {a.videoResult.tracks.map((track) => (
-                  <tr key={track.id}>
-                    <td>
-                      <code>T{track.id}</code>
-                    </td>
-                    <td>{VEHICLE_LABELS[track.label]}</td>
-                    <td>
-                      {timecode(track.first_seen)} – {timecode(track.last_seen)}
-                    </td>
-                    <td>{track.observations}</td>
-                    <td>
-                      {track.consensus
-                        ? `${track.consensus.nrkb} · ${track.consensus.count} bacaan`
-                        : "Belum terbaca"}
-                    </td>
-                    <td>
-                      <Button
-                        className="text-button"
-                        aria-label={`Lihat frame track T${track.id}`}
-                        onClick={() => jumpToTrack(track)}
-                      >
-                        <Play aria-hidden="true" />
-                        Lihat frame
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
       <IdentityPanel
         vehicle={classification ? undefined : a.selectedVehicle}
         engine={a.engine}
-        kind={kind}
       />
       <div className="workflow-reminder">
         <CheckCircle2 aria-hidden="true" />

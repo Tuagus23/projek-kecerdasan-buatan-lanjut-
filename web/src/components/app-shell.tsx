@@ -6,7 +6,6 @@ import {
   FlaskConical,
   ImageIcon,
   ScanLine,
-  Video,
   GitBranch,
   RefreshCw,
   Cable,
@@ -22,7 +21,6 @@ import { useResearch } from "./providers";
 import { REPOSITORY_URL } from "@/lib/site";
 const links = [
   { href: "/", label: "Analisis foto", short: "Foto", icon: ImageIcon },
-  { href: "/video", label: "Pelacakan video", short: "Video", icon: Video },
   {
     href: "/eksperimen",
     label: "Model & eksperimen",
@@ -81,11 +79,11 @@ export function AppSidebar() {
         <div className="connection-card">
           <div className="connection-heading">
             <Cable aria-hidden="true" />
-            <span>Analisis video</span>
+            <span>OCR server</span>
             <span className="status-dot" data-state={state} />
           </div>
           <p>
-            <span className="mobile-server-label">Video · </span>
+            <span className="mobile-server-label">OCR server · </span>
             {state === "online"
               ? "Siap digunakan"
               : state === "checking"
@@ -93,8 +91,8 @@ export function AppSidebar() {
                 : "Belum tersedia"}
           </p>
           <small>
-            Video memerlukan server riset. Pemeriksaan foto tetap bisa digunakan
-            di perangkatmu.
+            EasyOCR memerlukan server riset. Pemeriksaan foto tetap bisa
+            digunakan di perangkatmu.
           </small>
           <Button
             className="connection-retry"
@@ -134,7 +132,6 @@ export function AppSidebar() {
 export function WorkspaceTopbar() {
   const pathname = usePathname();
   const current = links.find((link) => link.href === pathname);
-  const { state } = useResearch();
   return (
     <header className="workspace-topbar">
       <div className="breadcrumbs">
@@ -143,17 +140,8 @@ export function WorkspaceTopbar() {
         <span>{current?.label ?? "Lajur"}</span>
       </div>
       <span className="runtime-indicator">
-        <span
-          className="status-dot"
-          data-state={pathname === "/video" ? state : "online"}
-        />
-        {pathname !== "/video"
-          ? "Pemeriksaan foto tersedia"
-          : state === "online"
-            ? "Video siap diperiksa"
-            : state === "checking"
-              ? "Memeriksa fitur video"
-              : "Fitur video belum tersedia"}
+        <span className="status-dot" data-state="online" />
+        Pemeriksaan foto tersedia
       </span>
     </header>
   );

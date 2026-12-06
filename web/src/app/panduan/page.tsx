@@ -5,7 +5,6 @@ import {
   FileText,
   ImageIcon,
   ScanLine,
-  Video,
   FlaskConical,
   Info,
 } from "lucide-react";
@@ -13,7 +12,7 @@ import { PageHeading } from "@/components/page-heading";
 export const metadata: Metadata = {
   title: "Panduan Penggunaan Lajur",
   description:
-    "Panduan analisis foto, OCR pelat, pelacakan video, pelatihan dan batas penggunaan Lajur.",
+    "Panduan analisis foto, OCR pelat, pelatihan dan batas penggunaan Lajur.",
   alternates: {
     canonical: "/panduan",
     types: { "text/markdown": "/RESEARCH.md" },
@@ -92,26 +91,6 @@ export default function GuidePage() {
         </section>
         <section>
           <h2>
-            <Video aria-hidden="true" />
-            Telusuri video
-          </h2>
-          <p>
-            Pilih video MP4, MOV, atau WebM maksimal dua menit dan 100 MB. Atur
-            seberapa sering gambar diperiksa, lalu tekan Analisis video. MP4
-            H.264 atau WebM VP8 dapat diputar pada pratinjau.
-          </p>
-          <p>
-            Satu kendaraan diberi ID agar bisa ditelusuri pada beberapa gambar
-            dari video. Tombol <strong>Lihat frame</strong> membuka gambar pada
-            waktu pemeriksaan. Kendaraan yang tertutup objek lain bisa terbaca
-            sebagai ID baru. Fitur video memerlukan server riset yang terhubung.
-          </p>
-          <Link className="guide-link" href="/video">
-            Buka pelacakan video
-          </Link>
-        </section>
-        <section>
-          <h2>
             <ScanLine aria-hidden="true" />
             Periksa bacaan sebelum mencocokkan
           </h2>
@@ -139,9 +118,8 @@ export default function GuidePage() {
               Deteksi, klasifikasi, dan OCR foto browser dapat dipakai tanpa
               server Python. Pencocokan sintetis memakai database Neon melalui
               API Next.js, dengan koneksi yang diatur pada environment server.
-              EasyOCR server dan video memerlukan backend riset. Untuk
-              menjalankan secara lokal, instal dependensi lalu buka dua
-              terminal:
+              EasyOCR server memerlukan backend riset. Untuk menjalankan secara
+              lokal, instal dependensi lalu buka dua terminal:
             </p>
             <h3>Server riset · direktori proyek</h3>
             <pre>
@@ -178,8 +156,8 @@ export default function GuidePage() {
             <p>
               Angka 99,25% pada arsip proyek merupakan hasil klasifikasi 400
               foto arsip dengan split tertentu. Angka itu tidak mengukur akurasi
-              OCR, video, atau performa lapangan di Bali. Dataset Bali
-              beranotasi dan uji eksternal tetap diperlukan.
+              OCR atau performa lapangan di Bali. Dataset Bali beranotasi dan
+              uji eksternal tetap diperlukan.
             </p>
             <a className="guide-link" href="/RESEARCH.md">
               <FileText aria-hidden="true" />

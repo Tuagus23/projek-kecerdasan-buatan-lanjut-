@@ -1,6 +1,6 @@
 ---
 name: Lajur
-description: Ruang kerja riset foto, video, dan bukti pelat.
+description: Ruang kerja riset foto dan bukti pelat.
 colors:
   paper: '#f5f7fb'
   sheet: '#ffffff'
@@ -52,7 +52,7 @@ Sumber implementasi: `web/src/app/globals.css`, komponen React di `web/src/compo
 
 Sidebar desktop tetap 220px (200px pada layar lebih ringkas). Konten maksimal 1500px, dengan padding horizontal 32px. Toolbar metode dan berkas berada sebelum media. Area inspeksi memakai media lentur dan hasil selebar 316px, celah 20px; hasil melekat 20px dari atas. Tinggi maksimum acuan media 480px, dengan rasio aktual dan kotak pada koordinat gambar yang sama.
 
-Pada 1600px, panel hasil melebar 350px. Pada 1000px, navigasi menjadi horizontal dan panel hasil berhenti melekat. Pada 780px, media dan hasil serta panel identitas/eksperimen bertumpuk. Pada 560px, navigasi menggunakan ikon dan label pendek dengan nama aksesibel lengkap, kontrol sumber serta NRKB bertumpuk, dan tabel model menjadi baris yang mudah dipindai. Tabel track tetap memiliki gulir horizontal dengan petunjuk.
+Pada 1600px, panel hasil melebar 350px. Pada 1000px, navigasi menjadi horizontal dan panel hasil berhenti melekat. Pada 780px, media dan hasil serta panel identitas/eksperimen bertumpuk. Pada 560px, navigasi menggunakan ikon dan label pendek dengan nama aksesibel lengkap, kontrol sumber serta NRKB bertumpuk, dan tabel model menjadi baris yang mudah dipindai.
 
 ## Warna dan hierarki
 
@@ -70,7 +70,7 @@ Satu tombol utama menjalankan analisis secara eksplisit. Unggah menyiapkan sumbe
 
 Level ringan sesuai pengguna, tempo `0.85` melalui `AnimateUIProvider`. Button/CopyButton memberi umpan balik tekan bawaan. Highlight menautkan navigasi, metode, dan baris terpilih. Tabs menggunakan TabsHighlight dalam mode parent serta TabsContents/TabsContent. Pergantian halaman memakai komponen PageTransition resmi dengan efek fade. Hasil pencocokan menggunakan token `transition.swap`.
 
-Konten utama tidak disembunyikan pada first paint. Tidak ada entrance berurutan atau hover scale tambahan. Skeleton statis; pulse opasitas ikon proses berjalan 1.4 detik hanya saat terlihat dan tab aktif. ReducedMotionConfig menghilangkan gerak spasial sesuai preferensi sistem; pulse menjadi 2.5 detik. Status dan progress tetap tersedia. Media dan kotak hasil tidak diberi gerak yang menyiratkan pelacakan di antara frame sampel.
+Konten utama tidak disembunyikan pada first paint. Tidak ada entrance berurutan atau hover scale tambahan. Skeleton statis; pulse opasitas ikon proses berjalan 1.4 detik hanya saat terlihat dan tab aktif. ReducedMotionConfig menghilangkan gerak spasial sesuai preferensi sistem; pulse menjadi 2.5 detik. Status dan progress tetap tersedia.
 
 ## Akses dan isi
 

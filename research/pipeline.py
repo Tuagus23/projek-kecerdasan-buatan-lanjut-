@@ -9,7 +9,6 @@ import torch
 from PIL import Image
 
 from research.attributes import AttributeRecognizer
-from research.tracking import TemporalTracker
 from research.verification import VerificationService, plate_syntax
 from vehicle_detection import build_detector, detect_vehicles
 
@@ -128,42 +127,3 @@ class ResearchPipeline:
                 "models": {"vehicle": "SSDLite320 COCO", "ocr": "EasyOCR CRAFT + CRNN",
                            "plate": "TNKB fine-tuned" if self.plate_detector else "text baseline",
                            "attributes": "MobileNetV3 multi-task" if self.attributes else "not trained"}}
-
-    def video(self, path, *, sample_fps=1.0, progress=lambda _: None, on_frame=lambda _: None,
-              cancelled=lambda: False, max_seconds=120):
-        import cv2
-        capture = cv2.VideoCapture(str(path))
-        try:
-            fps = capture.get(cv2.CAP_PROP_FPS)
-            total = capture.get(cv2.CAP_PROP_FRAME_COUNT)
-            if not capture.isOpened() or not np.isfinite(fps) or fps <= 0 or total <= 0:
-                raise ValueError("Video tidak dapat dibaca. Gunakan MP4, MOV, atau WebM dengan codec yang didukung OpenCV.")
-            duration = total / fps
-            if duration > max_seconds:
-                raise ValueError(f"Video berdurasi {duration:.1f} detik. Batas analisis ini {max_seconds} detik.")
-            tracker = TemporalTracker(max_age=max(2.0, 2.5 / sample_fps))
-            interval = max(1, round(fps / sample_fps))
-            frames = []
-            index = 0
-            while True:
-                if cancelled():
-                    return {"cancelled": True, "frames": frames, "tracks": tracker.summary(), "duration": duration}
-                ok, frame = capture.read()
-                if not ok:
-                    break
-                if index % interval == 0:
-                    timestamp = index / fps
-                    result = self.image(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), progress)
-                    tracker.update(result["objects"], timestamp)
-                    result.update(timestamp=round(timestamp, 3), frame_index=index)
-                    frames.append(result)
-                    on_frame({"timestamp": timestamp, "duration": duration, "samples": len(frames),
-                              "track_count": len(tracker.tracks)})
-                index += 1
-            if not frames:
-                raise ValueError("Tidak ada frame video yang dapat dianalisis.")
-            return {"frames": frames, "tracks": tracker.summary(), "duration": duration,
-                    "sample_fps": fps / interval, "source_fps": fps,
-                    "tracker": "IoU + Hungarian baseline", "cancelled": False}
-        finally:
-            capture.release()

@@ -1,6 +1,8 @@
 # Lajur: pipeline riset kendaraan dan TNKB Bali
 
-Implementasi ini menyediakan analisis foto dan video, baseline deteksi empat kelas kendaraan, OCR pelat, konsensus temporal, pencocokan sintetis, pelatihan detektor pelat dan CNN atribut, serta evaluasi per modul.
+Notebook utama sekarang memakai implementasi OOP dari awal di `lajur_oop/`, dengan seluruh definisi class ditampilkan langsung. Lihat [panduan OOP baru](docs/OOP_DARI_AWAL.md) untuk konfigurasi, format checkpoint, serta perintah validasi. Bagian CLI/API di dokumen ini menjelaskan implementasi arsip `research/` yang tetap dipakai aplikasi web.
+
+Implementasi ini menyediakan analisis foto, baseline deteksi empat kelas kendaraan, OCR pelat, pencocokan sintetis, pelatihan detektor pelat dan CNN atribut, serta evaluasi per modul.
 
 Baseline dapat langsung dipakai. Model khusus TNKB Bali dan atribut belum dilatih pada data Bali, karena dataset tersebut belum tersedia. Hasil pada fixture sintetis membuktikan alur program berjalan; hasil itu bukan ukuran akurasi dunia nyata.
 
@@ -23,7 +25,7 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000
 
 Buka [Lajur lokal](http://127.0.0.1:5173). Dokumentasi REST tersedia di [OpenAPI](http://127.0.0.1:8000/docs). Antarmuka Next.js menggunakan TypeScript dan route handler `/api/*` untuk meneruskan permintaan ke FastAPI lokal port 8000 pada mode pengembangan. FastAPI tidak lagi melayani hasil build frontend.
 
-OCR foto browser memakai Tesseract LSTM dan dapat berjalan tanpa backend Python, termasuk pada Vercel. Pencocokan sintetis pada web membaca Neon melalui API Next.js; backend Python dibutuhkan untuk EasyOCR server dan video. CLI Python tetap memiliki VerificationService untuk riset lokal. Untuk produksi lokal, gunakan `npm run build` lalu `npm start` di `web`, dengan `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js. Pada Vercel, gunakan preset Next.js, root `web`, tanpa override output `dist`. Server Python harus dihosting terpisah dan dihubungkan melalui `RESEARCH_API_URL` jika alur riset akan dipublikasikan. Tanpa variabel itu, API memberi pesan 503 yang jelas dan deteksi/klasifikasi/OCR foto browser tetap tersedia. Batas unggah 100 MB berlaku untuk lingkungan lokal; hosting publik harus mendukung ukuran request tersebut atau memakai jalur upload khusus. Versi backend ini ditujukan untuk localhost dan belum menyediakan autentikasi multi-pengguna.
+OCR foto browser memakai Tesseract LSTM dan dapat berjalan tanpa backend Python, termasuk pada Vercel. Pencocokan sintetis pada web membaca Neon melalui API Next.js; backend Python dibutuhkan untuk EasyOCR server. CLI Python tetap memiliki VerificationService untuk riset lokal. Untuk produksi lokal, gunakan `npm run build` lalu `npm start` di `web`, dengan `RESEARCH_API_URL=http://127.0.0.1:8000` pada proses Next.js. Pada Vercel, gunakan preset Next.js, root `web`, tanpa override output `dist`. Server Python harus dihosting terpisah dan dihubungkan melalui `RESEARCH_API_URL` jika alur riset akan dipublikasikan. Tanpa variabel itu, API memberi pesan 503 yang jelas dan deteksi/klasifikasi/OCR foto browser tetap tersedia. Batas unggah foto 10 MB harus didukung oleh hosting backend. Versi backend ini ditujukan untuk localhost dan belum menyediakan autentikasi multi-pengguna.
 
 ## Alur dan sumber model
 
@@ -31,10 +33,9 @@ OCR foto browser memakai Tesseract LSTM dan dapat berjalan tanpa backend Python,
 2. **Lokalisasi teks dan OCR server:** CRAFT + CRNN dari EasyOCR, dengan alfabet Inggris dan angka. Kandidat harus memenuhi sintaks NRKB lengkap. Tanpa checkpoint pelat khusus, ini lokalisasi teks umum, bukan detektor TNKB tervalidasi. [EasyOCR](https://github.com/JaidedAI/EasyOCR) Â· [Dokumentasi](https://www.jaided.ai/easyocr/documentation/)
 3. **Pelat khusus:** SSDLite320 dua kelas (`background`, `plate`), dapat dilatih dari bbox TNKB. Checkpoint aktif: `artifacts/research/plate_detector.pt`.
 4. **Atribut:** MobileNetV3 Small dengan head merek, model, dan warna. CLI mendukung multi-task maupun single-task. Checkpoint aktif: `artifacts/research/attributes.pt`. Skor di bawah 0,75 menghasilkan `unknown`. Ambang ini merupakan konfigurasi baseline dan perlu dikalibrasi pada validation set; softmax bukan jaminan kebenaran.
-5. **Video:** asosiasi IoU + Hungarian, konsensus NRKB berbobot skor OCR. Ini baseline pelacakan, bukan implementasi ByteTrack. ID dapat berganti saat kendaraan tertutup, kamera bergerak, atau interval sampel besar.
 6. **Administrasi:** `AdministrativeSource` dan `VerificationService`. Sumber bawaan hanya tiga rekaman sintetis. Adapter sumber resmi harus dibuat mengikuti kontrak akses yang diperoleh secara sah. Tidak ada endpoint Samsat yang diasumsikan tersedia.
 
-OCR foto browser menggunakan Tesseract LSTM publik dengan model, worker, dan WASM dari origin aplikasi sendiri; mode ini tidak mengirim foto ke server. Pilih area pelat bila foto penuh belum terbaca. Model bukan hasil pelatihan pada TNKB Bali. Bobot EasyOCR server diunduh ke cache EasyOCR pada penggunaan pertama. Foto/video mode riset dikirim ke server yang menjalankan aplikasi. Deteksi/klasifikasi browser menggunakan ONNX lokal dan tidak mengirim piksel ke backend. Ekspor ulang ONNX dengan `python export_models.py` setelah mengubah urutan kelas detektor, lalu build web secara berurutan.
+OCR foto browser menggunakan Tesseract LSTM publik dengan model, worker, dan WASM dari origin aplikasi sendiri; mode ini tidak mengirim foto ke server. Pilih area pelat bila foto penuh belum terbaca. Model bukan hasil pelatihan pada TNKB Bali. Bobot EasyOCR server diunduh ke cache EasyOCR pada penggunaan pertama. Foto mode riset dikirim ke server yang menjalankan aplikasi. Deteksi/klasifikasi browser menggunakan ONNX lokal dan tidak mengirim piksel ke backend. Ekspor ulang ONNX dengan `python export_models.py` setelah mengubah urutan kelas detektor, lalu build web secara berurutan.
 
 ## Dataset dan anotasi
 
@@ -87,20 +88,19 @@ Copy-Item artifacts/research/runs/plate-01/best.pt artifacts/research/plate_dete
 
 Model aktif dimuat ulang saat analisis berikutnya. Gunakan checkpoint buatan sendiri atau sumber yang dipercaya. Checkpoint internal dibaca dengan `torch.load(weights_only=True)`.
 
-## Inferensi dan evaluasi OCR/video
+## Inferensi dan evaluasi OCR foto
 
 ```powershell
 python -m research.run data/contoh.jpg --output artifacts/research/photo.json
-python -m research.run data/video.mp4 --kind video --sample-fps 1 --output artifacts/research/video.json
 python -m research.run data/bali/test-ocr.jsonl --kind ocr-batch --data data/bali --output artifacts/research/ocr.json
 python -m research.training ocr-metrics --predictions artifacts/research/ocr.json --output artifacts/research/ocr-metrics.json
 ```
 
 `ocr-batch` menggunakan `vehicle_bbox` jika ada. Evaluasinya mengukur OCR dari crop kendaraan yang diberikan, bukan end-to-end detektor kendaraan. Input evaluasi harus memiliki ground truth `plate_text`. Prediksi kosong tetap dihitung salah. CER menggunakan edit distance dibagi jumlah karakter referensi; insertion dapat membuat CER lebih dari 1.
 
-Untuk analisis end-to-end, anotasi pasangan prediksi dengan `vehicle_detected`, `type_correct`, `plate_localized`, dan `record_correct` (boolean). Nilai hilang dihitung belum berhasil. OCR exact match juga wajib benar. Untuk perbandingan single-frame dengan temporal consensus, sertakan `session`, `track_id`, dan `confidence` pada setiap baris prediksi. Track evaluasi harus memiliki satu ground truth NRKB yang konsisten. CLI menghasilkan metrik single-frame dan konsensus per track. Jangan menyimpulkan peningkatan dari jumlah sampel berbeda tanpa melaporkan kedua unit evaluasi.
+Untuk analisis end-to-end, anotasi pasangan prediksi dengan `vehicle_detected`, `type_correct`, `plate_localized`, dan `record_correct` (boolean). Nilai hilang dilaporkan tidak tersedia. OCR exact match juga wajib benar.
 
-Gunakan `quality_flags` seperti `night`, `rain`, `blur`, `occluded`, atau `small_plate` untuk laporan per kondisi. Untuk ablation rectification, siapkan dua kumpulan crop dengan perlakuan berbeda dan ground truth yang sama, lalu jalankan benchmark identik. Rectification dan ByteTrack belum diimplementasikan sebagai modul di versi ini. Fine-tuning recognizer OCR juga belum disediakan; baseline memakai CRNN publik EasyOCR.
+Gunakan `quality_flags` seperti `night`, `rain`, `blur`, `occluded`, atau `small_plate` untuk laporan per kondisi. Untuk ablation rectification, siapkan dua kumpulan crop dengan perlakuan berbeda dan ground truth yang sama, lalu jalankan benchmark identik. Rectification belum diimplementasikan sebagai modul di versi ini. Fine-tuning recognizer OCR juga belum disediakan; baseline memakai CRNN publik EasyOCR.
 
 ## Uji eksternal
 
@@ -118,8 +118,7 @@ Hash dan grup eksternal diperiksa terhadap seluruh manifest eksperimen. Split in
 - Lookup otomatis memerlukan skor kendaraan >= 0,5, detektor pelat >= 0,7, dan OCR >= 0,85. Baseline CRAFT tidak mengisi skor detektor TNKB, sehingga hasilnya memerlukan konfirmasi manusia. Skor antar model belum dikalibrasi.
 - Konfirmasi manusia mengizinkan pencocokan sintetis; ketidaksesuaian atribut tetap menghasilkan `REVIEW`. Tidak ditemukan menghasilkan `NO_MATCH`, bukan dugaan pajak menunggak.
 - PKB, pengesahan tahunan, dan masa berlaku STNK ditampilkan terpisah berdasarkan field sintetis. Tanggal acuan menggunakan UTC+8.
-- API membatasi foto 10 MB/32 MP, video 100 MB/120 detik, antrean tiga pekerjaan aktif, dan sampel 0,25â€“2 FPS. Analisis foto memproses OCR pada maksimal 12 kendaraan teratas dan melaporkan pembatasan tersebut.
-- Video dianalisis melalui frame sampel. Kotak UI ditampilkan dekat timestamp sampel, tidak digambarkan seolah mengikuti kendaraan pada setiap frame.
+- API membatasi foto 10 MB/32 MP, antrean tiga pekerjaan aktif. Analisis foto memproses OCR pada maksimal 12 kendaraan teratas dan melaporkan pembatasan tersebut.
 - Berkas unggahan berada di file sementara dan dihapus saat pekerjaan selesai/gagal. Hasil (termasuk crop bukti) hanya di RAM, kedaluwarsa setelah 30 menit dengan pembersihan setiap menit; maksimal delapan pekerjaan disimpan. Unduhan hasil yang dipilih pengguna menjadi tanggung jawab penyimpanan lokal pengguna. Terminasi proses secara paksa dapat meninggalkan file sementara sistem.
 - Server default hanya mendengarkan localhost. Autentikasi, TLS, RBAC, retensi penyimpanan institusi, integrasi resmi, dan evaluasi Bali diperlukan sebelum penggunaan lintas pengguna atau operasional.
 
@@ -132,12 +131,12 @@ Set-Location web
 npm run build
 ```
 
-Pengujian meliputi normalisasi, confidence gate, pemisahan status administrasi, mismatch, temporal voting, one-to-one tracking, grup/hash/path split, perubahan file, CER, AP, kontrak API, dan satu epoch training multi-task dengan roundtrip checkpoint. Script integrasi menjalankan OCR sesungguhnya pada teks sintetis dan tiga frame video untuk memeriksa sampling serta konsensus. Tidak ada angka akurasi Bali yang diklaim dari pengujian tersebut.
+Pengujian meliputi normalisasi, confidence gate, pemisahan status administrasi, mismatch, grup/hash/path split, perubahan file, CER, AP, kontrak API, dan satu epoch training multi-task dengan roundtrip checkpoint. Script integrasi menjalankan OCR sesungguhnya pada gambar pelat sintetis. Tidak ada angka akurasi Bali yang diklaim dari pengujian tersebut.
 
 
 ## Refactor OOP dan diagnosis eksperimen
 
-`research/classification.py` menyediakan `TrainingConfig`, `ClassificationDataModule`, `ClassificationTrainer`, `PredictionSet`, `ClassificationEvaluator`, `EvaluationExperiment`, dan `ModelInspector`. CLI `experiment.py` memanggil objek yang sama dengan notebook. `AnnotatedVehicleTrainer` menangani pelatihan atribut dan detektor pelat; dataset, model, pipeline, tracker dan layanan verifikasi juga berupa objek. Checkpoint versi 1 dan kolom laporan lama tetap didukung.
+`research/classification.py` menyediakan `TrainingConfig`, `ClassificationDataModule`, `ClassificationTrainer`, `PredictionSet`, `ClassificationEvaluator`, `EvaluationExperiment`, dan `ModelInspector` untuk CLI arsip `experiment.py`. `AnnotatedVehicleTrainer` menangani pelatihan atribut dan detektor pelat pada implementasi arsip. Notebook utama memakai class mandiri baru dari `lajur_oop/`; checkpoint `lajur_oop_*` memiliki format terpisah dan CNN memerlukan training baru.
 
 `research/visualization.py` memisahkan `ModelVisualizer` dan `ImageModelExplainer` dari pelatihan. Grafik PNG/SVG berasal dari prediksi aktual: audit kelas/split, learning curves, confusion matrix jumlah dan persentase, ROC/PR one-vs-rest, reliability diagram, confidence benar/salah, CI model, serta galeri kesalahan. LIME memakai 256 perturbasi pada crop input model yang sama; local R? dan seed dicatat. Penjelasan merupakan aproksimasi lokal, bukan bukti kausal.
 
@@ -145,6 +144,6 @@ Evaluasi menyimpan logits dan probabilitas seluruh validation/test ke CSV. Tempe
 
 `OCRBenchmark` melaporkan coverage anotasi end-to-end. Nilai end-to-end tidak tersedia (`null`) jika ground truth setiap tahap belum ada. Metrik deteksi menyertakan precision/recall/F1 pada score 0,5 dan IoU 0,5 di samping AP; IoU matching satu-ke-satu menghitung duplikat dan kelas salah sebagai false positive.
 
-TensorBoard: loss, metrik, graph aktual dan histogram bobot. Ekspor ONNX diuji dengan `onnx.checker` untuk dibaca di Netron. Log arsip CPU diberi folder terpisah dari pelatihan baru. ONNX menerima tensor yang sudah dinormalisasi. Notebook mengunduh bundle kecil dari Drive dengan verifikasi SHA-256; payload kode tidak ditanam sebagai base64 besar. `scripts/build_colab_notebook.py` dan `scripts/prepare_colab_cloud.py` menghasilkan notebook yang sama.
+Implementasi arsip memiliki TensorBoard loss, metrik, graph aktual, dan histogram bobot. Implementasi notebook baru mencatat loss/accuracy/macro-F1 train dan validation. ONNX menerima tensor yang sudah dinormalisasi dan dapat dibuka di Netron. Notebook baru tidak mengunduh bundle kode; hanya dataset Drive yang memerlukan autentikasi. `scripts/build_oop_notebook.py`, `scripts/build_colab_notebook.py`, dan `scripts/prepare_colab_cloud.py` menghasilkan notebook mandiri yang sama. Bukti validasi lokal disimpan terpisah dari notebook utama.
 
 Referensi implementasi: [TensorBoard PyTorch](https://docs.pytorch.org/docs/stable/tensorboard.html), [Netron](https://github.com/lutzroeder/netron), [LIME image](https://lime-ml.readthedocs.io/en/latest/lime.html#module-lime.lime_image), [metrik scikit-learn](https://scikit-learn.org/stable/modules/model_evaluation.html). Pilihan alat mempertimbangkan [artikel yang diberikan pengguna](https://machinelearningmastery.com/5-tools-visualizing-machine-learning-models/).

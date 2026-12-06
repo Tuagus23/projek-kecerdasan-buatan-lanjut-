@@ -763,42 +763,6 @@ select {
   padding-inline: 8px;
   font-size: 0.75rem;
 }
-.video-method {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 15px;
-}
-.video-method > div {
-  position: relative;
-  padding-left: 32px;
-}
-.video-method > div > svg {
-  position: absolute;
-  top: 3px;
-  left: 0;
-  color: #5e7898;
-}
-.video-method strong {
-  font-size: 0.875rem;
-}
-.video-method p {
-  font-size: 0.75rem;
-  margin: 4px 0 0;
-  color: var(--muted);
-}
-.video-method label {
-  width: 180px;
-  flex: none;
-  font-size: 0.6875rem;
-  color: var(--muted);
-}
-.video-method select {
-  margin-top: 5px;
-  font-size: 0.8125rem;
-  min-height: 40px;
-}
 .connection-notice {
   display: flex;
   align-items: center;
@@ -876,8 +840,7 @@ select {
   position: relative;
   width: min(100%, var(--media-max-width, 640px));
 }
-.media-frame > img,
-.media-frame > video {
+.media-frame > img {
   display: block;
   width: 100%;
   height: auto;
@@ -1247,8 +1210,7 @@ select {
   font-size: 0.8125rem;
   line-height: 1.8;
 }
-.identity-section,
-.tracks-section {
+.identity-section {
   margin-top: 36px;
   scroll-margin-top: 24px;
 }
@@ -2029,12 +1991,6 @@ pre {
   .workflow-reminder p {
     font-size: 0.8125rem;
   }
-  .video-method {
-    gap: 14px;
-  }
-  .video-method label {
-    width: 150px;
-  }
   .training-fields {
     grid-template-columns: minmax(0, 1fr) 90px;
   }
@@ -2158,26 +2114,6 @@ pre {
     font-size: 0.8125rem;
     margin-top: 4px;
   }
-  .video-method {
-    display: block;
-  }
-  .video-method > div {
-    padding-left: 28px;
-  }
-  .video-method strong {
-    font-size: 0.8125rem;
-  }
-  .video-method p {
-    font-size: 0.6875rem;
-  }
-  .video-method label {
-    width: 100%;
-    margin-top: 13px;
-    font-size: 0.75rem;
-  }
-  .video-method select {
-    min-height: 42px;
-  }
   .viewer-header {
     padding: 11px 13px;
     gap: 9px;
@@ -2260,9 +2196,6 @@ pre {
     margin-top: 14px;
   }
   .identity-section,
-  .tracks-section {
-    margin-top: 30px;
-  }
   .evidence-panel,
   .verification-panel {
     padding: 20px 18px;

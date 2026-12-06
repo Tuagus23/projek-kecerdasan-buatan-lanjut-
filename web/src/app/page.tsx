@@ -12,7 +12,7 @@ export default function PhotoPage() {
         title="Periksa foto kendaraan"
         description="Unggah foto, temukan kendaraan, lalu baca nomor pelatnya. Semua dimulai dari satu foto."
       />
-      <AnalysisWorkspace kind="photo" />
+      <AnalysisWorkspace />
     </>
   );
 }

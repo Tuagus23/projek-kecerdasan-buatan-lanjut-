@@ -1,12 +1,18 @@
 # Klasifikasi kendaraan v2
 
+## Notebook OOP dari awal
+
+`Lajur_Riset_Lengkap_Colab.ipynb` kini dibangun dari implementasi baru di `lajur_oop/`. Semua class tampil langsung di notebook tanpa bundle kode lama. Alurnya memisahkan konfigurasi, dataset, model, training, evaluasi, deteksi, dan OCR foto. Fitur riset atribut serta detektor pelat tetap tersedia dengan anotasi Bali. Buka [Colab proyek](https://colab.research.google.com/drive/1y2HmnfaO_PIJMOzWMd7R3dJACA4fI9U4?usp=sharing) dan ikuti [panduan OOP](docs/OOP_DARI_AWAL.md).
+
+Bawaan notebook melakukan training baru; checkpoint lama tidak cocok dengan CNN baru. Bangun notebook dengan `python scripts/build_oop_notebook.py`, uji class dengan `python -m pytest tests/test_oop_workflow.py -q`, dan jalankan validasi lokal 90 foto/satu epoch dengan `python scripts/validate_oop_notebook.py --extras`.
+
 ## Ruang riset TNKB Bali
 
-Lajur kini memiliki alur foto dengan OCR NRKB, video dengan ID track dan konsensus bacaan, pencocokan administrasi sintetis, serta perangkat pelatihan/evaluasi detektor pelat dan CNN atribut single/multi-task. Deteksi kendaraan mendukung bus, mobil, motor, dan truk; pengklasifikasi arsip tetap tiga kelas.
+Lajur kini memiliki alur foto dengan OCR NRKB, pencocokan administrasi sintetis, serta perangkat pelatihan/evaluasi detektor pelat dan CNN atribut single/multi-task. Deteksi kendaraan mendukung bus, mobil, motor, dan truk; pengklasifikasi arsip tetap tiga kelas.
 
 Frontend menggunakan Next.js App Router dan TypeScript, dengan komponen Animate UI serta ONNX Runtime Web. Jalankan `python -m pip install -r requirements-research.txt` dan `python -m uvicorn api:app --host 127.0.0.1 --port 8000` dari root proyek. Di terminal kedua, masuk ke `web`, jalankan `npm ci` lalu `npm run dev`. Buka [aplikasi lokal](http://127.0.0.1:5173). Lihat [panduan riset](RESEARCH.md) untuk anotasi, pelatihan, evaluasi, sumber baseline, serta batas implementasi.
 
-Model khusus Bali, merek/model/warna, dan integrasi pemerintah belum tersedia. UI menampilkan ketersediaan checkpoint dan memberi label eksplisit untuk data sintetis. **OCR foto kini berjalan langsung di browser dengan Tesseract LSTM**, sehingga dapat dipakai di Vercel tanpa backend Python. Pilih tab OCR pelat, unggah foto, lalu jalankan analisis; gunakan Pilih area pelat jika nomor kecil atau latarnya ramai. Deteksi kendaraan dan klasifikasi juga berjalan di browser. **Pencocokan sintetis membaca Neon langsung melalui API Next.js**; EasyOCR server dan video tetap memerlukan backend Python terpisah. Lihat [koneksi Neon](docs/NEON_DATABASE.md) untuk skema, migrasi, dan konfigurasi lokal.
+Model khusus Bali, merek/model/warna, dan integrasi pemerintah belum tersedia. UI menampilkan ketersediaan checkpoint dan memberi label eksplisit untuk data sintetis. **OCR foto kini berjalan langsung di browser dengan Tesseract LSTM**, sehingga dapat dipakai di Vercel tanpa backend Python. Pilih tab OCR pelat, unggah foto, lalu jalankan analisis; gunakan Pilih area pelat jika nomor kecil atau latarnya ramai. Deteksi kendaraan dan klasifikasi juga berjalan di browser. **Pencocokan sintetis membaca Neon langsung melalui API Next.js**; EasyOCR server tetap memerlukan backend Python terpisah. Lihat [koneksi Neon](docs/NEON_DATABASE.md) untuk skema, migrasi, dan konfigurasi lokal.
 
 Demo mendeteksi bus, mobil, motor, dan truk dalam foto. Eksperimennya membandingkan CNN dari notebook lama dengan MobileNetV3 Small berbobot awal ImageNet untuk klasifikasi satu kendaraan dalam tiga kelas arsip.
 
@@ -107,4 +113,4 @@ Jumlah gambar test ini cukup untuk memeriksa bahwa alur klasifikasi berjalan. Uk
 
 ### Notebook OOP dan visualisasi
 
-Notebook `Lajur_Riset_Lengkap_Colab.ipynb` memakai objek data, trainer, evaluator dan visualizer yang sama dengan CLI. Laporan mencakup ROC/PR, confusion matrix ternormalisasi, calibration/ECE/Brier/NLL, CI 95%, paired bootstrap, CSV probabilitas, LIME, TensorBoard dan ekspor ONNX untuk Netron. Instal dependensi melalui `python -m pip install -r requirements-research.txt`. Tambahkan `--tensorboard` pada `experiment.py train` untuk event selama training. Detail protokol dan keterbatasan ada di `RESEARCH.md`.
+Notebook `Lajur_Riset_Lengkap_Colab.ipynb` menggunakan implementasi mandiri `lajur_oop/` yang dijelaskan dalam [panduan OOP](docs/OOP_DARI_AWAL.md). Laporan mencakup ROC/PR, confusion matrix ternormalisasi, calibration/ECE/Brier/NLL, CI 95%, paired bootstrap, CSV probabilitas, LIME, TensorBoard dan ekspor ONNX untuk Netron. CLI arsip `experiment.py` tetap memakai `research/`. Instal dependensi melalui `python -m pip install -r requirements-research.txt`. Detail protokol dan keterbatasan ada di `RESEARCH.md`.

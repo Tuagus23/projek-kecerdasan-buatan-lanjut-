@@ -1,8 +1,15 @@
 from collections import defaultdict
 import math
 
-from research.tracking import iou
 from research.verification import normalize_plate
+
+
+def iou(a, b):
+    intersection = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    area = lambda box: max(0, box[2] - box[0]) * max(0, box[3] - box[1])
+    union = area(a) + area(b) - intersection
+    return intersection / union if union else 0.0
+
 
 
 def edit_distance(a, b):
@@ -70,40 +77,6 @@ class OCRBenchmark:
         report["end_to_end_note"] = (
             "Rate uses only rows with boolean ground truth for every stage; missing annotations are unavailable, not failures."
         )
-        tracks = defaultdict(list)
-        for row in rows:
-            if row.get("track_id") is not None:
-                tracks[(row.get("session", ""), row["track_id"])].append(row)
-        if tracks:
-            consensus = []
-            for key, observations in tracks.items():
-                truth = {normalize_plate(row["plate_text"]) for row in observations}
-                if len(truth) != 1:
-                    raise ValueError(f"Ground truth berbeda dalam satu track: {key}")
-                votes = defaultdict(float)
-                for row in observations:
-                    prediction = normalize_plate(row.get("prediction", ""))
-                    confidence = row.get("confidence")
-                    if confidence is None:
-                        confidence = 0.0
-                    if (
-                        not isinstance(confidence, (int, float))
-                        or not math.isfinite(confidence)
-                        or not 0 <= confidence <= 1
-                    ):
-                        raise ValueError("Confidence OCR harus terbatas pada 0..1.")
-                    if prediction and confidence > 0:
-                        votes[prediction] += confidence
-                consensus.append(
-                    {
-                        "plate_text": next(iter(truth)),
-                        "prediction": max(votes, key=votes.get) if votes else "",
-                    }
-                )
-            report["track_consensus"] = ocr_metrics(consensus)
-            report["single_frame_tracked"] = ocr_metrics(
-                [row for row in rows if row.get("track_id") is not None]
-            )
         return report
 
 

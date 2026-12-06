@@ -25,8 +25,8 @@ const protocol = [
   ["Deteksi pelat", "AP per kelas, mAP@0.5 dan mAP@0.5:0.95."],
   ["Atribut kendaraan", "Accuracy, macro-F1, dan confusion matrix per head."],
   [
-    "OCR & video",
-    "Exact plate match, CER, dan konsensus per track. Laporan dapat dipisah berdasarkan kondisi gambar.",
+    "OCR foto",
+    "Exact plate match dan CER per foto. Laporan dapat dipisah berdasarkan kondisi gambar.",
   ],
   [
     "Uji eksternal Bali",
@@ -75,14 +75,6 @@ export function ResearchWorkspace() {
       online,
     ],
     [
-      "Pelacakan video",
-      "IoU + Hungarian",
-      online
-        ? "Siap di server · konsensus per track"
-        : "Memerlukan server riset",
-      online,
-    ],
-    [
       "Detektor TNKB khusus",
       "SSDLite320 fine-tuning",
       checkpoint("plate", "Belum dilatih · perlu bbox pelat"),
@@ -120,7 +112,7 @@ export function ResearchWorkspace() {
     downloadFile(
       JSON.stringify({
         path: "images/frame_001.jpg",
-        group: "camera01_session01_track01",
+        group: "camera01_session01_vehicle01",
         vehicle_bbox: [20, 30, 600, 450],
         vehicle_type: "car",
         make: "Toyota",

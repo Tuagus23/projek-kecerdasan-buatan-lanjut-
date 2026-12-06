@@ -1,7 +1,6 @@
 import asyncio
 import json
 import logging
-import math
 import tempfile
 import threading
 import time
@@ -39,7 +38,7 @@ executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lajur")
 jobs = {}
 lock = threading.RLock()
 JOB_TTL = 30 * 60
-MAX_BYTES = 100 * 1024 * 1024
+MAX_BYTES = 10 * 1024 * 1024
 logger = logging.getLogger("lajur")
 
 
@@ -62,7 +61,7 @@ def update_job(key, **values):
         jobs[key].update(values, updated=time.monotonic())
 
 
-def create_job(kind):
+def create_job():
     prune_jobs()
     with lock:
         if sum(job["state"] in ("queued", "running", "cancelling") for job in jobs.values()) >= 3:
@@ -71,27 +70,22 @@ def create_job(kind):
         while len(jobs) >= 8 and completed:
             del jobs[completed.pop(0)["id"]]
         key = uuid.uuid4().hex
-        jobs[key] = {"id": key, "kind": kind, "state": "queued", "message": "Menunggu giliran…",
+        jobs[key] = {"id": key, "kind": "photo", "state": "queued", "message": "Menunggu giliran…",
                      "updated": time.monotonic(), "cancel": threading.Event(), "progress": None}
         return key
 
 
-def run_media(key, path, sample_fps):
+def run_photo(key, path):
     try:
         if jobs[key]["cancel"].is_set():
             update_job(key, state="cancelled", message="Analisis dibatalkan.")
             return
         update_job(key, state="running", message="Membuka berkas…")
         progress = lambda message: update_job(key, message=message)
-        if jobs[key]["kind"] == "video":
-            result = engine.video(path, sample_fps=sample_fps, progress=progress,
-                                  cancelled=jobs[key]["cancel"].is_set,
-                                  on_frame=lambda value: update_job(key, progress=value))
-        else:
-            photo = load_rgb(path)
-            if photo.width * photo.height > 32_000_000:
-                raise ValueError("Foto melebihi 32 megapiksel. Perkecil foto lalu unggah kembali.")
-            result = engine.image(photo, progress)
+        photo = load_rgb(path)
+        if photo.width * photo.height > 32_000_000:
+            raise ValueError("Foto melebihi 32 megapiksel. Perkecil foto lalu unggah kembali.")
+        result = engine.image(photo, progress)
         state = "cancelled" if jobs[key]["cancel"].is_set() else "done"
         update_job(key, state=state, result=result, message="Analisis dibatalkan." if state == "cancelled" else "Analisis selesai.")
     except (ValueError, UnidentifiedImageError, Image.DecompressionBombError) as error:
@@ -111,14 +105,13 @@ def health():
 
 
 @app.post("/api/analyze", status_code=202)
-async def analyze(file: UploadFile = File(...), kind: str = Form("photo"), sample_fps: float = Form(1.0)):
-    if kind not in ("photo", "video") or not math.isfinite(sample_fps) or not 0.25 <= sample_fps <= 2:
-        raise HTTPException(422, "Pilih foto atau video, dengan sampling 0,25 sampai 2 frame per detik.")
+async def analyze(file: UploadFile = File(...), kind: str = Form("photo")):
+    if kind != "photo":
+        raise HTTPException(422, "Hanya analisis foto yang tersedia.")
     suffix = Path(file.filename or "").suffix.lower()
-    allowed = {"photo": (".jpg", ".jpeg", ".png", ".webp"), "video": (".mp4", ".mov", ".webm")}
-    if suffix not in allowed[kind]:
-        raise HTTPException(415, "Format berkas tidak sesuai dengan mode analisis.")
-    key = create_job(kind)
+    if suffix not in (".jpg", ".jpeg", ".png", ".webp"):
+        raise HTTPException(415, "Gunakan foto JPG, PNG, atau WebP.")
+    key = create_job()
     path = None
     try:
         with tempfile.NamedTemporaryFile(prefix="lajur-", suffix=suffix, delete=False) as destination:
@@ -126,12 +119,12 @@ async def analyze(file: UploadFile = File(...), kind: str = Form("photo"), sampl
             size = 0
             while chunk := await file.read(1024 * 1024):
                 size += len(chunk)
-                if size > MAX_BYTES or (kind == "photo" and size > 10 * 1024 * 1024):
-                    raise HTTPException(413, "Batas ukuran foto 10 MB dan video 100 MB.")
+                if size > MAX_BYTES:
+                    raise HTTPException(413, "Batas ukuran foto 10 MB.")
                 destination.write(chunk)
         if size == 0:
             raise HTTPException(422, "Berkas kosong. Pilih berkas lain.")
-        executor.submit(run_media, key, path, sample_fps)
+        executor.submit(run_photo, key, path)
     except Exception:
         if path:
             path.unlink(missing_ok=True)
@@ -161,7 +154,7 @@ def cancel_job(key: str):
             raise HTTPException(404, "Pekerjaan tidak ditemukan.")
         if job["state"] in ("queued", "running", "cancelling"):
             job["cancel"].set()
-            update_job(key, state="cancelling", message="Membatalkan setelah frame atau inferensi saat ini selesai…")
+            update_job(key, state="cancelling", message="Membatalkan setelah inferensi saat ini selesai…")
         return {"id": key, "state": job["state"]}
 
 
@@ -176,7 +169,6 @@ def research_status():
                    for name, filename in (("attributes", "attributes.pt"), ("plate", "plate_detector.pt"))]
     comparison = ROOT / "artifacts" / "balanced_archive" / "evaluation" / "comparison.json"
     return {"checkpoints": checkpoints, "vehicle": "SSDLite320 COCO, empat kelas", "ocr": "EasyOCR CRAFT + CRNN, bobot publik",
-            "tracker": "IoU + Hungarian; baseline, bukan ByteTrack",
             "synthetic_plates": list(SYNTHETIC_RECORDS),
             "local_comparison": json.loads(comparison.read_text()) if comparison.exists() else None,
             "dataset": {"vehicle_archive": (ROOT / "data" / "dataset_balanced").is_dir(),
